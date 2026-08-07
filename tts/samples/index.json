@@ -1,0 +1,67 @@
+{
+ "voices": [
+  {
+   "id": "onwK4e9ZLuTAKqWW03F9",
+   "name": "Daniel",
+   "note": "British, news-presenter authority"
+  },
+  {
+   "id": "JBFqnCBsd6RMkjVDRZzb",
+   "name": "George",
+   "note": "British, warm narrator"
+  },
+  {
+   "id": "nPczCjzI2devNBz1zQrb",
+   "name": "Brian",
+   "note": "American, deep narration"
+  },
+  {
+   "id": "pqHfZKP75CvOlQylNhV4",
+   "name": "Bill",
+   "note": "American, older, measured"
+  },
+  {
+   "id": "pNInz6obpgDQGcFmaJgB",
+   "name": "Adam",
+   "note": "American, deep, neutral"
+  }
+ ],
+ "phrases": [
+  {
+   "lang": "es",
+   "slug": "1-trabajo",
+   "text": "trabajo",
+   "why": "the jota"
+  },
+  {
+   "lang": "es",
+   "slug": "2-cuenta",
+   "text": "La cuenta, por favor.",
+   "why": "linking + tapped r"
+  },
+  {
+   "lang": "es",
+   "slug": "3-cuanto",
+   "text": "¿Cuánto cuesta?",
+   "why": "question intonation"
+  },
+  {
+   "lang": "de",
+   "slug": "4-moechte",
+   "text": "möchte",
+   "why": "ö plus the ch"
+  },
+  {
+   "lang": "de",
+   "slug": "5-nicht",
+   "text": "Ich verstehe nicht.",
+   "why": "the ich-laut"
+  },
+  {
+   "lang": "de",
+   "slug": "6-entschul",
+   "text": "Entschuldigung.",
+   "why": "consonant cluster"
+  }
+ ]
+}

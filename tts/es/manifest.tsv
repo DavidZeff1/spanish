@@ -1,0 +1,720 @@
+file	word	category	english
+pronoun-yo.mp3	yo	pronoun	I
+pronoun-tu.mp3	tú	pronoun	you
+pronoun-el.mp3	él	pronoun	he
+pronoun-nosotros.mp3	nosotros	pronoun	we
+pronoun-ellos.mp3	ellos	pronoun	they
+pronoun-a-mi.mp3	a mí	pronoun	to I
+pronoun-a-ti.mp3	a ti	pronoun	to you
+pronoun-a-el.mp3	a él	pronoun	to he
+pronoun-a-nosotros.mp3	a nosotros	pronoun	to we
+pronoun-a-ellos.mp3	a ellos	pronoun	to they
+question-word-que.mp3	Qué	question-word	What
+question-word-donde.mp3	Dónde	question-word	Where
+question-word-cuando.mp3	Cuándo	question-word	When
+question-word-por-que.mp3	Por qué	question-word	Why
+question-word-como.mp3	Cómo	question-word	How
+question-word-con-quien.mp3	Con quién	question-word	Who with
+infinitive-abrir.mp3	abrir	infinitive	to open
+infinitive-ayudar.mp3	ayudar	infinitive	to help
+infinitive-beber.mp3	beber	infinitive	to drink
+infinitive-buscar.mp3	buscar	infinitive	to look for
+infinitive-cerrar.mp3	cerrar	infinitive	to close
+infinitive-comer.mp3	comer	infinitive	to eat
+infinitive-comprar.mp3	comprar	infinitive	to buy
+infinitive-conocer.mp3	conocer	infinitive	to know
+infinitive-dar.mp3	dar	infinitive	to give
+infinitive-decir.mp3	decir	infinitive	to say
+infinitive-dormir.mp3	dormir	infinitive	to sleep
+infinitive-empezar.mp3	empezar	infinitive	to start
+infinitive-encontrar.mp3	encontrar	infinitive	to find
+infinitive-entender.mp3	entender	infinitive	to understand
+infinitive-escribir.mp3	escribir	infinitive	to write
+infinitive-escuchar.mp3	escuchar	infinitive	to listen to
+infinitive-esperar.mp3	esperar	infinitive	to wait
+infinitive-estar.mp3	estar	infinitive	to be
+infinitive-estudiar.mp3	estudiar	infinitive	to study
+infinitive-hablar.mp3	hablar	infinitive	to speak
+infinitive-hacer.mp3	hacer	infinitive	to do
+infinitive-ir.mp3	ir	infinitive	to go
+infinitive-jugar.mp3	jugar	infinitive	to play
+infinitive-leer.mp3	leer	infinitive	to read
+infinitive-llegar.mp3	llegar	infinitive	to arrive
+infinitive-mirar.mp3	mirar	infinitive	to look at
+infinitive-necesitar.mp3	necesitar	infinitive	to need
+infinitive-pagar.mp3	pagar	infinitive	to pay
+infinitive-pedir.mp3	pedir	infinitive	to ask for
+infinitive-pensar.mp3	pensar	infinitive	to think
+infinitive-poner.mp3	poner	infinitive	to put
+infinitive-querer.mp3	querer	infinitive	to want
+infinitive-saber.mp3	saber	infinitive	to know
+infinitive-salir.mp3	salir	infinitive	to go out
+infinitive-ser.mp3	ser	infinitive	to be
+infinitive-tener.mp3	tener	infinitive	to have
+infinitive-terminar.mp3	terminar	infinitive	to finish
+infinitive-tomar.mp3	tomar	infinitive	to take
+infinitive-trabajar.mp3	trabajar	infinitive	to work
+infinitive-usar.mp3	usar	infinitive	to use
+infinitive-venir.mp3	venir	infinitive	to come
+infinitive-ver.mp3	ver	infinitive	to see
+infinitive-viajar.mp3	viajar	infinitive	to travel
+infinitive-vivir.mp3	vivir	infinitive	to live
+infinitive-volver.mp3	volver	infinitive	to come back
+helper-estoy.mp3	estoy	helper	estar · I
+helper-estas.mp3	estás	helper	estar · you
+helper-esta.mp3	está	helper	estar · he
+helper-estamos.mp3	estamos	helper	estar · we
+helper-estan.mp3	están	helper	estar · they
+helper-voy.mp3	voy	helper	ir · I
+helper-vas.mp3	vas	helper	ir · you
+helper-va.mp3	va	helper	ir · he
+helper-vamos.mp3	vamos	helper	ir · we
+helper-van.mp3	van	helper	ir · they
+helper-he.mp3	he	helper	haber · I
+helper-has.mp3	has	helper	haber · you
+helper-ha.mp3	ha	helper	haber · he
+helper-hemos.mp3	hemos	helper	haber · we
+helper-han.mp3	han	helper	haber · they
+helper-quiero.mp3	quiero	helper	querer · I
+helper-quieres.mp3	quieres	helper	querer · you
+helper-quiere.mp3	quiere	helper	querer · he
+helper-queremos.mp3	queremos	helper	querer · we
+helper-quieren.mp3	quieren	helper	querer · they
+helper-puedo.mp3	puedo	helper	poder · I
+helper-puedes.mp3	puedes	helper	poder · you
+helper-puede.mp3	puede	helper	poder · he
+helper-podemos.mp3	podemos	helper	poder · we
+helper-pueden.mp3	pueden	helper	poder · they
+helper-tengo-que.mp3	tengo que	helper	tenerque · I
+helper-tienes-que.mp3	tienes que	helper	tenerque · you
+helper-tiene-que.mp3	tiene que	helper	tenerque · he
+helper-tenemos-que.mp3	tenemos que	helper	tenerque · we
+helper-tienen-que.mp3	tienen que	helper	tenerque · they
+helper-necesito.mp3	necesito	helper	necesitar · I
+helper-necesitas.mp3	necesitas	helper	necesitar · you
+helper-necesita.mp3	necesita	helper	necesitar · he
+helper-necesitamos.mp3	necesitamos	helper	necesitar · we
+helper-necesitan.mp3	necesitan	helper	necesitar · they
+helper-me-gusta.mp3	me gusta	helper	gustar · I
+helper-te-gusta.mp3	te gusta	helper	gustar · you
+helper-le-gusta.mp3	le gusta	helper	gustar · he
+helper-nos-gusta.mp3	nos gusta	helper	gustar · we
+helper-les-gusta.mp3	les gusta	helper	gustar · they
+helper-acabo-de.mp3	acabo de	helper	acabar · I
+helper-acabas-de.mp3	acabas de	helper	acabar · you
+helper-acaba-de.mp3	acaba de	helper	acabar · he
+helper-acabamos-de.mp3	acabamos de	helper	acabar · we
+helper-acaban-de.mp3	acaban de	helper	acabar · they
+helper-debo.mp3	debo	helper	deber · I
+helper-debes.mp3	debes	helper	deber · you
+helper-debe.mp3	debe	helper	deber · he
+helper-debemos.mp3	debemos	helper	deber · we
+helper-deben.mp3	deben	helper	deber · they
+present-abro.mp3	abro	present	abrir · I
+preterite-abri.mp3	abrí	preterite	abrir · I
+present-abres.mp3	abres	present	abrir · you
+preterite-abriste.mp3	abriste	preterite	abrir · you
+present-abre.mp3	abre	present	abrir · he
+preterite-abrio.mp3	abrió	preterite	abrir · he
+present-abrimos.mp3	abrimos	present	abrir · we
+present-abren.mp3	abren	present	abrir · they
+preterite-abrieron.mp3	abrieron	preterite	abrir · they
+gerund-abriendo.mp3	abriendo	gerund	abrir
+participle-abierto.mp3	abierto	participle	abrir
+present-ayudo.mp3	ayudo	present	ayudar · I
+preterite-ayude.mp3	ayudé	preterite	ayudar · I
+present-ayudas.mp3	ayudas	present	ayudar · you
+preterite-ayudaste.mp3	ayudaste	preterite	ayudar · you
+present-ayuda.mp3	ayuda	present	ayudar · he
+preterite-ayudo.mp3	ayudó	preterite	ayudar · he
+present-ayudamos.mp3	ayudamos	present	ayudar · we
+present-ayudan.mp3	ayudan	present	ayudar · they
+preterite-ayudaron.mp3	ayudaron	preterite	ayudar · they
+gerund-ayudando.mp3	ayudando	gerund	ayudar
+participle-ayudado.mp3	ayudado	participle	ayudar
+present-bebo.mp3	bebo	present	beber · I
+preterite-bebi.mp3	bebí	preterite	beber · I
+present-bebes.mp3	bebes	present	beber · you
+preterite-bebiste.mp3	bebiste	preterite	beber · you
+present-bebe.mp3	bebe	present	beber · he
+preterite-bebio.mp3	bebió	preterite	beber · he
+present-bebemos.mp3	bebemos	present	beber · we
+preterite-bebimos.mp3	bebimos	preterite	beber · we
+present-beben.mp3	beben	present	beber · they
+preterite-bebieron.mp3	bebieron	preterite	beber · they
+gerund-bebiendo.mp3	bebiendo	gerund	beber
+participle-bebido.mp3	bebido	participle	beber
+present-busco.mp3	busco	present	buscar · I
+preterite-busque.mp3	busqué	preterite	buscar · I
+present-buscas.mp3	buscas	present	buscar · you
+preterite-buscaste.mp3	buscaste	preterite	buscar · you
+present-busca.mp3	busca	present	buscar · he
+preterite-busco.mp3	buscó	preterite	buscar · he
+present-buscamos.mp3	buscamos	present	buscar · we
+present-buscan.mp3	buscan	present	buscar · they
+preterite-buscaron.mp3	buscaron	preterite	buscar · they
+gerund-buscando.mp3	buscando	gerund	buscar
+participle-buscado.mp3	buscado	participle	buscar
+present-cierro.mp3	cierro	present	cerrar · I
+preterite-cerre.mp3	cerré	preterite	cerrar · I
+present-cierras.mp3	cierras	present	cerrar · you
+preterite-cerraste.mp3	cerraste	preterite	cerrar · you
+present-cierra.mp3	cierra	present	cerrar · he
+preterite-cerro.mp3	cerró	preterite	cerrar · he
+present-cerramos.mp3	cerramos	present	cerrar · we
+present-cierran.mp3	cierran	present	cerrar · they
+preterite-cerraron.mp3	cerraron	preterite	cerrar · they
+gerund-cerrando.mp3	cerrando	gerund	cerrar
+participle-cerrado.mp3	cerrado	participle	cerrar
+present-como.mp3	como	present	comer · I
+preterite-comi.mp3	comí	preterite	comer · I
+present-comes.mp3	comes	present	comer · you
+preterite-comiste.mp3	comiste	preterite	comer · you
+present-come.mp3	come	present	comer · he
+preterite-comio.mp3	comió	preterite	comer · he
+present-comemos.mp3	comemos	present	comer · we
+preterite-comimos.mp3	comimos	preterite	comer · we
+present-comen.mp3	comen	present	comer · they
+preterite-comieron.mp3	comieron	preterite	comer · they
+gerund-comiendo.mp3	comiendo	gerund	comer
+participle-comido.mp3	comido	participle	comer
+present-compro.mp3	compro	present	comprar · I
+preterite-compre.mp3	compré	preterite	comprar · I
+present-compras.mp3	compras	present	comprar · you
+preterite-compraste.mp3	compraste	preterite	comprar · you
+present-compra.mp3	compra	present	comprar · he
+preterite-compro.mp3	compró	preterite	comprar · he
+present-compramos.mp3	compramos	present	comprar · we
+present-compran.mp3	compran	present	comprar · they
+preterite-compraron.mp3	compraron	preterite	comprar · they
+gerund-comprando.mp3	comprando	gerund	comprar
+participle-comprado.mp3	comprado	participle	comprar
+present-conozco.mp3	conozco	present	conocer · I
+preterite-conoci.mp3	conocí	preterite	conocer · I
+present-conoces.mp3	conoces	present	conocer · you
+preterite-conociste.mp3	conociste	preterite	conocer · you
+present-conoce.mp3	conoce	present	conocer · he
+preterite-conocio.mp3	conoció	preterite	conocer · he
+present-conocemos.mp3	conocemos	present	conocer · we
+preterite-conocimos.mp3	conocimos	preterite	conocer · we
+present-conocen.mp3	conocen	present	conocer · they
+preterite-conocieron.mp3	conocieron	preterite	conocer · they
+gerund-conociendo.mp3	conociendo	gerund	conocer
+participle-conocido.mp3	conocido	participle	conocer
+present-doy.mp3	doy	present	dar · I
+preterite-di.mp3	di	preterite	dar · I
+present-das.mp3	das	present	dar · you
+preterite-diste.mp3	diste	preterite	dar · you
+present-da.mp3	da	present	dar · he
+preterite-dio.mp3	dio	preterite	dar · he
+present-damos.mp3	damos	present	dar · we
+preterite-dimos.mp3	dimos	preterite	dar · we
+present-dan.mp3	dan	present	dar · they
+preterite-dieron.mp3	dieron	preterite	dar · they
+gerund-dando.mp3	dando	gerund	dar
+participle-dado.mp3	dado	participle	dar
+present-digo.mp3	digo	present	decir · I
+preterite-dije.mp3	dije	preterite	decir · I
+present-dices.mp3	dices	present	decir · you
+preterite-dijiste.mp3	dijiste	preterite	decir · you
+present-dice.mp3	dice	present	decir · he
+preterite-dijo.mp3	dijo	preterite	decir · he
+present-decimos.mp3	decimos	present	decir · we
+preterite-dijimos.mp3	dijimos	preterite	decir · we
+present-dicen.mp3	dicen	present	decir · they
+preterite-dijeron.mp3	dijeron	preterite	decir · they
+gerund-diciendo.mp3	diciendo	gerund	decir
+participle-dicho.mp3	dicho	participle	decir
+present-duermo.mp3	duermo	present	dormir · I
+preterite-dormi.mp3	dormí	preterite	dormir · I
+present-duermes.mp3	duermes	present	dormir · you
+preterite-dormiste.mp3	dormiste	preterite	dormir · you
+present-duerme.mp3	duerme	present	dormir · he
+preterite-durmio.mp3	durmió	preterite	dormir · he
+present-dormimos.mp3	dormimos	present	dormir · we
+present-duermen.mp3	duermen	present	dormir · they
+preterite-durmieron.mp3	durmieron	preterite	dormir · they
+gerund-durmiendo.mp3	durmiendo	gerund	dormir
+participle-dormido.mp3	dormido	participle	dormir
+present-empiezo.mp3	empiezo	present	empezar · I
+preterite-empece.mp3	empecé	preterite	empezar · I
+present-empiezas.mp3	empiezas	present	empezar · you
+preterite-empezaste.mp3	empezaste	preterite	empezar · you
+present-empieza.mp3	empieza	present	empezar · he
+preterite-empezo.mp3	empezó	preterite	empezar · he
+present-empezamos.mp3	empezamos	present	empezar · we
+present-empiezan.mp3	empiezan	present	empezar · they
+preterite-empezaron.mp3	empezaron	preterite	empezar · they
+gerund-empezando.mp3	empezando	gerund	empezar
+participle-empezado.mp3	empezado	participle	empezar
+present-encuentro.mp3	encuentro	present	encontrar · I
+preterite-encontre.mp3	encontré	preterite	encontrar · I
+present-encuentras.mp3	encuentras	present	encontrar · you
+preterite-encontraste.mp3	encontraste	preterite	encontrar · you
+present-encuentra.mp3	encuentra	present	encontrar · he
+preterite-encontro.mp3	encontró	preterite	encontrar · he
+present-encontramos.mp3	encontramos	present	encontrar · we
+present-encuentran.mp3	encuentran	present	encontrar · they
+preterite-encontraron.mp3	encontraron	preterite	encontrar · they
+gerund-encontrando.mp3	encontrando	gerund	encontrar
+participle-encontrado.mp3	encontrado	participle	encontrar
+present-entiendo.mp3	entiendo	present	entender · I
+preterite-entendi.mp3	entendí	preterite	entender · I
+present-entiendes.mp3	entiendes	present	entender · you
+preterite-entendiste.mp3	entendiste	preterite	entender · you
+present-entiende.mp3	entiende	present	entender · he
+preterite-entendio.mp3	entendió	preterite	entender · he
+present-entendemos.mp3	entendemos	present	entender · we
+preterite-entendimos.mp3	entendimos	preterite	entender · we
+present-entienden.mp3	entienden	present	entender · they
+preterite-entendieron.mp3	entendieron	preterite	entender · they
+gerund-entendiendo.mp3	entendiendo	gerund	entender
+participle-entendido.mp3	entendido	participle	entender
+present-escribo.mp3	escribo	present	escribir · I
+preterite-escribi.mp3	escribí	preterite	escribir · I
+present-escribes.mp3	escribes	present	escribir · you
+preterite-escribiste.mp3	escribiste	preterite	escribir · you
+present-escribe.mp3	escribe	present	escribir · he
+preterite-escribio.mp3	escribió	preterite	escribir · he
+present-escribimos.mp3	escribimos	present	escribir · we
+present-escriben.mp3	escriben	present	escribir · they
+preterite-escribieron.mp3	escribieron	preterite	escribir · they
+gerund-escribiendo.mp3	escribiendo	gerund	escribir
+participle-escrito.mp3	escrito	participle	escribir
+present-escucho.mp3	escucho	present	escuchar · I
+preterite-escuche.mp3	escuché	preterite	escuchar · I
+present-escuchas.mp3	escuchas	present	escuchar · you
+preterite-escuchaste.mp3	escuchaste	preterite	escuchar · you
+present-escucha.mp3	escucha	present	escuchar · he
+preterite-escucho.mp3	escuchó	preterite	escuchar · he
+present-escuchamos.mp3	escuchamos	present	escuchar · we
+present-escuchan.mp3	escuchan	present	escuchar · they
+preterite-escucharon.mp3	escucharon	preterite	escuchar · they
+gerund-escuchando.mp3	escuchando	gerund	escuchar
+participle-escuchado.mp3	escuchado	participle	escuchar
+present-espero.mp3	espero	present	esperar · I
+preterite-espere.mp3	esperé	preterite	esperar · I
+present-esperas.mp3	esperas	present	esperar · you
+preterite-esperaste.mp3	esperaste	preterite	esperar · you
+present-espera.mp3	espera	present	esperar · he
+preterite-espero.mp3	esperó	preterite	esperar · he
+present-esperamos.mp3	esperamos	present	esperar · we
+present-esperan.mp3	esperan	present	esperar · they
+preterite-esperaron.mp3	esperaron	preterite	esperar · they
+gerund-esperando.mp3	esperando	gerund	esperar
+participle-esperado.mp3	esperado	participle	esperar
+preterite-estuve.mp3	estuve	preterite	estar · I
+preterite-estuviste.mp3	estuviste	preterite	estar · you
+preterite-estuvo.mp3	estuvo	preterite	estar · he
+preterite-estuvimos.mp3	estuvimos	preterite	estar · we
+preterite-estuvieron.mp3	estuvieron	preterite	estar · they
+gerund-estando.mp3	estando	gerund	estar
+participle-estado.mp3	estado	participle	estar
+present-estudio.mp3	estudio	present	estudiar · I
+preterite-estudie.mp3	estudié	preterite	estudiar · I
+present-estudias.mp3	estudias	present	estudiar · you
+preterite-estudiaste.mp3	estudiaste	preterite	estudiar · you
+present-estudia.mp3	estudia	present	estudiar · he
+preterite-estudio.mp3	estudió	preterite	estudiar · he
+present-estudiamos.mp3	estudiamos	present	estudiar · we
+present-estudian.mp3	estudian	present	estudiar · they
+preterite-estudiaron.mp3	estudiaron	preterite	estudiar · they
+gerund-estudiando.mp3	estudiando	gerund	estudiar
+participle-estudiado.mp3	estudiado	participle	estudiar
+present-hablo.mp3	hablo	present	hablar · I
+preterite-hable.mp3	hablé	preterite	hablar · I
+present-hablas.mp3	hablas	present	hablar · you
+preterite-hablaste.mp3	hablaste	preterite	hablar · you
+present-habla.mp3	habla	present	hablar · he
+preterite-hablo.mp3	habló	preterite	hablar · he
+present-hablamos.mp3	hablamos	present	hablar · we
+present-hablan.mp3	hablan	present	hablar · they
+preterite-hablaron.mp3	hablaron	preterite	hablar · they
+gerund-hablando.mp3	hablando	gerund	hablar
+participle-hablado.mp3	hablado	participle	hablar
+present-hago.mp3	hago	present	hacer · I
+preterite-hice.mp3	hice	preterite	hacer · I
+present-haces.mp3	haces	present	hacer · you
+preterite-hiciste.mp3	hiciste	preterite	hacer · you
+present-hace.mp3	hace	present	hacer · he
+preterite-hizo.mp3	hizo	preterite	hacer · he
+present-hacemos.mp3	hacemos	present	hacer · we
+preterite-hicimos.mp3	hicimos	preterite	hacer · we
+present-hacen.mp3	hacen	present	hacer · they
+preterite-hicieron.mp3	hicieron	preterite	hacer · they
+gerund-haciendo.mp3	haciendo	gerund	hacer
+participle-hecho.mp3	hecho	participle	hacer
+preterite-fui.mp3	fui	preterite	ir · I
+preterite-fuiste.mp3	fuiste	preterite	ir · you
+preterite-fue.mp3	fue	preterite	ir · he
+preterite-fuimos.mp3	fuimos	preterite	ir · we
+preterite-fueron.mp3	fueron	preterite	ir · they
+gerund-yendo.mp3	yendo	gerund	ir
+participle-ido.mp3	ido	participle	ir
+present-juego.mp3	juego	present	jugar · I
+preterite-jugue.mp3	jugué	preterite	jugar · I
+present-juegas.mp3	juegas	present	jugar · you
+preterite-jugaste.mp3	jugaste	preterite	jugar · you
+present-juega.mp3	juega	present	jugar · he
+preterite-jugo.mp3	jugó	preterite	jugar · he
+present-jugamos.mp3	jugamos	present	jugar · we
+present-juegan.mp3	juegan	present	jugar · they
+preterite-jugaron.mp3	jugaron	preterite	jugar · they
+gerund-jugando.mp3	jugando	gerund	jugar
+participle-jugado.mp3	jugado	participle	jugar
+present-leo.mp3	leo	present	leer · I
+preterite-lei.mp3	leí	preterite	leer · I
+present-lees.mp3	lees	present	leer · you
+preterite-leiste.mp3	leíste	preterite	leer · you
+present-lee.mp3	lee	present	leer · he
+preterite-leyo.mp3	leyó	preterite	leer · he
+present-leemos.mp3	leemos	present	leer · we
+preterite-leimos.mp3	leímos	preterite	leer · we
+present-leen.mp3	leen	present	leer · they
+preterite-leyeron.mp3	leyeron	preterite	leer · they
+gerund-leyendo.mp3	leyendo	gerund	leer
+participle-leido.mp3	leído	participle	leer
+present-llego.mp3	llego	present	llegar · I
+preterite-llegue.mp3	llegué	preterite	llegar · I
+present-llegas.mp3	llegas	present	llegar · you
+preterite-llegaste.mp3	llegaste	preterite	llegar · you
+present-llega.mp3	llega	present	llegar · he
+preterite-llego.mp3	llegó	preterite	llegar · he
+present-llegamos.mp3	llegamos	present	llegar · we
+present-llegan.mp3	llegan	present	llegar · they
+preterite-llegaron.mp3	llegaron	preterite	llegar · they
+gerund-llegando.mp3	llegando	gerund	llegar
+participle-llegado.mp3	llegado	participle	llegar
+present-miro.mp3	miro	present	mirar · I
+preterite-mire.mp3	miré	preterite	mirar · I
+present-miras.mp3	miras	present	mirar · you
+preterite-miraste.mp3	miraste	preterite	mirar · you
+present-mira.mp3	mira	present	mirar · he
+preterite-miro.mp3	miró	preterite	mirar · he
+present-miramos.mp3	miramos	present	mirar · we
+present-miran.mp3	miran	present	mirar · they
+preterite-miraron.mp3	miraron	preterite	mirar · they
+gerund-mirando.mp3	mirando	gerund	mirar
+participle-mirado.mp3	mirado	participle	mirar
+preterite-necesite.mp3	necesité	preterite	necesitar · I
+preterite-necesitaste.mp3	necesitaste	preterite	necesitar · you
+preterite-necesito.mp3	necesitó	preterite	necesitar · he
+preterite-necesitaron.mp3	necesitaron	preterite	necesitar · they
+gerund-necesitando.mp3	necesitando	gerund	necesitar
+participle-necesitado.mp3	necesitado	participle	necesitar
+present-pago.mp3	pago	present	pagar · I
+preterite-pague.mp3	pagué	preterite	pagar · I
+present-pagas.mp3	pagas	present	pagar · you
+preterite-pagaste.mp3	pagaste	preterite	pagar · you
+present-paga.mp3	paga	present	pagar · he
+preterite-pago.mp3	pagó	preterite	pagar · he
+present-pagamos.mp3	pagamos	present	pagar · we
+present-pagan.mp3	pagan	present	pagar · they
+preterite-pagaron.mp3	pagaron	preterite	pagar · they
+gerund-pagando.mp3	pagando	gerund	pagar
+participle-pagado.mp3	pagado	participle	pagar
+present-pido.mp3	pido	present	pedir · I
+preterite-pedi.mp3	pedí	preterite	pedir · I
+present-pides.mp3	pides	present	pedir · you
+preterite-pediste.mp3	pediste	preterite	pedir · you
+present-pide.mp3	pide	present	pedir · he
+preterite-pidio.mp3	pidió	preterite	pedir · he
+present-pedimos.mp3	pedimos	present	pedir · we
+present-piden.mp3	piden	present	pedir · they
+preterite-pidieron.mp3	pidieron	preterite	pedir · they
+gerund-pidiendo.mp3	pidiendo	gerund	pedir
+participle-pedido.mp3	pedido	participle	pedir
+present-pienso.mp3	pienso	present	pensar · I
+preterite-pense.mp3	pensé	preterite	pensar · I
+present-piensas.mp3	piensas	present	pensar · you
+preterite-pensaste.mp3	pensaste	preterite	pensar · you
+present-piensa.mp3	piensa	present	pensar · he
+preterite-penso.mp3	pensó	preterite	pensar · he
+present-pensamos.mp3	pensamos	present	pensar · we
+present-piensan.mp3	piensan	present	pensar · they
+preterite-pensaron.mp3	pensaron	preterite	pensar · they
+gerund-pensando.mp3	pensando	gerund	pensar
+participle-pensado.mp3	pensado	participle	pensar
+present-pongo.mp3	pongo	present	poner · I
+preterite-puse.mp3	puse	preterite	poner · I
+present-pones.mp3	pones	present	poner · you
+preterite-pusiste.mp3	pusiste	preterite	poner · you
+present-pone.mp3	pone	present	poner · he
+preterite-puso.mp3	puso	preterite	poner · he
+present-ponemos.mp3	ponemos	present	poner · we
+preterite-pusimos.mp3	pusimos	preterite	poner · we
+present-ponen.mp3	ponen	present	poner · they
+preterite-pusieron.mp3	pusieron	preterite	poner · they
+gerund-poniendo.mp3	poniendo	gerund	poner
+participle-puesto.mp3	puesto	participle	poner
+preterite-quise.mp3	quise	preterite	querer · I
+preterite-quisiste.mp3	quisiste	preterite	querer · you
+preterite-quiso.mp3	quiso	preterite	querer · he
+preterite-quisimos.mp3	quisimos	preterite	querer · we
+preterite-quisieron.mp3	quisieron	preterite	querer · they
+gerund-queriendo.mp3	queriendo	gerund	querer
+participle-querido.mp3	querido	participle	querer
+present-se.mp3	sé	present	saber · I
+preterite-supe.mp3	supe	preterite	saber · I
+present-sabes.mp3	sabes	present	saber · you
+preterite-supiste.mp3	supiste	preterite	saber · you
+present-sabe.mp3	sabe	present	saber · he
+preterite-supo.mp3	supo	preterite	saber · he
+present-sabemos.mp3	sabemos	present	saber · we
+preterite-supimos.mp3	supimos	preterite	saber · we
+present-saben.mp3	saben	present	saber · they
+preterite-supieron.mp3	supieron	preterite	saber · they
+gerund-sabiendo.mp3	sabiendo	gerund	saber
+participle-sabido.mp3	sabido	participle	saber
+present-salgo.mp3	salgo	present	salir · I
+preterite-sali.mp3	salí	preterite	salir · I
+present-sales.mp3	sales	present	salir · you
+preterite-saliste.mp3	saliste	preterite	salir · you
+present-sale.mp3	sale	present	salir · he
+preterite-salio.mp3	salió	preterite	salir · he
+present-salimos.mp3	salimos	present	salir · we
+present-salen.mp3	salen	present	salir · they
+preterite-salieron.mp3	salieron	preterite	salir · they
+gerund-saliendo.mp3	saliendo	gerund	salir
+participle-salido.mp3	salido	participle	salir
+present-soy.mp3	soy	present	ser · I
+present-eres.mp3	eres	present	ser · you
+present-es.mp3	es	present	ser · he
+present-somos.mp3	somos	present	ser · we
+present-son.mp3	son	present	ser · they
+gerund-siendo.mp3	siendo	gerund	ser
+participle-sido.mp3	sido	participle	ser
+present-tengo.mp3	tengo	present	tener · I
+preterite-tuve.mp3	tuve	preterite	tener · I
+present-tienes.mp3	tienes	present	tener · you
+preterite-tuviste.mp3	tuviste	preterite	tener · you
+present-tiene.mp3	tiene	present	tener · he
+preterite-tuvo.mp3	tuvo	preterite	tener · he
+present-tenemos.mp3	tenemos	present	tener · we
+preterite-tuvimos.mp3	tuvimos	preterite	tener · we
+present-tienen.mp3	tienen	present	tener · they
+preterite-tuvieron.mp3	tuvieron	preterite	tener · they
+gerund-teniendo.mp3	teniendo	gerund	tener
+participle-tenido.mp3	tenido	participle	tener
+present-termino.mp3	termino	present	terminar · I
+preterite-termine.mp3	terminé	preterite	terminar · I
+present-terminas.mp3	terminas	present	terminar · you
+preterite-terminaste.mp3	terminaste	preterite	terminar · you
+present-termina.mp3	termina	present	terminar · he
+preterite-termino.mp3	terminó	preterite	terminar · he
+present-terminamos.mp3	terminamos	present	terminar · we
+present-terminan.mp3	terminan	present	terminar · they
+preterite-terminaron.mp3	terminaron	preterite	terminar · they
+gerund-terminando.mp3	terminando	gerund	terminar
+participle-terminado.mp3	terminado	participle	terminar
+present-tomo.mp3	tomo	present	tomar · I
+preterite-tome.mp3	tomé	preterite	tomar · I
+present-tomas.mp3	tomas	present	tomar · you
+preterite-tomaste.mp3	tomaste	preterite	tomar · you
+present-toma.mp3	toma	present	tomar · he
+preterite-tomo.mp3	tomó	preterite	tomar · he
+present-tomamos.mp3	tomamos	present	tomar · we
+present-toman.mp3	toman	present	tomar · they
+preterite-tomaron.mp3	tomaron	preterite	tomar · they
+gerund-tomando.mp3	tomando	gerund	tomar
+participle-tomado.mp3	tomado	participle	tomar
+present-trabajo.mp3	trabajo	present	trabajar · I
+preterite-trabaje.mp3	trabajé	preterite	trabajar · I
+present-trabajas.mp3	trabajas	present	trabajar · you
+preterite-trabajaste.mp3	trabajaste	preterite	trabajar · you
+present-trabaja.mp3	trabaja	present	trabajar · he
+preterite-trabajo.mp3	trabajó	preterite	trabajar · he
+present-trabajamos.mp3	trabajamos	present	trabajar · we
+present-trabajan.mp3	trabajan	present	trabajar · they
+preterite-trabajaron.mp3	trabajaron	preterite	trabajar · they
+gerund-trabajando.mp3	trabajando	gerund	trabajar
+participle-trabajado.mp3	trabajado	participle	trabajar
+present-uso.mp3	uso	present	usar · I
+preterite-use.mp3	usé	preterite	usar · I
+present-usas.mp3	usas	present	usar · you
+preterite-usaste.mp3	usaste	preterite	usar · you
+present-usa.mp3	usa	present	usar · he
+preterite-uso.mp3	usó	preterite	usar · he
+present-usamos.mp3	usamos	present	usar · we
+present-usan.mp3	usan	present	usar · they
+preterite-usaron.mp3	usaron	preterite	usar · they
+gerund-usando.mp3	usando	gerund	usar
+participle-usado.mp3	usado	participle	usar
+present-vengo.mp3	vengo	present	venir · I
+preterite-vine.mp3	vine	preterite	venir · I
+present-vienes.mp3	vienes	present	venir · you
+preterite-viniste.mp3	viniste	preterite	venir · you
+present-viene.mp3	viene	present	venir · he
+preterite-vino.mp3	vino	preterite	venir · he
+present-venimos.mp3	venimos	present	venir · we
+preterite-vinimos.mp3	vinimos	preterite	venir · we
+present-vienen.mp3	vienen	present	venir · they
+preterite-vinieron.mp3	vinieron	preterite	venir · they
+gerund-viniendo.mp3	viniendo	gerund	venir
+participle-venido.mp3	venido	participle	venir
+present-veo.mp3	veo	present	ver · I
+preterite-vi.mp3	vi	preterite	ver · I
+present-ves.mp3	ves	present	ver · you
+preterite-viste.mp3	viste	preterite	ver · you
+present-ve.mp3	ve	present	ver · he
+preterite-vio.mp3	vio	preterite	ver · he
+present-vemos.mp3	vemos	present	ver · we
+preterite-vimos.mp3	vimos	preterite	ver · we
+present-ven.mp3	ven	present	ver · they
+preterite-vieron.mp3	vieron	preterite	ver · they
+gerund-viendo.mp3	viendo	gerund	ver
+participle-visto.mp3	visto	participle	ver
+present-viajo.mp3	viajo	present	viajar · I
+preterite-viaje.mp3	viajé	preterite	viajar · I
+present-viajas.mp3	viajas	present	viajar · you
+preterite-viajaste.mp3	viajaste	preterite	viajar · you
+present-viaja.mp3	viaja	present	viajar · he
+preterite-viajo.mp3	viajó	preterite	viajar · he
+present-viajamos.mp3	viajamos	present	viajar · we
+present-viajan.mp3	viajan	present	viajar · they
+preterite-viajaron.mp3	viajaron	preterite	viajar · they
+gerund-viajando.mp3	viajando	gerund	viajar
+participle-viajado.mp3	viajado	participle	viajar
+present-vivo.mp3	vivo	present	vivir · I
+preterite-vivi.mp3	viví	preterite	vivir · I
+present-vives.mp3	vives	present	vivir · you
+preterite-viviste.mp3	viviste	preterite	vivir · you
+present-vive.mp3	vive	present	vivir · he
+preterite-vivio.mp3	vivió	preterite	vivir · he
+present-vivimos.mp3	vivimos	present	vivir · we
+present-viven.mp3	viven	present	vivir · they
+preterite-vivieron.mp3	vivieron	preterite	vivir · they
+gerund-viviendo.mp3	viviendo	gerund	vivir
+participle-vivido.mp3	vivido	participle	vivir
+present-vuelvo.mp3	vuelvo	present	volver · I
+preterite-volvi.mp3	volví	preterite	volver · I
+present-vuelves.mp3	vuelves	present	volver · you
+preterite-volviste.mp3	volviste	preterite	volver · you
+present-vuelve.mp3	vuelve	present	volver · he
+preterite-volvio.mp3	volvió	preterite	volver · he
+present-volvemos.mp3	volvemos	present	volver · we
+preterite-volvimos.mp3	volvimos	preterite	volver · we
+present-vuelven.mp3	vuelven	present	volver · they
+preterite-volvieron.mp3	volvieron	preterite	volver · they
+gerund-volviendo.mp3	volviendo	gerund	volver
+participle-vuelto.mp3	vuelto	participle	volver
+complement-la-ventana.mp3	la ventana	complement	the window
+complement-la-puerta.mp3	la puerta	complement	the door
+complement-a-mi-amigo.mp3	a mi amigo	complement	my friend
+complement-con-la-cena.mp3	con la cena	complement	with dinner
+complement-agua.mp3	agua	complement	water
+complement-un-cafe.mp3	un café	complement	a coffee
+complement-mis-llaves.mp3	mis llaves	complement	my keys
+complement-un-taxi.mp3	un taxi	complement	a taxi
+complement-algo.mp3	algo	complement	something
+complement-en-casa.mp3	en casa	complement	at home
+complement-una-ensalada.mp3	una ensalada	complement	a salad
+complement-ahora.mp3	ahora	complement	now
+complement-comida.mp3	comida	complement	food
+complement-un-billete.mp3	un billete	complement	a ticket
+complement-algo-para-la-cena.mp3	algo para la cena	complement	something for dinner
+complement-a-su-hermana.mp3	a su hermana	complement	his sister
+complement-la-ciudad.mp3	la ciudad	complement	the city
+complement-este-lugar.mp3	este lugar	complement	this place
+complement-un-regalo.mp3	un regalo	complement	a gift
+complement-las-gracias.mp3	las gracias	complement	thanks
+complement-un-paseo.mp3	un paseo	complement	a walk
+complement-la-verdad.mp3	la verdad	complement	the truth
+complement-que-si.mp3	que sí	complement	yes
+complement-bien.mp3	bien	complement	well
+complement-ocho-horas.mp3	ocho horas	complement	eight hours
+complement-temprano.mp3	temprano	complement	early
+complement-a-las-nueve.mp3	a las nueve	complement	at nine
+complement-manana.mp3	mañana	complement	tomorrow
+complement-la-direccion.mp3	la dirección	complement	the address
+complement-tiempo.mp3	tiempo	complement	time
+complement-el-problema.mp3	el problema	complement	the problem
+complement-todo.mp3	todo	complement	everything
+complement-nada.mp3	nada	complement	nothing
+complement-un-email.mp3	un email	complement	an email
+complement-un-mensaje.mp3	un mensaje	complement	a message
+complement-musica.mp3	música	complement	music
+complement-la-radio.mp3	la radio	complement	the radio
+complement-un-momento.mp3	un momento	complement	a moment
+complement-el-autobus.mp3	el autobús	complement	the bus
+complement-aqui.mp3	aquí	complement	here
+complement-cansado.mp3	cansado	complement	tired
+complement-listo.mp3	listo	complement	ready
+complement-espanol.mp3	español	complement	Spanish
+complement-para-el-examen.mp3	para el examen	complement	for the exam
+complement-con-mi-jefe.mp3	con mi jefe	complement	with my boss
+complement-por-telefono.mp3	por teléfono	complement	on the phone
+complement-mas-despacio.mp3	más despacio	complement	more slowly
+complement-la-cena.mp3	la cena	complement	dinner
+complement-ejercicio.mp3	ejercicio	complement	exercise
+complement-la-compra.mp3	la compra	complement	the shopping
+complement-al-trabajo.mp3	al trabajo	complement	to work
+complement-a-casa.mp3	a casa	complement	home
+complement-al-supermercado.mp3	al supermercado	complement	to the supermarket
+complement-a-la-playa.mp3	a la playa	complement	to the beach
+complement-al-futbol.mp3	al fútbol	complement	soccer
+complement-con-los-ninos.mp3	con los niños	complement	with the kids
+complement-el-periodico.mp3	el periódico	complement	the newspaper
+complement-un-libro.mp3	un libro	complement	a book
+complement-el-menu.mp3	el menú	complement	the menu
+complement-tarde.mp3	tarde	complement	late
+complement-a-las-ocho.mp3	a las ocho	complement	at eight
+complement-la-tele.mp3	la tele	complement	TV
+complement-mas-tiempo.mp3	más tiempo	complement	more time
+complement-un-descanso.mp3	un descanso	complement	a break
+complement-la-cuenta.mp3	la cuenta	complement	the bill
+complement-con-tarjeta.mp3	con tarjeta	complement	by card
+complement-en-efectivo.mp3	en efectivo	complement	in cash
+complement-en-ti.mp3	en ti	complement	about you
+complement-lo-mismo.mp3	lo mismo	complement	the same thing
+complement-mucho.mp3	mucho	complement	a lot
+complement-la-mesa.mp3	la mesa	complement	the table
+complement-la-musica.mp3	la música	complement	the music
+complement-otra-cosa.mp3	otra cosa	complement	something else
+complement-la-respuesta.mp3	la respuesta	complement	the answer
+complement-esta-noche.mp3	esta noche	complement	tonight
+complement-con-amigos.mp3	con amigos	complement	with friends
+complement-profesor.mp3	profesor	complement	a teacher
+complement-de-nueva-york.mp3	de Nueva York	complement	from New York
+complement-muy-simple.mp3	muy simple	complement	very simple
+complement-el-jefe.mp3	el jefe	complement	the boss
+complement-hambre.mp3	hambre	complement	hunger
+complement-un-problema.mp3	un problema	complement	a problem
+complement-un-coche.mp3	un coche	complement	a car
+complement-frio.mp3	frío	complement	cold
+complement-el-trabajo.mp3	el trabajo	complement	work
+complement-pronto.mp3	pronto	complement	soon
+complement-desde-casa.mp3	desde casa	complement	from home
+complement-los-sabados.mp3	los sábados	complement	on Saturdays
+complement-el-telefono.mp3	el teléfono	complement	the phone
+complement-tarjeta.mp3	tarjeta	complement	a card
+complement-a-la-fiesta.mp3	a la fiesta	complement	to the party
+complement-con-nosotros.mp3	con nosotros	complement	with us
+complement-una-pelicula.mp3	una película	complement	a movie
+complement-a-mis-amigos.mp3	a mis amigos	complement	my friends
+complement-a-espana.mp3	a España	complement	to Spain
+complement-en-tren.mp3	en tren	complement	by train
+complement-en-madrid.mp3	en Madrid	complement	in Madrid
+complement-solo.mp3	solo	complement	alone
+complement-cerca.mp3	cerca	complement	nearby
+fixed-phrase-que-tal.mp3	¿Qué tal?	fixed-phrase	How's it going?
+fixed-phrase-como-estas.mp3	¿Cómo estás?	fixed-phrase	How are you?
+fixed-phrase-me-llamo.mp3	Me llamo…	fixed-phrase	My name is…
+fixed-phrase-mucho-gusto.mp3	Mucho gusto.	fixed-phrase	Nice to meet you.
+fixed-phrase-cuanto-cuesta.mp3	¿Cuánto cuesta?	fixed-phrase	How much is it?
+fixed-phrase-la-cuenta-por-favor.mp3	La cuenta, por favor.	fixed-phrase	The bill, please.
+fixed-phrase-me-puede-ayudar.mp3	¿Me puede ayudar?	fixed-phrase	Can you help me?
+fixed-phrase-no-entiendo.mp3	No entiendo.	fixed-phrase	I don't understand.
+fixed-phrase-puede-repetir-por-favor.mp3	¿Puede repetir, por favor?	fixed-phrase	Could you say that again?
+fixed-phrase-mas-despacio-por-favor.mp3	Más despacio, por favor.	fixed-phrase	Slower, please.
+fixed-phrase-como-se-dice.mp3	¿Cómo se dice…?	fixed-phrase	How do you say…?
+fixed-phrase-que-significa.mp3	¿Qué significa…?	fixed-phrase	What does … mean?
+fixed-phrase-donde-esta-el-bano.mp3	¿Dónde está el baño?	fixed-phrase	Where's the bathroom?
+fixed-phrase-lo-siento.mp3	Lo siento.	fixed-phrase	I'm sorry.
+fixed-phrase-de-nada.mp3	De nada.	fixed-phrase	You're welcome.
+fixed-phrase-esta-bien.mp3	Está bien.	fixed-phrase	It's fine.
+fixed-phrase-ya-esta.mp3	Ya está.	fixed-phrase	That's it. / Done.
+fixed-phrase-un-momento.mp3	Un momento.	fixed-phrase	One moment.
+fixed-phrase-con-permiso.mp3	Con permiso.	fixed-phrase	Excuse me. (squeezing past)
+fixed-phrase-perdon.mp3	Perdón.	fixed-phrase	Sorry. / Excuse me. (getting attention)
+complement-ayer.mp3	ayer	complement	yesterday

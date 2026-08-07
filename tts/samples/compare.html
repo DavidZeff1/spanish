@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>Voice comparison</title><style>
+:root{color-scheme:light dark}
+body{font:15px/1.5 -apple-system,system-ui,sans-serif;margin:0;padding:2rem;max-width:1000px}
+h1{font-size:1.3rem;margin:0 0 .3rem}
+p.sub{margin:0 0 1.6rem;color:#777;max-width:62ch}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:.55rem .5rem;border-bottom:1px solid #8884}
+th{font-weight:600;width:34%}
+th .ph{display:block;font-size:1.15rem}
+th small{color:#888;font-weight:400;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase}
+thead th{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#888;font-weight:600}
+button.p{font:inherit;padding:.4rem .8rem;border:1px solid #8886;border-radius:3px;
+  background:transparent;color:inherit;cursor:pointer;width:100%}
+button.p:hover{border-color:#2B4EC7;color:#2B4EC7}
+button.p.on{background:#2B4EC7;color:#fff;border-color:#2B4EC7}
+.note{margin-top:1.8rem;padding:.9rem 1rem;border-left:3px solid #C8871A;background:#C8871A18;
+  font-size:.9rem;line-height:1.6;max-width:70ch}
+</style></head><body>
+<h1>Which voice, and does the accent hold up?</h1>
+<p class="sub">Same phrase across all five, so you can compare like for like. The phrases were picked to expose an English accent &mdash; if any of these sound American speaking Spanish or German, the clip is worse for learning than the free browser voice already in the app.</p>
+<table><thead><tr><th>Phrase</th><th>Daniel</th><th>George</th><th>Brian</th><th>Bill</th><th>Adam</th></tr></thead><tbody><tr><th><span class="ph">trabajo</span><small>ES · the jota</small></th><td><button class="p" data-src="daniel-1-trabajo.mp3">Daniel</button></td><td><button class="p" data-src="george-1-trabajo.mp3">George</button></td><td><button class="p" data-src="brian-1-trabajo.mp3">Brian</button></td><td><button class="p" data-src="bill-1-trabajo.mp3">Bill</button></td><td><button class="p" data-src="adam-1-trabajo.mp3">Adam</button></td></tr><tr><th><span class="ph">La cuenta, por favor.</span><small>ES · linking + tapped r</small></th><td><button class="p" data-src="daniel-2-cuenta.mp3">Daniel</button></td><td><button class="p" data-src="george-2-cuenta.mp3">George</button></td><td><button class="p" data-src="brian-2-cuenta.mp3">Brian</button></td><td><button class="p" data-src="bill-2-cuenta.mp3">Bill</button></td><td><button class="p" data-src="adam-2-cuenta.mp3">Adam</button></td></tr><tr><th><span class="ph">¿Cuánto cuesta?</span><small>ES · question intonation</small></th><td><button class="p" data-src="daniel-3-cuanto.mp3">Daniel</button></td><td><button class="p" data-src="george-3-cuanto.mp3">George</button></td><td><button class="p" data-src="brian-3-cuanto.mp3">Brian</button></td><td><button class="p" data-src="bill-3-cuanto.mp3">Bill</button></td><td><button class="p" data-src="adam-3-cuanto.mp3">Adam</button></td></tr><tr><th><span class="ph">möchte</span><small>DE · ö plus the ch</small></th><td><button class="p" data-src="daniel-4-moechte.mp3">Daniel</button></td><td><button class="p" data-src="george-4-moechte.mp3">George</button></td><td><button class="p" data-src="brian-4-moechte.mp3">Brian</button></td><td><button class="p" data-src="bill-4-moechte.mp3">Bill</button></td><td><button class="p" data-src="adam-4-moechte.mp3">Adam</button></td></tr><tr><th><span class="ph">Ich verstehe nicht.</span><small>DE · the ich-laut</small></th><td><button class="p" data-src="daniel-5-nicht.mp3">Daniel</button></td><td><button class="p" data-src="george-5-nicht.mp3">George</button></td><td><button class="p" data-src="brian-5-nicht.mp3">Brian</button></td><td><button class="p" data-src="bill-5-nicht.mp3">Bill</button></td><td><button class="p" data-src="adam-5-nicht.mp3">Adam</button></td></tr><tr><th><span class="ph">Entschuldigung.</span><small>DE · consonant cluster</small></th><td><button class="p" data-src="daniel-6-entschul.mp3">Daniel</button></td><td><button class="p" data-src="george-6-entschul.mp3">George</button></td><td><button class="p" data-src="brian-6-entschul.mp3">Brian</button></td><td><button class="p" data-src="bill-6-entschul.mp3">Bill</button></td><td><button class="p" data-src="adam-6-entschul.mp3">Adam</button></td></tr></tbody></table>
+<div class="note"><b>What to listen for.</b> Spanish: is <i>trabajo</i>'s j a throaty jota or an English h? Is the r in <i>por favor</i> tapped? German: is <i>ich</i> a soft hiss or a hard k? Is the &ouml; in <i>m&ouml;chte</i> rounded or flattened to &ldquo;er&rdquo;?</div>
+<script>
+var cur=null;
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button.p'); if(!b) return;
+  if(cur){cur.pause();}
+  document.querySelectorAll('button.p.on').forEach(function(x){x.classList.remove('on');});
+  cur=new Audio(b.dataset.src); b.classList.add('on');
+  cur.addEventListener('ended',function(){b.classList.remove('on');});
+  cur.play();
+});
+</script></body></html>

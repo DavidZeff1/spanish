@@ -1,0 +1,231 @@
+yo
+tú
+él
+nosotros
+ellos
+a mí
+a ti
+a él
+a nosotros
+a ellos
+Qué
+Dónde
+Cuándo
+Por qué
+Cómo
+Con quién
+abrir
+ayudar
+beber
+buscar
+cerrar
+comer
+comprar
+conocer
+dar
+decir
+dormir
+empezar
+encontrar
+entender
+escribir
+escuchar
+esperar
+estar
+estudiar
+hablar
+hacer
+ir
+jugar
+leer
+llegar
+mirar
+necesitar
+pagar
+pedir
+pensar
+poner
+querer
+saber
+salir
+ser
+tener
+terminar
+tomar
+trabajar
+usar
+venir
+ver
+viajar
+vivir
+volver
+estoy
+estás
+está
+estamos
+están
+voy
+vas
+va
+vamos
+van
+he
+has
+ha
+hemos
+han
+quiero
+quieres
+quiere
+queremos
+quieren
+puedo
+puedes
+puede
+podemos
+pueden
+tengo que
+tienes que
+tiene que
+tenemos que
+tienen que
+necesito
+necesitas
+necesita
+necesitamos
+necesitan
+me gusta
+te gusta
+le gusta
+nos gusta
+les gusta
+acabo de
+acabas de
+acaba de
+acabamos de
+acaban de
+debo
+debes
+debe
+debemos
+deben
+la ventana
+la puerta
+a mi amigo
+con la cena
+agua
+un café
+mis llaves
+un taxi
+algo
+en casa
+una ensalada
+ahora
+comida
+un billete
+algo para la cena
+a su hermana
+la ciudad
+este lugar
+un regalo
+las gracias
+un paseo
+la verdad
+que sí
+bien
+ocho horas
+temprano
+a las nueve
+mañana
+la dirección
+tiempo
+el problema
+todo
+nada
+un email
+un mensaje
+música
+la radio
+un momento
+el autobús
+aquí
+cansado
+listo
+español
+para el examen
+con mi jefe
+por teléfono
+más despacio
+la cena
+ejercicio
+la compra
+al trabajo
+a casa
+al supermercado
+a la playa
+al fútbol
+con los niños
+el periódico
+un libro
+el menú
+tarde
+a las ocho
+la tele
+más tiempo
+un descanso
+la cuenta
+con tarjeta
+en efectivo
+en ti
+lo mismo
+mucho
+la mesa
+la música
+otra cosa
+la respuesta
+esta noche
+con amigos
+profesor
+de Nueva York
+muy simple
+el jefe
+hambre
+un problema
+un coche
+frío
+el trabajo
+pronto
+desde casa
+los sábados
+el teléfono
+tarjeta
+a la fiesta
+con nosotros
+una película
+a mis amigos
+a España
+en tren
+en Madrid
+solo
+cerca
+¿Qué tal?
+¿Cómo estás?
+Me llamo…
+Mucho gusto.
+¿Cuánto cuesta?
+La cuenta, por favor.
+¿Me puede ayudar?
+No entiendo.
+¿Puede repetir, por favor?
+Más despacio, por favor.
+¿Cómo se dice…?
+¿Qué significa…?
+¿Dónde está el baño?
+Lo siento.
+De nada.
+Está bien.
+Ya está.
+Un momento.
+Con permiso.
+Perdón.
+ayer

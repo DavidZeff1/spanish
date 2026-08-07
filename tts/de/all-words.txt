@@ -1,0 +1,370 @@
+ich
+du
+er
+wir
+ihr
+sie
+Was
+Wo
+Wann
+Warum
+Wie
+Mit wem
+anfangen
+anrufen
+arbeiten
+aufstehen
+bezahlen
+bleiben
+brauchen
+bringen
+denken
+einkaufen
+essen
+fahren
+finden
+fragen
+geben
+gehen
+haben
+helfen
+hören
+kaufen
+kommen
+lernen
+lesen
+machen
+mitkommen
+nehmen
+öffnen
+reisen
+sagen
+schlafen
+schreiben
+sehen
+sein
+spielen
+sprechen
+suchen
+treffen
+trinken
+vergessen
+verstehen
+warten
+wissen
+wohnen
+habe
+hast
+hat
+habt
+bin
+bist
+ist
+sind
+seid
+werde
+wirst
+wird
+werden
+werdet
+will
+willst
+wollen
+wollt
+möchte
+möchtest
+möchten
+möchtet
+kann
+kannst
+können
+könnt
+muss
+musst
+müssen
+müsst
+soll
+sollst
+sollen
+sollt
+darf
+darfst
+dürfen
+dürft
+fange
+fängst
+fängt
+fangen
+fangt
+angefangen
+rufe
+rufst
+ruft
+rufen
+angerufen
+arbeite
+arbeitest
+arbeitet
+gearbeitet
+stehe
+stehst
+steht
+stehen
+aufgestanden
+bezahle
+bezahlst
+bezahlt
+bleibe
+bleibst
+bleibt
+geblieben
+brauche
+brauchst
+braucht
+gebraucht
+bringe
+bringst
+bringt
+gebracht
+denke
+denkst
+denkt
+gedacht
+kaufe
+kaufst
+kauft
+eingekauft
+esse
+isst
+esst
+gegessen
+fahre
+fährst
+fährt
+fahrt
+gefahren
+finde
+findest
+findet
+gefunden
+frage
+fragst
+fragt
+gefragt
+gebe
+gibst
+gibt
+gebt
+gegeben
+gehe
+gehst
+geht
+gegangen
+gehabt
+helfe
+hilfst
+hilft
+helft
+geholfen
+höre
+hörst
+hört
+gehört
+gekauft
+komme
+kommst
+kommt
+gekommen
+lerne
+lernst
+lernt
+gelernt
+lese
+liest
+lest
+gelesen
+mache
+machst
+macht
+gemacht
+mitgekommen
+nehme
+nimmst
+nimmt
+nehmt
+genommen
+öffne
+öffnest
+öffnet
+geöffnet
+reise
+reist
+gereist
+sage
+sagst
+sagt
+gesagt
+schlafe
+schläfst
+schläft
+schlaft
+geschlafen
+schreibe
+schreibst
+schreibt
+geschrieben
+sehe
+siehst
+sieht
+seht
+gesehen
+gewesen
+spiele
+spielst
+spielt
+gespielt
+spreche
+sprichst
+spricht
+sprecht
+gesprochen
+suche
+suchst
+sucht
+gesucht
+treffe
+triffst
+trifft
+trefft
+getroffen
+trinke
+trinkst
+trinkt
+getrunken
+vergesse
+vergisst
+vergesst
+verstehe
+verstehst
+versteht
+verstanden
+warte
+wartest
+wartet
+gewartet
+weiß
+weißt
+wisst
+gewusst
+wohne
+wohnst
+wohnt
+gewohnt
+um neun
+morgen
+meine Mutter
+später
+viel
+von zu Hause
+heute
+früh
+um sieben
+die Rechnung
+mit Karte
+bar
+zu Hause
+hier
+lange
+Hilfe
+mehr Zeit
+eine Pause
+etwas
+an dich
+dasselbe
+im Supermarkt
+Pizza
+nach Berlin
+mit dem Zug
+meine Schlüssel
+die Adresse
+Zeit
+den Kellner
+ein Geschenk
+eine Antwort
+nach Hause
+zur Arbeit
+ins Kino
+Hunger
+ein Problem
+meinem Freund
+beim Essen
+Musik
+Radio
+Essen
+ein Ticket
+aus Berlin
+zur Party
+Deutsch
+für die Prüfung
+ein Buch
+die Zeitung
+die Karte
+das Essen
+Sport
+Hausaufgaben
+heute Abend
+ein Taxi
+den Bus
+Urlaub
+das Fenster
+die Tür
+nach Deutschland
+die Wahrheit
+gut
+acht Stunden
+eine E-Mail
+eine Nachricht
+einen Film
+meine Freunde
+das Problem
+müde
+fertig
+Fußball
+mit den Kindern
+mit meinem Chef
+langsamer
+Arbeit
+ihn
+Wasser
+einen Kaffee
+Wein
+den Termin
+alles
+die Frage
+einen Moment
+auf den Bus
+die Antwort
+in Berlin
+allein
+Wie geht's?
+Wie geht es Ihnen?
+Ich heiße…
+Freut mich.
+Wie viel kostet das?
+Die Rechnung, bitte.
+Können Sie mir helfen?
+Ich verstehe nicht.
+Können Sie das wiederholen?
+Langsamer, bitte.
+Wie sagt man…?
+Was bedeutet…?
+Wo ist die Toilette?
+Es tut mir leid.
+Bitte schön.
+Das ist in Ordnung.
+Das war's.
+Einen Moment.
+Entschuldigung.
+Kein Problem.
+jetzt
+gern

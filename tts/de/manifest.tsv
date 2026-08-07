@@ -1,0 +1,371 @@
+file	word	category	english
+pronoun-ich.mp3	ich	pronoun	I
+pronoun-du.mp3	du	pronoun	you
+pronoun-er.mp3	er	pronoun	he
+pronoun-wir.mp3	wir	pronoun	we
+pronoun-ihr.mp3	ihr	pronoun	you all
+pronoun-sie.mp3	sie	pronoun	they
+question-word-was.mp3	Was	question-word	What
+question-word-wo.mp3	Wo	question-word	Where
+question-word-wann.mp3	Wann	question-word	When
+question-word-warum.mp3	Warum	question-word	Why
+question-word-wie.mp3	Wie	question-word	How
+question-word-mit-wem.mp3	Mit wem	question-word	Who with
+infinitive-anfangen.mp3	anfangen	infinitive	to start
+infinitive-anrufen.mp3	anrufen	infinitive	to call
+infinitive-arbeiten.mp3	arbeiten	infinitive	to work
+infinitive-aufstehen.mp3	aufstehen	infinitive	to get up
+infinitive-bezahlen.mp3	bezahlen	infinitive	to pay
+infinitive-bleiben.mp3	bleiben	infinitive	to stay
+infinitive-brauchen.mp3	brauchen	infinitive	to need
+infinitive-bringen.mp3	bringen	infinitive	to bring
+infinitive-denken.mp3	denken	infinitive	to think
+infinitive-einkaufen.mp3	einkaufen	infinitive	to shop
+infinitive-essen.mp3	essen	infinitive	to eat
+infinitive-fahren.mp3	fahren	infinitive	to drive
+infinitive-finden.mp3	finden	infinitive	to find
+infinitive-fragen.mp3	fragen	infinitive	to ask
+infinitive-geben.mp3	geben	infinitive	to give
+infinitive-gehen.mp3	gehen	infinitive	to go
+infinitive-haben.mp3	haben	infinitive	to have
+infinitive-helfen.mp3	helfen	infinitive	to help
+infinitive-hoeren.mp3	hören	infinitive	to listen to
+infinitive-kaufen.mp3	kaufen	infinitive	to buy
+infinitive-kommen.mp3	kommen	infinitive	to come
+infinitive-lernen.mp3	lernen	infinitive	to study
+infinitive-lesen.mp3	lesen	infinitive	to read
+infinitive-machen.mp3	machen	infinitive	to do
+infinitive-mitkommen.mp3	mitkommen	infinitive	to come along
+infinitive-nehmen.mp3	nehmen	infinitive	to take
+infinitive-oeffnen.mp3	öffnen	infinitive	to open
+infinitive-reisen.mp3	reisen	infinitive	to travel
+infinitive-sagen.mp3	sagen	infinitive	to say
+infinitive-schlafen.mp3	schlafen	infinitive	to sleep
+infinitive-schreiben.mp3	schreiben	infinitive	to write
+infinitive-sehen.mp3	sehen	infinitive	to see
+infinitive-sein.mp3	sein	infinitive	to be
+infinitive-spielen.mp3	spielen	infinitive	to play
+infinitive-sprechen.mp3	sprechen	infinitive	to speak
+infinitive-suchen.mp3	suchen	infinitive	to look for
+infinitive-treffen.mp3	treffen	infinitive	to meet
+infinitive-trinken.mp3	trinken	infinitive	to drink
+infinitive-vergessen.mp3	vergessen	infinitive	to forget
+infinitive-verstehen.mp3	verstehen	infinitive	to understand
+infinitive-warten.mp3	warten	infinitive	to wait
+infinitive-wissen.mp3	wissen	infinitive	to know
+infinitive-wohnen.mp3	wohnen	infinitive	to live
+helper-habe.mp3	habe	helper	haben · I
+helper-hast.mp3	hast	helper	haben · you
+helper-hat.mp3	hat	helper	haben · he
+helper-habt.mp3	habt	helper	haben · you all
+helper-bin.mp3	bin	helper	sein · I
+helper-bist.mp3	bist	helper	sein · you
+helper-ist.mp3	ist	helper	sein · he
+helper-sind.mp3	sind	helper	sein · we
+helper-seid.mp3	seid	helper	sein · you all
+helper-werde.mp3	werde	helper	werden · I
+helper-wirst.mp3	wirst	helper	werden · you
+helper-wird.mp3	wird	helper	werden · he
+helper-werden.mp3	werden	helper	werden · we
+helper-werdet.mp3	werdet	helper	werden · you all
+helper-will.mp3	will	helper	wollen · I
+helper-willst.mp3	willst	helper	wollen · you
+helper-wollen.mp3	wollen	helper	wollen · we
+helper-wollt.mp3	wollt	helper	wollen · you all
+helper-moechte.mp3	möchte	helper	moechten · I
+helper-moechtest.mp3	möchtest	helper	moechten · you
+helper-moechten.mp3	möchten	helper	moechten · we
+helper-moechtet.mp3	möchtet	helper	moechten · you all
+helper-kann.mp3	kann	helper	koennen · I
+helper-kannst.mp3	kannst	helper	koennen · you
+helper-koennen.mp3	können	helper	koennen · we
+helper-koennt.mp3	könnt	helper	koennen · you all
+helper-muss.mp3	muss	helper	muessen · I
+helper-musst.mp3	musst	helper	muessen · you
+helper-muessen.mp3	müssen	helper	muessen · we
+helper-muesst.mp3	müsst	helper	muessen · you all
+helper-soll.mp3	soll	helper	sollen · I
+helper-sollst.mp3	sollst	helper	sollen · you
+helper-sollen.mp3	sollen	helper	sollen · we
+helper-sollt.mp3	sollt	helper	sollen · you all
+helper-darf.mp3	darf	helper	duerfen · I
+helper-darfst.mp3	darfst	helper	duerfen · you
+helper-duerfen.mp3	dürfen	helper	duerfen · we
+helper-duerft.mp3	dürft	helper	duerfen · you all
+present-fange.mp3	fange	present	anfangen · I
+present-faengst.mp3	fängst	present	anfangen · you
+present-faengt.mp3	fängt	present	anfangen · he
+present-fangen.mp3	fangen	present	anfangen · we
+present-fangt.mp3	fangt	present	anfangen · you all
+participle-angefangen.mp3	angefangen	participle	anfangen
+present-rufe.mp3	rufe	present	anrufen · I
+present-rufst.mp3	rufst	present	anrufen · you
+present-ruft.mp3	ruft	present	anrufen · he
+present-rufen.mp3	rufen	present	anrufen · we
+participle-angerufen.mp3	angerufen	participle	anrufen
+present-arbeite.mp3	arbeite	present	arbeiten · I
+present-arbeitest.mp3	arbeitest	present	arbeiten · you
+present-arbeitet.mp3	arbeitet	present	arbeiten · he
+participle-gearbeitet.mp3	gearbeitet	participle	arbeiten
+present-stehe.mp3	stehe	present	aufstehen · I
+present-stehst.mp3	stehst	present	aufstehen · you
+present-steht.mp3	steht	present	aufstehen · he
+present-stehen.mp3	stehen	present	aufstehen · we
+participle-aufgestanden.mp3	aufgestanden	participle	aufstehen
+present-bezahle.mp3	bezahle	present	bezahlen · I
+present-bezahlst.mp3	bezahlst	present	bezahlen · you
+present-bezahlt.mp3	bezahlt	present	bezahlen · he
+present-bleibe.mp3	bleibe	present	bleiben · I
+present-bleibst.mp3	bleibst	present	bleiben · you
+present-bleibt.mp3	bleibt	present	bleiben · he
+participle-geblieben.mp3	geblieben	participle	bleiben
+present-brauche.mp3	brauche	present	brauchen · I
+present-brauchst.mp3	brauchst	present	brauchen · you
+present-braucht.mp3	braucht	present	brauchen · he
+participle-gebraucht.mp3	gebraucht	participle	brauchen
+present-bringe.mp3	bringe	present	bringen · I
+present-bringst.mp3	bringst	present	bringen · you
+present-bringt.mp3	bringt	present	bringen · he
+participle-gebracht.mp3	gebracht	participle	bringen
+present-denke.mp3	denke	present	denken · I
+present-denkst.mp3	denkst	present	denken · you
+present-denkt.mp3	denkt	present	denken · he
+participle-gedacht.mp3	gedacht	participle	denken
+present-kaufe.mp3	kaufe	present	einkaufen · I
+present-kaufst.mp3	kaufst	present	einkaufen · you
+present-kauft.mp3	kauft	present	einkaufen · he
+participle-eingekauft.mp3	eingekauft	participle	einkaufen
+present-esse.mp3	esse	present	essen · I
+present-isst.mp3	isst	present	essen · you
+present-esst.mp3	esst	present	essen · you all
+participle-gegessen.mp3	gegessen	participle	essen
+present-fahre.mp3	fahre	present	fahren · I
+present-faehrst.mp3	fährst	present	fahren · you
+present-faehrt.mp3	fährt	present	fahren · he
+present-fahrt.mp3	fahrt	present	fahren · you all
+participle-gefahren.mp3	gefahren	participle	fahren
+present-finde.mp3	finde	present	finden · I
+present-findest.mp3	findest	present	finden · you
+present-findet.mp3	findet	present	finden · he
+participle-gefunden.mp3	gefunden	participle	finden
+present-frage.mp3	frage	present	fragen · I
+present-fragst.mp3	fragst	present	fragen · you
+present-fragt.mp3	fragt	present	fragen · he
+participle-gefragt.mp3	gefragt	participle	fragen
+present-gebe.mp3	gebe	present	geben · I
+present-gibst.mp3	gibst	present	geben · you
+present-gibt.mp3	gibt	present	geben · he
+present-gebt.mp3	gebt	present	geben · you all
+participle-gegeben.mp3	gegeben	participle	geben
+present-gehe.mp3	gehe	present	gehen · I
+present-gehst.mp3	gehst	present	gehen · you
+present-geht.mp3	geht	present	gehen · he
+participle-gegangen.mp3	gegangen	participle	gehen
+participle-gehabt.mp3	gehabt	participle	haben
+present-helfe.mp3	helfe	present	helfen · I
+present-hilfst.mp3	hilfst	present	helfen · you
+present-hilft.mp3	hilft	present	helfen · he
+present-helft.mp3	helft	present	helfen · you all
+participle-geholfen.mp3	geholfen	participle	helfen
+present-hoere.mp3	höre	present	hören · I
+present-hoerst.mp3	hörst	present	hören · you
+present-hoert.mp3	hört	present	hören · he
+participle-gehoert.mp3	gehört	participle	hören
+participle-gekauft.mp3	gekauft	participle	kaufen
+present-komme.mp3	komme	present	kommen · I
+present-kommst.mp3	kommst	present	kommen · you
+present-kommt.mp3	kommt	present	kommen · he
+participle-gekommen.mp3	gekommen	participle	kommen
+present-lerne.mp3	lerne	present	lernen · I
+present-lernst.mp3	lernst	present	lernen · you
+present-lernt.mp3	lernt	present	lernen · he
+participle-gelernt.mp3	gelernt	participle	lernen
+present-lese.mp3	lese	present	lesen · I
+present-liest.mp3	liest	present	lesen · you
+present-lest.mp3	lest	present	lesen · you all
+participle-gelesen.mp3	gelesen	participle	lesen
+present-mache.mp3	mache	present	machen · I
+present-machst.mp3	machst	present	machen · you
+present-macht.mp3	macht	present	machen · he
+participle-gemacht.mp3	gemacht	participle	machen
+participle-mitgekommen.mp3	mitgekommen	participle	mitkommen
+present-nehme.mp3	nehme	present	nehmen · I
+present-nimmst.mp3	nimmst	present	nehmen · you
+present-nimmt.mp3	nimmt	present	nehmen · he
+present-nehmt.mp3	nehmt	present	nehmen · you all
+participle-genommen.mp3	genommen	participle	nehmen
+present-oeffne.mp3	öffne	present	öffnen · I
+present-oeffnest.mp3	öffnest	present	öffnen · you
+present-oeffnet.mp3	öffnet	present	öffnen · he
+participle-geoeffnet.mp3	geöffnet	participle	öffnen
+present-reise.mp3	reise	present	reisen · I
+present-reist.mp3	reist	present	reisen · you
+participle-gereist.mp3	gereist	participle	reisen
+present-sage.mp3	sage	present	sagen · I
+present-sagst.mp3	sagst	present	sagen · you
+present-sagt.mp3	sagt	present	sagen · he
+participle-gesagt.mp3	gesagt	participle	sagen
+present-schlafe.mp3	schlafe	present	schlafen · I
+present-schlaefst.mp3	schläfst	present	schlafen · you
+present-schlaeft.mp3	schläft	present	schlafen · he
+present-schlaft.mp3	schlaft	present	schlafen · you all
+participle-geschlafen.mp3	geschlafen	participle	schlafen
+present-schreibe.mp3	schreibe	present	schreiben · I
+present-schreibst.mp3	schreibst	present	schreiben · you
+present-schreibt.mp3	schreibt	present	schreiben · he
+participle-geschrieben.mp3	geschrieben	participle	schreiben
+present-sehe.mp3	sehe	present	sehen · I
+present-siehst.mp3	siehst	present	sehen · you
+present-sieht.mp3	sieht	present	sehen · he
+present-seht.mp3	seht	present	sehen · you all
+participle-gesehen.mp3	gesehen	participle	sehen
+participle-gewesen.mp3	gewesen	participle	sein
+present-spiele.mp3	spiele	present	spielen · I
+present-spielst.mp3	spielst	present	spielen · you
+present-spielt.mp3	spielt	present	spielen · he
+participle-gespielt.mp3	gespielt	participle	spielen
+present-spreche.mp3	spreche	present	sprechen · I
+present-sprichst.mp3	sprichst	present	sprechen · you
+present-spricht.mp3	spricht	present	sprechen · he
+present-sprecht.mp3	sprecht	present	sprechen · you all
+participle-gesprochen.mp3	gesprochen	participle	sprechen
+present-suche.mp3	suche	present	suchen · I
+present-suchst.mp3	suchst	present	suchen · you
+present-sucht.mp3	sucht	present	suchen · he
+participle-gesucht.mp3	gesucht	participle	suchen
+present-treffe.mp3	treffe	present	treffen · I
+present-triffst.mp3	triffst	present	treffen · you
+present-trifft.mp3	trifft	present	treffen · he
+present-trefft.mp3	trefft	present	treffen · you all
+participle-getroffen.mp3	getroffen	participle	treffen
+present-trinke.mp3	trinke	present	trinken · I
+present-trinkst.mp3	trinkst	present	trinken · you
+present-trinkt.mp3	trinkt	present	trinken · he
+participle-getrunken.mp3	getrunken	participle	trinken
+present-vergesse.mp3	vergesse	present	vergessen · I
+present-vergisst.mp3	vergisst	present	vergessen · you
+present-vergesst.mp3	vergesst	present	vergessen · you all
+present-verstehe.mp3	verstehe	present	verstehen · I
+present-verstehst.mp3	verstehst	present	verstehen · you
+present-versteht.mp3	versteht	present	verstehen · he
+participle-verstanden.mp3	verstanden	participle	verstehen
+present-warte.mp3	warte	present	warten · I
+present-wartest.mp3	wartest	present	warten · you
+present-wartet.mp3	wartet	present	warten · he
+participle-gewartet.mp3	gewartet	participle	warten
+present-weiss.mp3	weiß	present	wissen · I
+present-weisst.mp3	weißt	present	wissen · you
+present-wisst.mp3	wisst	present	wissen · you all
+participle-gewusst.mp3	gewusst	participle	wissen
+present-wohne.mp3	wohne	present	wohnen · I
+present-wohnst.mp3	wohnst	present	wohnen · you
+present-wohnt.mp3	wohnt	present	wohnen · he
+participle-gewohnt.mp3	gewohnt	participle	wohnen
+complement-um-neun.mp3	um neun	complement	at nine
+complement-morgen.mp3	morgen	complement	tomorrow
+complement-meine-mutter.mp3	meine Mutter	complement	my mother
+complement-spaeter.mp3	später	complement	later
+complement-viel.mp3	viel	complement	a lot
+complement-von-zu-hause.mp3	von zu Hause	complement	from home
+complement-heute.mp3	heute	complement	today
+complement-frueh.mp3	früh	complement	early
+complement-um-sieben.mp3	um sieben	complement	at seven
+complement-die-rechnung.mp3	die Rechnung	complement	the bill
+complement-mit-karte.mp3	mit Karte	complement	by card
+complement-bar.mp3	bar	complement	cash
+complement-zu-hause.mp3	zu Hause	complement	at home
+complement-hier.mp3	hier	complement	here
+complement-lange.mp3	lange	complement	long
+complement-hilfe.mp3	Hilfe	complement	help
+complement-mehr-zeit.mp3	mehr Zeit	complement	more time
+complement-eine-pause.mp3	eine Pause	complement	a break
+complement-etwas.mp3	etwas	complement	something
+complement-an-dich.mp3	an dich	complement	about you
+complement-dasselbe.mp3	dasselbe	complement	the same
+complement-im-supermarkt.mp3	im Supermarkt	complement	at the supermarket
+complement-pizza.mp3	Pizza	complement	pizza
+complement-nach-berlin.mp3	nach Berlin	complement	to Berlin
+complement-mit-dem-zug.mp3	mit dem Zug	complement	by train
+complement-meine-schluessel.mp3	meine Schlüssel	complement	my keys
+complement-die-adresse.mp3	die Adresse	complement	the address
+complement-zeit.mp3	Zeit	complement	time
+complement-den-kellner.mp3	den Kellner	complement	the waiter
+complement-ein-geschenk.mp3	ein Geschenk	complement	a gift
+complement-eine-antwort.mp3	eine Antwort	complement	an answer
+complement-nach-hause.mp3	nach Hause	complement	home
+complement-zur-arbeit.mp3	zur Arbeit	complement	to work
+complement-ins-kino.mp3	ins Kino	complement	to the movies
+complement-hunger.mp3	Hunger	complement	hunger
+complement-ein-problem.mp3	ein Problem	complement	a problem
+complement-meinem-freund.mp3	meinem Freund	complement	my friend
+complement-beim-essen.mp3	beim Essen	complement	with dinner
+complement-musik.mp3	Musik	complement	music
+complement-radio.mp3	Radio	complement	the radio
+complement-essen.mp3	Essen	complement	food
+complement-ein-ticket.mp3	ein Ticket	complement	a ticket
+complement-aus-berlin.mp3	aus Berlin	complement	from Berlin
+complement-zur-party.mp3	zur Party	complement	to the party
+complement-deutsch.mp3	Deutsch	complement	German
+complement-fuer-die-pruefung.mp3	für die Prüfung	complement	for the exam
+complement-ein-buch.mp3	ein Buch	complement	a book
+complement-die-zeitung.mp3	die Zeitung	complement	the newspaper
+complement-die-karte.mp3	die Karte	complement	the menu
+complement-das-essen.mp3	das Essen	complement	dinner
+complement-sport.mp3	Sport	complement	exercise
+complement-hausaufgaben.mp3	Hausaufgaben	complement	homework
+complement-heute-abend.mp3	heute Abend	complement	tonight
+complement-ein-taxi.mp3	ein Taxi	complement	a taxi
+complement-den-bus.mp3	den Bus	complement	the bus
+complement-urlaub.mp3	Urlaub	complement	vacation
+complement-das-fenster.mp3	das Fenster	complement	the window
+complement-die-tuer.mp3	die Tür	complement	the door
+complement-nach-deutschland.mp3	nach Deutschland	complement	to Germany
+complement-die-wahrheit.mp3	die Wahrheit	complement	the truth
+complement-gut.mp3	gut	complement	well
+complement-acht-stunden.mp3	acht Stunden	complement	eight hours
+complement-eine-e-mail.mp3	eine E-Mail	complement	an email
+complement-eine-nachricht.mp3	eine Nachricht	complement	a message
+complement-einen-film.mp3	einen Film	complement	a movie
+complement-meine-freunde.mp3	meine Freunde	complement	my friends
+complement-das-problem.mp3	das Problem	complement	the problem
+complement-muede.mp3	müde	complement	tired
+complement-fertig.mp3	fertig	complement	ready
+complement-fussball.mp3	Fußball	complement	soccer
+complement-mit-den-kindern.mp3	mit den Kindern	complement	with the kids
+complement-mit-meinem-chef.mp3	mit meinem Chef	complement	with my boss
+complement-langsamer.mp3	langsamer	complement	more slowly
+complement-arbeit.mp3	Arbeit	complement	work
+complement-ihn.mp3	ihn	complement	him
+complement-wasser.mp3	Wasser	complement	water
+complement-einen-kaffee.mp3	einen Kaffee	complement	a coffee
+complement-wein.mp3	Wein	complement	wine
+complement-den-termin.mp3	den Termin	complement	the appointment
+complement-alles.mp3	alles	complement	everything
+complement-die-frage.mp3	die Frage	complement	the question
+complement-einen-moment.mp3	einen Moment	complement	a moment
+complement-auf-den-bus.mp3	auf den Bus	complement	for the bus
+complement-die-antwort.mp3	die Antwort	complement	the answer
+complement-in-berlin.mp3	in Berlin	complement	in Berlin
+complement-allein.mp3	allein	complement	alone
+fixed-phrase-wie-geht-s.mp3	Wie geht's?	fixed-phrase	How's it going?
+fixed-phrase-wie-geht-es-ihnen.mp3	Wie geht es Ihnen?	fixed-phrase	How are you? (formal)
+fixed-phrase-ich-heisse.mp3	Ich heiße…	fixed-phrase	My name is…
+fixed-phrase-freut-mich.mp3	Freut mich.	fixed-phrase	Nice to meet you.
+fixed-phrase-wie-viel-kostet-das.mp3	Wie viel kostet das?	fixed-phrase	How much is it?
+fixed-phrase-die-rechnung-bitte.mp3	Die Rechnung, bitte.	fixed-phrase	The bill, please.
+fixed-phrase-koennen-sie-mir-helfen.mp3	Können Sie mir helfen?	fixed-phrase	Can you help me?
+fixed-phrase-ich-verstehe-nicht.mp3	Ich verstehe nicht.	fixed-phrase	I don't understand.
+fixed-phrase-koennen-sie-das-wiederholen.mp3	Können Sie das wiederholen?	fixed-phrase	Could you say that again?
+fixed-phrase-langsamer-bitte.mp3	Langsamer, bitte.	fixed-phrase	Slower, please.
+fixed-phrase-wie-sagt-man.mp3	Wie sagt man…?	fixed-phrase	How do you say…?
+fixed-phrase-was-bedeutet.mp3	Was bedeutet…?	fixed-phrase	What does … mean?
+fixed-phrase-wo-ist-die-toilette.mp3	Wo ist die Toilette?	fixed-phrase	Where's the bathroom?
+fixed-phrase-es-tut-mir-leid.mp3	Es tut mir leid.	fixed-phrase	I'm sorry.
+fixed-phrase-bitte-schoen.mp3	Bitte schön.	fixed-phrase	You're welcome.
+fixed-phrase-das-ist-in-ordnung.mp3	Das ist in Ordnung.	fixed-phrase	It's fine.
+fixed-phrase-das-war-s.mp3	Das war's.	fixed-phrase	That's it.
+fixed-phrase-einen-moment.mp3	Einen Moment.	fixed-phrase	One moment.
+fixed-phrase-entschuldigung.mp3	Entschuldigung.	fixed-phrase	Excuse me.
+fixed-phrase-kein-problem.mp3	Kein Problem.	fixed-phrase	No problem.
+complement-jetzt.mp3	jetzt	complement	now
+complement-gern.mp3	gern	complement	gladly

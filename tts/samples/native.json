@@ -1,0 +1,42 @@
+{
+ "candidates": {
+  "es": [],
+  "de": []
+ },
+ "phrases": {
+  "es": [
+   {
+    "slug": "1-trabajo",
+    "text": "trabajo",
+    "why": "the jota"
+   },
+   {
+    "slug": "2-cuenta",
+    "text": "La cuenta, por favor.",
+    "why": "linking + tapped r"
+   },
+   {
+    "slug": "3-cuanto",
+    "text": "¿Cuánto cuesta?",
+    "why": "question intonation"
+   }
+  ],
+  "de": [
+   {
+    "slug": "1-moechte",
+    "text": "möchte",
+    "why": "ö plus the ch"
+   },
+   {
+    "slug": "2-nicht",
+    "text": "Ich verstehe nicht.",
+    "why": "the ich-laut"
+   },
+   {
+    "slug": "3-entschul",
+    "text": "Entschuldigung.",
+    "why": "consonant cluster"
+   }
+  ]
+ }
+}
