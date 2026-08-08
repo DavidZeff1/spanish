@@ -52,10 +52,35 @@ hundreds of cut points.
 
 ## 3. That's it
 
-No wiring step. The app derives each filename from the word itself
-(`audio/<lang>/<category>-<slug>.mp3`), tries it, and falls back to the browser
-voice on a miss. After eight misses for a language it stops asking, so a missing
-folder costs nothing.
+No wiring step. The app derives each filename from the word itself:
+
+```
+audio/<lang>/<pack>/<category>-<slug>.mp3
+```
+
+`<pack>` is a recorded voice — several can coexist, and the in-app **Voice** menu
+lists them alongside the device's own synthesised voices. Picking a recorded pack
+plays real recordings for every word; picking a device voice synthesises
+everything. Sentences always use a device voice regardless (see below).
+
+A missing file falls back to the device voice. After eight misses with nothing
+ever loading, the app stops probing for that language — but one success disables
+that giveup, so a partly-filled pack still serves what it has.
+
+**Hebrew names its files from the transliteration**, because Hebrew script
+contains no `[a-z0-9]` and would slug every word to the same empty string. The
+mapping lives in `HE_SOUND` in `index.html` and is mirrored here; the parity test
+checks the two agree.
+
+### Adding another voice
+
+1. Add it to `PACKS` in `tts/generate-all.mjs` with its ElevenLabs voice id.
+2. Add it to `CLIPS` in `index.html` so the picker offers it.
+3. `node tts/generate-all.mjs` — existing files are skipped, so only the new
+   pack is generated.
+
+Hebrew must use `eleven_v3`; it is the only model of theirs that supports the
+language. Spanish and German use `eleven_multilingual_v2`.
 
 ## Why sentences aren't spliced
 

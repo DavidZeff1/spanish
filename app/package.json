@@ -1,0 +1,21 @@
+{
+  "name": "armar-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android wrapper for the Armar/Bauen sentence builder",
+  "type": "module",
+  "scripts": {
+    "sync": "node sync-web.mjs && cap sync android",
+    "open": "cap open android",
+    "build:debug": "cd android && ./gradlew assembleDebug",
+    "build:release": "cd android && ./gradlew bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor-community/text-to-speech": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}

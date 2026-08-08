@@ -18,7 +18,8 @@ const end    = src.indexOf('   AUDIO');
 const engine = src.slice(start, src.lastIndexOf('/* ====', end));
 const M = new Function(engine + `return {
   PERSONS, PREP, VERBS, QWORDS, AUX, CHUNKS, conjugate, gerundOf, participleOf,
-  DE_PERSONS, DE_VERBS, DE_QWORDS, DE_AUX, DE_CHUNKS, dePres
+  DE_PERSONS, DE_VERBS, DE_QWORDS, DE_AUX, DE_CHUNKS, dePres,
+  HE_PERSONS, HE_TPERSON, HE_VERBS, HE_QWORDS, HE_AUX, HE_CHUNKS, HE_FRAMES
 };`)();
 
 // identical to slugify() in index.html
@@ -32,10 +33,15 @@ const VOCAB = ['pronoun', 'question-word', 'infinitive', 'helper', 'complement',
 
 function collect(build) {
   const seen = new Map();
-  const add = (text, cat, en = '') => {
+  // `sound` is the string the filename is built from. For Latin scripts it is the
+  // word itself; for Hebrew it must be the transliteration, because Hebrew script
+  // slugs to an empty string and every clip would collide.
+  const add = (text, cat, en = '', sound = null) => {
     text = String(text).trim();
     if (!text || text === '—' || text.includes('/')) return;   // "habe / bin" is two clips, not one
-    if (!seen.has(text)) seen.set(text, { text, cat, en, file: cat + '-' + slug(text) + '.mp3' });
+    const key = (sound || text).trim();
+    if (!key) return;
+    if (!seen.has(text)) seen.set(text, { text, cat, en, file: cat + '-' + slug(key) + '.mp3' });
   };
   build(add);
   return [...seen.values()];
@@ -76,6 +82,22 @@ const LANGS = {
     DE_VERBS.forEach(v => v.comps.forEach(c => add(c[0], 'complement', c[1])));
     DE_CHUNKS.forEach(c => add(c[0], 'fixed-phrase', c[1]));
     [['jetzt', 'now'], ['gern', 'gladly']].forEach(([e, n]) => add(e, 'complement', n));
+  }),
+
+  he: collect(add => {
+    const { HE_PERSONS, HE_TPERSON, HE_VERBS, HE_QWORDS, HE_AUX, HE_CHUNKS, HE_FRAMES } = M;
+    HE_PERSONS.forEach((p, i) => add(p.es, 'pronoun', p.en, HE_TPERSON[i]));
+    HE_QWORDS.filter(q => q.id).forEach(q => add(q.es, 'question-word', q.en, q.t));
+    HE_FRAMES.filter(f => !f.aux).forEach(f => add(f.es, 'complement', f.en, f.t));
+    Object.values(HE_AUX).forEach(a => a.he.forEach((h, i) => add(h, 'helper', '', a.t[i])));
+    HE_VERBS.forEach(v => {
+      add(v.inf, 'infinitive', 'to ' + v.en[0], v.tInf);
+      v.pres.forEach((h, i) => add(h, 'present', v.tInf, v.tPres[i]));
+      v.past.forEach((h, i) => add(h, 'past',    v.tInf, v.tPast[i]));
+      v.fut .forEach((h, i) => add(h, 'future',  v.tInf, v.tFut[i]));
+      v.comps.forEach(c => add(c[0], 'complement', c[1], c[2]));
+    });
+    HE_CHUNKS.forEach(c => add(c[0], 'fixed-phrase', c[1], c[2]));
   })
 };
 

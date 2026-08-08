@@ -1,0 +1,2738 @@
+[
+ {
+  "file": "pronoun-ani.mp3",
+  "es": "אני",
+  "cat": "pronoun",
+  "en": "I"
+ },
+ {
+  "file": "pronoun-ata.mp3",
+  "es": "אתה",
+  "cat": "pronoun",
+  "en": "you"
+ },
+ {
+  "file": "pronoun-at.mp3",
+  "es": "את",
+  "cat": "pronoun",
+  "en": "you"
+ },
+ {
+  "file": "pronoun-hu.mp3",
+  "es": "הוא",
+  "cat": "pronoun",
+  "en": "he"
+ },
+ {
+  "file": "pronoun-hi.mp3",
+  "es": "היא",
+  "cat": "pronoun",
+  "en": "she"
+ },
+ {
+  "file": "pronoun-anachnu.mp3",
+  "es": "אנחנו",
+  "cat": "pronoun",
+  "en": "we"
+ },
+ {
+  "file": "pronoun-atem.mp3",
+  "es": "אתם",
+  "cat": "pronoun",
+  "en": "you all"
+ },
+ {
+  "file": "pronoun-hem.mp3",
+  "es": "הם",
+  "cat": "pronoun",
+  "en": "they"
+ },
+ {
+  "file": "question-word-ma.mp3",
+  "es": "מה",
+  "cat": "question-word",
+  "en": "What"
+ },
+ {
+  "file": "question-word-eifo.mp3",
+  "es": "איפה",
+  "cat": "question-word",
+  "en": "Where"
+ },
+ {
+  "file": "question-word-matai.mp3",
+  "es": "מתי",
+  "cat": "question-word",
+  "en": "When"
+ },
+ {
+  "file": "question-word-lama.mp3",
+  "es": "למה",
+  "cat": "question-word",
+  "en": "Why"
+ },
+ {
+  "file": "question-word-eich.mp3",
+  "es": "איך",
+  "cat": "question-word",
+  "en": "How"
+ },
+ {
+  "file": "question-word-im-mi.mp3",
+  "es": "עם מי",
+  "cat": "question-word",
+  "en": "Who with"
+ },
+ {
+  "file": "complement-achshav.mp3",
+  "es": "עכשיו",
+  "cat": "complement",
+  "en": "now"
+ },
+ {
+  "file": "complement-etmol.mp3",
+  "es": "אתמול",
+  "cat": "complement",
+  "en": "did"
+ },
+ {
+  "file": "complement-machar.mp3",
+  "es": "מחר",
+  "cat": "complement",
+  "en": "will"
+ },
+ {
+  "file": "helper-rotze.mp3",
+  "es": "רוצה",
+  "cat": "helper",
+  "en": ""
+ },
+ {
+  "file": "helper-rotzim.mp3",
+  "es": "רוצים",
+  "cat": "helper",
+  "en": ""
+ },
+ {
+  "file": "helper-rotzot.mp3",
+  "es": "רוצות",
+  "cat": "helper",
+  "en": ""
+ },
+ {
+  "file": "helper-yachol.mp3",
+  "es": "יכול",
+  "cat": "helper",
+  "en": ""
+ },
+ {
+  "file": "helper-yechola.mp3",
+  "es": "יכולה",
+  "cat": "helper",
+  "en": ""
+ },
+ {
+  "file": "helper-yecholim.mp3",
+  "es": "יכולים",
+  "cat": "helper",
+  "en": ""
+ },
+ {
+  "file": "helper-yecholot.mp3",
+  "es": "יכולות",
+  "cat": "helper",
+  "en": ""
+ },
+ {
+  "file": "helper-tzarich.mp3",
+  "es": "צריך",
+  "cat": "helper",
+  "en": ""
+ },
+ {
+  "file": "helper-tzricha.mp3",
+  "es": "צריכה",
+  "cat": "helper",
+  "en": ""
+ },
+ {
+  "file": "helper-tzrichim.mp3",
+  "es": "צריכים",
+  "cat": "helper",
+  "en": ""
+ },
+ {
+  "file": "helper-tzrichot.mp3",
+  "es": "צריכות",
+  "cat": "helper",
+  "en": ""
+ },
+ {
+  "file": "helper-ohev.mp3",
+  "es": "אוהב",
+  "cat": "helper",
+  "en": ""
+ },
+ {
+  "file": "helper-ohevet.mp3",
+  "es": "אוהבת",
+  "cat": "helper",
+  "en": ""
+ },
+ {
+  "file": "helper-ohavim.mp3",
+  "es": "אוהבים",
+  "cat": "helper",
+  "en": ""
+ },
+ {
+  "file": "helper-ohavot.mp3",
+  "es": "אוהבות",
+  "cat": "helper",
+  "en": ""
+ },
+ {
+  "file": "helper-holech.mp3",
+  "es": "הולך",
+  "cat": "helper",
+  "en": ""
+ },
+ {
+  "file": "helper-holechet.mp3",
+  "es": "הולכת",
+  "cat": "helper",
+  "en": ""
+ },
+ {
+  "file": "helper-holchim.mp3",
+  "es": "הולכים",
+  "cat": "helper",
+  "en": ""
+ },
+ {
+  "file": "helper-holchot.mp3",
+  "es": "הולכות",
+  "cat": "helper",
+  "en": ""
+ },
+ {
+  "file": "infinitive-la-asot.mp3",
+  "es": "לעשות",
+  "cat": "infinitive",
+  "en": "to do"
+ },
+ {
+  "file": "present-ose.mp3",
+  "es": "עושה",
+  "cat": "present",
+  "en": "la’asot"
+ },
+ {
+  "file": "present-osim.mp3",
+  "es": "עושים",
+  "cat": "present",
+  "en": "la’asot"
+ },
+ {
+  "file": "present-osot.mp3",
+  "es": "עושות",
+  "cat": "present",
+  "en": "la’asot"
+ },
+ {
+  "file": "past-asiti.mp3",
+  "es": "עשיתי",
+  "cat": "past",
+  "en": "la’asot"
+ },
+ {
+  "file": "past-asita.mp3",
+  "es": "עשית",
+  "cat": "past",
+  "en": "la’asot"
+ },
+ {
+  "file": "past-asa.mp3",
+  "es": "עשה",
+  "cat": "past",
+  "en": "la’asot"
+ },
+ {
+  "file": "past-asta.mp3",
+  "es": "עשתה",
+  "cat": "past",
+  "en": "la’asot"
+ },
+ {
+  "file": "past-asinu.mp3",
+  "es": "עשינו",
+  "cat": "past",
+  "en": "la’asot"
+ },
+ {
+  "file": "past-asitem.mp3",
+  "es": "עשיתם",
+  "cat": "past",
+  "en": "la’asot"
+ },
+ {
+  "file": "past-asu.mp3",
+  "es": "עשו",
+  "cat": "past",
+  "en": "la’asot"
+ },
+ {
+  "file": "future-e-ese.mp3",
+  "es": "אעשה",
+  "cat": "future",
+  "en": "la’asot"
+ },
+ {
+  "file": "future-ta-ase.mp3",
+  "es": "תעשה",
+  "cat": "future",
+  "en": "la’asot"
+ },
+ {
+  "file": "future-ta-asi.mp3",
+  "es": "תעשי",
+  "cat": "future",
+  "en": "la’asot"
+ },
+ {
+  "file": "future-ya-ase.mp3",
+  "es": "יעשה",
+  "cat": "future",
+  "en": "la’asot"
+ },
+ {
+  "file": "future-na-ase.mp3",
+  "es": "נעשה",
+  "cat": "future",
+  "en": "la’asot"
+ },
+ {
+  "file": "future-ta-asu.mp3",
+  "es": "תעשו",
+  "cat": "future",
+  "en": "la’asot"
+ },
+ {
+  "file": "future-ya-asu.mp3",
+  "es": "יעשו",
+  "cat": "future",
+  "en": "la’asot"
+ },
+ {
+  "file": "complement-aruchat-erev.mp3",
+  "es": "ארוחת ערב",
+  "cat": "complement",
+  "en": "dinner"
+ },
+ {
+  "file": "complement-sport.mp3",
+  "es": "ספורט",
+  "cat": "complement",
+  "en": "exercise"
+ },
+ {
+  "file": "complement-klum.mp3",
+  "es": "כלום",
+  "cat": "complement",
+  "en": "nothing"
+ },
+ {
+  "file": "infinitive-la-avod.mp3",
+  "es": "לעבוד",
+  "cat": "infinitive",
+  "en": "to work"
+ },
+ {
+  "file": "present-oved.mp3",
+  "es": "עובד",
+  "cat": "present",
+  "en": "la’avod"
+ },
+ {
+  "file": "present-ovedet.mp3",
+  "es": "עובדת",
+  "cat": "present",
+  "en": "la’avod"
+ },
+ {
+  "file": "present-ovdim.mp3",
+  "es": "עובדים",
+  "cat": "present",
+  "en": "la’avod"
+ },
+ {
+  "file": "present-ovdot.mp3",
+  "es": "עובדות",
+  "cat": "present",
+  "en": "la’avod"
+ },
+ {
+  "file": "past-avadti.mp3",
+  "es": "עבדתי",
+  "cat": "past",
+  "en": "la’avod"
+ },
+ {
+  "file": "past-avadta.mp3",
+  "es": "עבדת",
+  "cat": "past",
+  "en": "la’avod"
+ },
+ {
+  "file": "past-avad.mp3",
+  "es": "עבד",
+  "cat": "past",
+  "en": "la’avod"
+ },
+ {
+  "file": "past-avda.mp3",
+  "es": "עבדה",
+  "cat": "past",
+  "en": "la’avod"
+ },
+ {
+  "file": "past-avadnu.mp3",
+  "es": "עבדנו",
+  "cat": "past",
+  "en": "la’avod"
+ },
+ {
+  "file": "past-avadtem.mp3",
+  "es": "עבדתם",
+  "cat": "past",
+  "en": "la’avod"
+ },
+ {
+  "file": "past-avdu.mp3",
+  "es": "עבדו",
+  "cat": "past",
+  "en": "la’avod"
+ },
+ {
+  "file": "future-e-evod.mp3",
+  "es": "אעבוד",
+  "cat": "future",
+  "en": "la’avod"
+ },
+ {
+  "file": "future-ta-avod.mp3",
+  "es": "תעבוד",
+  "cat": "future",
+  "en": "la’avod"
+ },
+ {
+  "file": "future-ta-avdi.mp3",
+  "es": "תעבדי",
+  "cat": "future",
+  "en": "la’avod"
+ },
+ {
+  "file": "future-ya-avod.mp3",
+  "es": "יעבוד",
+  "cat": "future",
+  "en": "la’avod"
+ },
+ {
+  "file": "future-na-avod.mp3",
+  "es": "נעבוד",
+  "cat": "future",
+  "en": "la’avod"
+ },
+ {
+  "file": "future-ta-avdu.mp3",
+  "es": "תעבדו",
+  "cat": "future",
+  "en": "la’avod"
+ },
+ {
+  "file": "future-ya-avdu.mp3",
+  "es": "יעבדו",
+  "cat": "future",
+  "en": "la’avod"
+ },
+ {
+  "file": "complement-harbe.mp3",
+  "es": "הרבה",
+  "cat": "complement",
+  "en": "a lot"
+ },
+ {
+  "file": "complement-mehabayit.mp3",
+  "es": "מהבית",
+  "cat": "complement",
+  "en": "from home"
+ },
+ {
+  "file": "complement-hayom.mp3",
+  "es": "היום",
+  "cat": "complement",
+  "en": "today"
+ },
+ {
+  "file": "infinitive-la-azor.mp3",
+  "es": "לעזור",
+  "cat": "infinitive",
+  "en": "to help"
+ },
+ {
+  "file": "present-ozer.mp3",
+  "es": "עוזר",
+  "cat": "present",
+  "en": "la’azor"
+ },
+ {
+  "file": "present-ozeret.mp3",
+  "es": "עוזרת",
+  "cat": "present",
+  "en": "la’azor"
+ },
+ {
+  "file": "present-ozrim.mp3",
+  "es": "עוזרים",
+  "cat": "present",
+  "en": "la’azor"
+ },
+ {
+  "file": "present-ozrot.mp3",
+  "es": "עוזרות",
+  "cat": "present",
+  "en": "la’azor"
+ },
+ {
+  "file": "past-azarti.mp3",
+  "es": "עזרתי",
+  "cat": "past",
+  "en": "la’azor"
+ },
+ {
+  "file": "past-azarta.mp3",
+  "es": "עזרת",
+  "cat": "past",
+  "en": "la’azor"
+ },
+ {
+  "file": "past-azar.mp3",
+  "es": "עזר",
+  "cat": "past",
+  "en": "la’azor"
+ },
+ {
+  "file": "past-azra.mp3",
+  "es": "עזרה",
+  "cat": "past",
+  "en": "la’azor"
+ },
+ {
+  "file": "past-azarnu.mp3",
+  "es": "עזרנו",
+  "cat": "past",
+  "en": "la’azor"
+ },
+ {
+  "file": "past-azartem.mp3",
+  "es": "עזרתם",
+  "cat": "past",
+  "en": "la’azor"
+ },
+ {
+  "file": "past-azru.mp3",
+  "es": "עזרו",
+  "cat": "past",
+  "en": "la’azor"
+ },
+ {
+  "file": "future-e-ezor.mp3",
+  "es": "אעזור",
+  "cat": "future",
+  "en": "la’azor"
+ },
+ {
+  "file": "future-ta-azor.mp3",
+  "es": "תעזור",
+  "cat": "future",
+  "en": "la’azor"
+ },
+ {
+  "file": "future-ta-azri.mp3",
+  "es": "תעזרי",
+  "cat": "future",
+  "en": "la’azor"
+ },
+ {
+  "file": "future-ya-azor.mp3",
+  "es": "יעזור",
+  "cat": "future",
+  "en": "la’azor"
+ },
+ {
+  "file": "future-na-azor.mp3",
+  "es": "נעזור",
+  "cat": "future",
+  "en": "la’azor"
+ },
+ {
+  "file": "future-ta-azru.mp3",
+  "es": "תעזרו",
+  "cat": "future",
+  "en": "la’azor"
+ },
+ {
+  "file": "future-ya-azru.mp3",
+  "es": "יעזרו",
+  "cat": "future",
+  "en": "la’azor"
+ },
+ {
+  "file": "complement-lechaver.mp3",
+  "es": "לחבר",
+  "cat": "complement",
+  "en": "a friend"
+ },
+ {
+  "file": "complement-babayit.mp3",
+  "es": "בבית",
+  "cat": "complement",
+  "en": "at home"
+ },
+ {
+  "file": "infinitive-lada-at.mp3",
+  "es": "לדעת",
+  "cat": "infinitive",
+  "en": "to know"
+ },
+ {
+  "file": "present-yodea.mp3",
+  "es": "יודע",
+  "cat": "present",
+  "en": "lada’at"
+ },
+ {
+  "file": "present-yoda-at.mp3",
+  "es": "יודעת",
+  "cat": "present",
+  "en": "lada’at"
+ },
+ {
+  "file": "present-yod-im.mp3",
+  "es": "יודעים",
+  "cat": "present",
+  "en": "lada’at"
+ },
+ {
+  "file": "present-yod-ot.mp3",
+  "es": "יודעות",
+  "cat": "present",
+  "en": "lada’at"
+ },
+ {
+  "file": "past-yadati.mp3",
+  "es": "ידעתי",
+  "cat": "past",
+  "en": "lada’at"
+ },
+ {
+  "file": "past-yadata.mp3",
+  "es": "ידעת",
+  "cat": "past",
+  "en": "lada’at"
+ },
+ {
+  "file": "past-yada.mp3",
+  "es": "ידע",
+  "cat": "past",
+  "en": "lada’at"
+ },
+ {
+  "file": "past-yad-a.mp3",
+  "es": "ידעה",
+  "cat": "past",
+  "en": "lada’at"
+ },
+ {
+  "file": "past-yadanu.mp3",
+  "es": "ידענו",
+  "cat": "past",
+  "en": "lada’at"
+ },
+ {
+  "file": "past-yadatem.mp3",
+  "es": "ידעתם",
+  "cat": "past",
+  "en": "lada’at"
+ },
+ {
+  "file": "past-yad-u.mp3",
+  "es": "ידעו",
+  "cat": "past",
+  "en": "lada’at"
+ },
+ {
+  "file": "future-eda.mp3",
+  "es": "אדע",
+  "cat": "future",
+  "en": "lada’at"
+ },
+ {
+  "file": "future-teda.mp3",
+  "es": "תדע",
+  "cat": "future",
+  "en": "lada’at"
+ },
+ {
+  "file": "future-ted-i.mp3",
+  "es": "תדעי",
+  "cat": "future",
+  "en": "lada’at"
+ },
+ {
+  "file": "future-neda.mp3",
+  "es": "נדע",
+  "cat": "future",
+  "en": "lada’at"
+ },
+ {
+  "file": "future-ted-u.mp3",
+  "es": "תדעו",
+  "cat": "future",
+  "en": "lada’at"
+ },
+ {
+  "file": "complement-et-hatshuva.mp3",
+  "es": "את התשובה",
+  "cat": "complement",
+  "en": "the answer"
+ },
+ {
+  "file": "complement-hakol.mp3",
+  "es": "הכול",
+  "cat": "complement",
+  "en": "everything"
+ },
+ {
+  "file": "infinitive-lagur.mp3",
+  "es": "לגור",
+  "cat": "infinitive",
+  "en": "to live"
+ },
+ {
+  "file": "present-gar.mp3",
+  "es": "גר",
+  "cat": "present",
+  "en": "lagur"
+ },
+ {
+  "file": "present-gara.mp3",
+  "es": "גרה",
+  "cat": "present",
+  "en": "lagur"
+ },
+ {
+  "file": "present-garim.mp3",
+  "es": "גרים",
+  "cat": "present",
+  "en": "lagur"
+ },
+ {
+  "file": "present-garot.mp3",
+  "es": "גרות",
+  "cat": "present",
+  "en": "lagur"
+ },
+ {
+  "file": "past-garti.mp3",
+  "es": "גרתי",
+  "cat": "past",
+  "en": "lagur"
+ },
+ {
+  "file": "past-garta.mp3",
+  "es": "גרת",
+  "cat": "past",
+  "en": "lagur"
+ },
+ {
+  "file": "past-garnu.mp3",
+  "es": "גרנו",
+  "cat": "past",
+  "en": "lagur"
+ },
+ {
+  "file": "past-gartem.mp3",
+  "es": "גרתם",
+  "cat": "past",
+  "en": "lagur"
+ },
+ {
+  "file": "past-garu.mp3",
+  "es": "גרו",
+  "cat": "past",
+  "en": "lagur"
+ },
+ {
+  "file": "future-agur.mp3",
+  "es": "אגור",
+  "cat": "future",
+  "en": "lagur"
+ },
+ {
+  "file": "future-tagur.mp3",
+  "es": "תגור",
+  "cat": "future",
+  "en": "lagur"
+ },
+ {
+  "file": "future-taguri.mp3",
+  "es": "תגורי",
+  "cat": "future",
+  "en": "lagur"
+ },
+ {
+  "file": "future-yagur.mp3",
+  "es": "יגור",
+  "cat": "future",
+  "en": "lagur"
+ },
+ {
+  "file": "future-nagur.mp3",
+  "es": "נגור",
+  "cat": "future",
+  "en": "lagur"
+ },
+ {
+  "file": "future-taguru.mp3",
+  "es": "תגורו",
+  "cat": "future",
+  "en": "lagur"
+ },
+ {
+  "file": "future-yaguru.mp3",
+  "es": "יגורו",
+  "cat": "future",
+  "en": "lagur"
+ },
+ {
+  "file": "complement-betel-aviv.mp3",
+  "es": "בתל אביב",
+  "cat": "complement",
+  "en": "in Tel Aviv"
+ },
+ {
+  "file": "complement-kan.mp3",
+  "es": "כאן",
+  "cat": "complement",
+  "en": "here"
+ },
+ {
+  "file": "complement-levad.mp3",
+  "es": "לבד",
+  "cat": "complement",
+  "en": "alone"
+ },
+ {
+  "file": "infinitive-lalechet.mp3",
+  "es": "ללכת",
+  "cat": "infinitive",
+  "en": "to go"
+ },
+ {
+  "file": "past-halachti.mp3",
+  "es": "הלכתי",
+  "cat": "past",
+  "en": "lalechet"
+ },
+ {
+  "file": "past-halachta.mp3",
+  "es": "הלכת",
+  "cat": "past",
+  "en": "lalechet"
+ },
+ {
+  "file": "past-halach.mp3",
+  "es": "הלך",
+  "cat": "past",
+  "en": "lalechet"
+ },
+ {
+  "file": "past-halcha.mp3",
+  "es": "הלכה",
+  "cat": "past",
+  "en": "lalechet"
+ },
+ {
+  "file": "past-halachnu.mp3",
+  "es": "הלכנו",
+  "cat": "past",
+  "en": "lalechet"
+ },
+ {
+  "file": "past-halachtem.mp3",
+  "es": "הלכתם",
+  "cat": "past",
+  "en": "lalechet"
+ },
+ {
+  "file": "past-halchu.mp3",
+  "es": "הלכו",
+  "cat": "past",
+  "en": "lalechet"
+ },
+ {
+  "file": "future-elech.mp3",
+  "es": "אלך",
+  "cat": "future",
+  "en": "lalechet"
+ },
+ {
+  "file": "future-telech.mp3",
+  "es": "תלך",
+  "cat": "future",
+  "en": "lalechet"
+ },
+ {
+  "file": "future-telchi.mp3",
+  "es": "תלכי",
+  "cat": "future",
+  "en": "lalechet"
+ },
+ {
+  "file": "future-yelech.mp3",
+  "es": "ילך",
+  "cat": "future",
+  "en": "lalechet"
+ },
+ {
+  "file": "future-nelech.mp3",
+  "es": "נלך",
+  "cat": "future",
+  "en": "lalechet"
+ },
+ {
+  "file": "future-telchu.mp3",
+  "es": "תלכו",
+  "cat": "future",
+  "en": "lalechet"
+ },
+ {
+  "file": "future-yelchu.mp3",
+  "es": "ילכו",
+  "cat": "future",
+  "en": "lalechet"
+ },
+ {
+  "file": "complement-habayta.mp3",
+  "es": "הביתה",
+  "cat": "complement",
+  "en": "home"
+ },
+ {
+  "file": "complement-la-avoda.mp3",
+  "es": "לעבודה",
+  "cat": "complement",
+  "en": "to work"
+ },
+ {
+  "file": "complement-layam.mp3",
+  "es": "לים",
+  "cat": "complement",
+  "en": "to the beach"
+ },
+ {
+  "file": "infinitive-latet.mp3",
+  "es": "לתת",
+  "cat": "infinitive",
+  "en": "to give"
+ },
+ {
+  "file": "present-noten.mp3",
+  "es": "נותן",
+  "cat": "present",
+  "en": "latet"
+ },
+ {
+  "file": "present-notenet.mp3",
+  "es": "נותנת",
+  "cat": "present",
+  "en": "latet"
+ },
+ {
+  "file": "present-notnim.mp3",
+  "es": "נותנים",
+  "cat": "present",
+  "en": "latet"
+ },
+ {
+  "file": "present-notnot.mp3",
+  "es": "נותנות",
+  "cat": "present",
+  "en": "latet"
+ },
+ {
+  "file": "past-natati.mp3",
+  "es": "נתתי",
+  "cat": "past",
+  "en": "latet"
+ },
+ {
+  "file": "past-natata.mp3",
+  "es": "נתת",
+  "cat": "past",
+  "en": "latet"
+ },
+ {
+  "file": "past-natan.mp3",
+  "es": "נתן",
+  "cat": "past",
+  "en": "latet"
+ },
+ {
+  "file": "past-natna.mp3",
+  "es": "נתנה",
+  "cat": "past",
+  "en": "latet"
+ },
+ {
+  "file": "past-natanu.mp3",
+  "es": "נתנו",
+  "cat": "past",
+  "en": "latet"
+ },
+ {
+  "file": "past-n-tatem.mp3",
+  "es": "נתתם",
+  "cat": "past",
+  "en": "latet"
+ },
+ {
+  "file": "future-eten.mp3",
+  "es": "אתן",
+  "cat": "future",
+  "en": "latet"
+ },
+ {
+  "file": "future-titen.mp3",
+  "es": "תתן",
+  "cat": "future",
+  "en": "latet"
+ },
+ {
+  "file": "future-titni.mp3",
+  "es": "תתני",
+  "cat": "future",
+  "en": "latet"
+ },
+ {
+  "file": "future-yiten.mp3",
+  "es": "ייתן",
+  "cat": "future",
+  "en": "latet"
+ },
+ {
+  "file": "future-niten.mp3",
+  "es": "ניתן",
+  "cat": "future",
+  "en": "latet"
+ },
+ {
+  "file": "future-titnu.mp3",
+  "es": "תתנו",
+  "cat": "future",
+  "en": "latet"
+ },
+ {
+  "file": "future-yitnu.mp3",
+  "es": "ייתנו",
+  "cat": "future",
+  "en": "latet"
+ },
+ {
+  "file": "complement-matana.mp3",
+  "es": "מתנה",
+  "cat": "complement",
+  "en": "a gift"
+ },
+ {
+  "file": "complement-tshuva.mp3",
+  "es": "תשובה",
+  "cat": "complement",
+  "en": "an answer"
+ },
+ {
+  "file": "infinitive-lavo.mp3",
+  "es": "לבוא",
+  "cat": "infinitive",
+  "en": "to come"
+ },
+ {
+  "file": "present-ba.mp3",
+  "es": "בא",
+  "cat": "present",
+  "en": "lavo"
+ },
+ {
+  "file": "present-ba-a.mp3",
+  "es": "באה",
+  "cat": "present",
+  "en": "lavo"
+ },
+ {
+  "file": "present-ba-im.mp3",
+  "es": "באים",
+  "cat": "present",
+  "en": "lavo"
+ },
+ {
+  "file": "present-ba-ot.mp3",
+  "es": "באות",
+  "cat": "present",
+  "en": "lavo"
+ },
+ {
+  "file": "past-bati.mp3",
+  "es": "באתי",
+  "cat": "past",
+  "en": "lavo"
+ },
+ {
+  "file": "past-bata.mp3",
+  "es": "באת",
+  "cat": "past",
+  "en": "lavo"
+ },
+ {
+  "file": "past-banu.mp3",
+  "es": "באנו",
+  "cat": "past",
+  "en": "lavo"
+ },
+ {
+  "file": "past-batem.mp3",
+  "es": "באתם",
+  "cat": "past",
+  "en": "lavo"
+ },
+ {
+  "file": "past-ba-u.mp3",
+  "es": "באו",
+  "cat": "past",
+  "en": "lavo"
+ },
+ {
+  "file": "future-avo.mp3",
+  "es": "אבוא",
+  "cat": "future",
+  "en": "lavo"
+ },
+ {
+  "file": "future-tavo.mp3",
+  "es": "תבוא",
+  "cat": "future",
+  "en": "lavo"
+ },
+ {
+  "file": "future-tavo-i.mp3",
+  "es": "תבואי",
+  "cat": "future",
+  "en": "lavo"
+ },
+ {
+  "file": "future-yavo.mp3",
+  "es": "יבוא",
+  "cat": "future",
+  "en": "lavo"
+ },
+ {
+  "file": "future-navo.mp3",
+  "es": "נבוא",
+  "cat": "future",
+  "en": "lavo"
+ },
+ {
+  "file": "future-tavo-u.mp3",
+  "es": "תבואו",
+  "cat": "future",
+  "en": "lavo"
+ },
+ {
+  "file": "future-yavo-u.mp3",
+  "es": "יבואו",
+  "cat": "future",
+  "en": "lavo"
+ },
+ {
+  "file": "complement-lamesiba.mp3",
+  "es": "למסיבה",
+  "cat": "complement",
+  "en": "to the party"
+ },
+ {
+  "file": "complement-itanu.mp3",
+  "es": "איתנו",
+  "cat": "complement",
+  "en": "with us"
+ },
+ {
+  "file": "infinitive-le-echol.mp3",
+  "es": "לאכול",
+  "cat": "infinitive",
+  "en": "to eat"
+ },
+ {
+  "file": "present-ochel.mp3",
+  "es": "אוכל",
+  "cat": "present",
+  "en": "le’echol"
+ },
+ {
+  "file": "present-ochelet.mp3",
+  "es": "אוכלת",
+  "cat": "present",
+  "en": "le’echol"
+ },
+ {
+  "file": "present-ochlim.mp3",
+  "es": "אוכלים",
+  "cat": "present",
+  "en": "le’echol"
+ },
+ {
+  "file": "present-ochlot.mp3",
+  "es": "אוכלות",
+  "cat": "present",
+  "en": "le’echol"
+ },
+ {
+  "file": "past-achalti.mp3",
+  "es": "אכלתי",
+  "cat": "past",
+  "en": "le’echol"
+ },
+ {
+  "file": "past-achalta.mp3",
+  "es": "אכלת",
+  "cat": "past",
+  "en": "le’echol"
+ },
+ {
+  "file": "past-achal.mp3",
+  "es": "אכל",
+  "cat": "past",
+  "en": "le’echol"
+ },
+ {
+  "file": "past-achla.mp3",
+  "es": "אכלה",
+  "cat": "past",
+  "en": "le’echol"
+ },
+ {
+  "file": "past-achalnu.mp3",
+  "es": "אכלנו",
+  "cat": "past",
+  "en": "le’echol"
+ },
+ {
+  "file": "past-achaltem.mp3",
+  "es": "אכלתם",
+  "cat": "past",
+  "en": "le’echol"
+ },
+ {
+  "file": "past-achlu.mp3",
+  "es": "אכלו",
+  "cat": "past",
+  "en": "le’echol"
+ },
+ {
+  "file": "future-tochal.mp3",
+  "es": "תאכל",
+  "cat": "future",
+  "en": "le’echol"
+ },
+ {
+  "file": "future-tochli.mp3",
+  "es": "תאכלי",
+  "cat": "future",
+  "en": "le’echol"
+ },
+ {
+  "file": "future-yochal.mp3",
+  "es": "יאכל",
+  "cat": "future",
+  "en": "le’echol"
+ },
+ {
+  "file": "future-nochal.mp3",
+  "es": "נאכל",
+  "cat": "future",
+  "en": "le’echol"
+ },
+ {
+  "file": "future-tochlu.mp3",
+  "es": "תאכלו",
+  "cat": "future",
+  "en": "le’echol"
+ },
+ {
+  "file": "future-yochlu.mp3",
+  "es": "יאכלו",
+  "cat": "future",
+  "en": "le’echol"
+ },
+ {
+  "file": "complement-mashehu.mp3",
+  "es": "משהו",
+  "cat": "complement",
+  "en": "something"
+ },
+ {
+  "file": "complement-falafel.mp3",
+  "es": "פלאפל",
+  "cat": "complement",
+  "en": "falafel"
+ },
+ {
+  "file": "infinitive-lechakot.mp3",
+  "es": "לחכות",
+  "cat": "infinitive",
+  "en": "to wait"
+ },
+ {
+  "file": "present-mechake.mp3",
+  "es": "מחכה",
+  "cat": "present",
+  "en": "lechakot"
+ },
+ {
+  "file": "present-mechakim.mp3",
+  "es": "מחכים",
+  "cat": "present",
+  "en": "lechakot"
+ },
+ {
+  "file": "present-mechakot.mp3",
+  "es": "מחכות",
+  "cat": "present",
+  "en": "lechakot"
+ },
+ {
+  "file": "past-chikiti.mp3",
+  "es": "חיכיתי",
+  "cat": "past",
+  "en": "lechakot"
+ },
+ {
+  "file": "past-chikita.mp3",
+  "es": "חיכית",
+  "cat": "past",
+  "en": "lechakot"
+ },
+ {
+  "file": "past-chika.mp3",
+  "es": "חיכה",
+  "cat": "past",
+  "en": "lechakot"
+ },
+ {
+  "file": "past-chikta.mp3",
+  "es": "חיכתה",
+  "cat": "past",
+  "en": "lechakot"
+ },
+ {
+  "file": "past-chikinu.mp3",
+  "es": "חיכינו",
+  "cat": "past",
+  "en": "lechakot"
+ },
+ {
+  "file": "past-chikitem.mp3",
+  "es": "חיכיתם",
+  "cat": "past",
+  "en": "lechakot"
+ },
+ {
+  "file": "past-chiku.mp3",
+  "es": "חיכו",
+  "cat": "past",
+  "en": "lechakot"
+ },
+ {
+  "file": "future-achake.mp3",
+  "es": "אחכה",
+  "cat": "future",
+  "en": "lechakot"
+ },
+ {
+  "file": "future-techake.mp3",
+  "es": "תחכה",
+  "cat": "future",
+  "en": "lechakot"
+ },
+ {
+  "file": "future-techaki.mp3",
+  "es": "תחכי",
+  "cat": "future",
+  "en": "lechakot"
+ },
+ {
+  "file": "future-yechake.mp3",
+  "es": "יחכה",
+  "cat": "future",
+  "en": "lechakot"
+ },
+ {
+  "file": "future-nechake.mp3",
+  "es": "נחכה",
+  "cat": "future",
+  "en": "lechakot"
+ },
+ {
+  "file": "future-techaku.mp3",
+  "es": "תחכו",
+  "cat": "future",
+  "en": "lechakot"
+ },
+ {
+  "file": "future-yechaku.mp3",
+  "es": "יחכו",
+  "cat": "future",
+  "en": "lechakot"
+ },
+ {
+  "file": "complement-rega.mp3",
+  "es": "רגע",
+  "cat": "complement",
+  "en": "a moment"
+ },
+ {
+  "file": "complement-la-otobus.mp3",
+  "es": "לאוטובוס",
+  "cat": "complement",
+  "en": "for the bus"
+ },
+ {
+  "file": "infinitive-ledaber.mp3",
+  "es": "לדבר",
+  "cat": "infinitive",
+  "en": "to speak"
+ },
+ {
+  "file": "present-medaber.mp3",
+  "es": "מדבר",
+  "cat": "present",
+  "en": "ledaber"
+ },
+ {
+  "file": "present-medaberet.mp3",
+  "es": "מדברת",
+  "cat": "present",
+  "en": "ledaber"
+ },
+ {
+  "file": "present-medabrim.mp3",
+  "es": "מדברים",
+  "cat": "present",
+  "en": "ledaber"
+ },
+ {
+  "file": "present-medabrot.mp3",
+  "es": "מדברות",
+  "cat": "present",
+  "en": "ledaber"
+ },
+ {
+  "file": "past-dibarti.mp3",
+  "es": "דיברתי",
+  "cat": "past",
+  "en": "ledaber"
+ },
+ {
+  "file": "past-dibarta.mp3",
+  "es": "דיברת",
+  "cat": "past",
+  "en": "ledaber"
+ },
+ {
+  "file": "past-diber.mp3",
+  "es": "דיבר",
+  "cat": "past",
+  "en": "ledaber"
+ },
+ {
+  "file": "past-dibra.mp3",
+  "es": "דיברה",
+  "cat": "past",
+  "en": "ledaber"
+ },
+ {
+  "file": "past-dibarnu.mp3",
+  "es": "דיברנו",
+  "cat": "past",
+  "en": "ledaber"
+ },
+ {
+  "file": "past-dibartem.mp3",
+  "es": "דיברתם",
+  "cat": "past",
+  "en": "ledaber"
+ },
+ {
+  "file": "past-dibru.mp3",
+  "es": "דיברו",
+  "cat": "past",
+  "en": "ledaber"
+ },
+ {
+  "file": "future-adaber.mp3",
+  "es": "אדבר",
+  "cat": "future",
+  "en": "ledaber"
+ },
+ {
+  "file": "future-tedaber.mp3",
+  "es": "תדבר",
+  "cat": "future",
+  "en": "ledaber"
+ },
+ {
+  "file": "future-tedabri.mp3",
+  "es": "תדברי",
+  "cat": "future",
+  "en": "ledaber"
+ },
+ {
+  "file": "future-yedaber.mp3",
+  "es": "ידבר",
+  "cat": "future",
+  "en": "ledaber"
+ },
+ {
+  "file": "future-nedaber.mp3",
+  "es": "נדבר",
+  "cat": "future",
+  "en": "ledaber"
+ },
+ {
+  "file": "future-tedabru.mp3",
+  "es": "תדברו",
+  "cat": "future",
+  "en": "ledaber"
+ },
+ {
+  "file": "future-yedabru.mp3",
+  "es": "ידברו",
+  "cat": "future",
+  "en": "ledaber"
+ },
+ {
+  "file": "complement-ivrit.mp3",
+  "es": "עברית",
+  "cat": "complement",
+  "en": "Hebrew"
+ },
+ {
+  "file": "complement-im-habos.mp3",
+  "es": "עם הבוס",
+  "cat": "complement",
+  "en": "with the boss"
+ },
+ {
+  "file": "complement-le-at.mp3",
+  "es": "לאט",
+  "cat": "complement",
+  "en": "slowly"
+ },
+ {
+  "file": "infinitive-lehavin.mp3",
+  "es": "להבין",
+  "cat": "infinitive",
+  "en": "to understand"
+ },
+ {
+  "file": "present-mevin.mp3",
+  "es": "מבין",
+  "cat": "present",
+  "en": "lehavin"
+ },
+ {
+  "file": "present-mevina.mp3",
+  "es": "מבינה",
+  "cat": "present",
+  "en": "lehavin"
+ },
+ {
+  "file": "present-mevinim.mp3",
+  "es": "מבינים",
+  "cat": "present",
+  "en": "lehavin"
+ },
+ {
+  "file": "present-mevinot.mp3",
+  "es": "מבינות",
+  "cat": "present",
+  "en": "lehavin"
+ },
+ {
+  "file": "past-hevanti.mp3",
+  "es": "הבנתי",
+  "cat": "past",
+  "en": "lehavin"
+ },
+ {
+  "file": "past-hevanta.mp3",
+  "es": "הבנת",
+  "cat": "past",
+  "en": "lehavin"
+ },
+ {
+  "file": "past-hevin.mp3",
+  "es": "הבין",
+  "cat": "past",
+  "en": "lehavin"
+ },
+ {
+  "file": "past-hevina.mp3",
+  "es": "הבינה",
+  "cat": "past",
+  "en": "lehavin"
+ },
+ {
+  "file": "past-hevanu.mp3",
+  "es": "הבנו",
+  "cat": "past",
+  "en": "lehavin"
+ },
+ {
+  "file": "past-hevantem.mp3",
+  "es": "הבנתם",
+  "cat": "past",
+  "en": "lehavin"
+ },
+ {
+  "file": "past-hevinu.mp3",
+  "es": "הבינו",
+  "cat": "past",
+  "en": "lehavin"
+ },
+ {
+  "file": "future-avin.mp3",
+  "es": "אבין",
+  "cat": "future",
+  "en": "lehavin"
+ },
+ {
+  "file": "future-tavin.mp3",
+  "es": "תבין",
+  "cat": "future",
+  "en": "lehavin"
+ },
+ {
+  "file": "future-tavini.mp3",
+  "es": "תביני",
+  "cat": "future",
+  "en": "lehavin"
+ },
+ {
+  "file": "future-yavin.mp3",
+  "es": "יבין",
+  "cat": "future",
+  "en": "lehavin"
+ },
+ {
+  "file": "future-navin.mp3",
+  "es": "נבין",
+  "cat": "future",
+  "en": "lehavin"
+ },
+ {
+  "file": "future-tavinu.mp3",
+  "es": "תבינו",
+  "cat": "future",
+  "en": "lehavin"
+ },
+ {
+  "file": "future-yavinu.mp3",
+  "es": "יבינו",
+  "cat": "future",
+  "en": "lehavin"
+ },
+ {
+  "file": "complement-et-habaaya.mp3",
+  "es": "את הבעיה",
+  "cat": "complement",
+  "en": "the problem"
+ },
+ {
+  "file": "infinitive-lichtov.mp3",
+  "es": "לכתוב",
+  "cat": "infinitive",
+  "en": "to write"
+ },
+ {
+  "file": "present-kotev.mp3",
+  "es": "כותב",
+  "cat": "present",
+  "en": "lichtov"
+ },
+ {
+  "file": "present-kotevet.mp3",
+  "es": "כותבת",
+  "cat": "present",
+  "en": "lichtov"
+ },
+ {
+  "file": "present-kotvim.mp3",
+  "es": "כותבים",
+  "cat": "present",
+  "en": "lichtov"
+ },
+ {
+  "file": "present-kotvot.mp3",
+  "es": "כותבות",
+  "cat": "present",
+  "en": "lichtov"
+ },
+ {
+  "file": "past-katavti.mp3",
+  "es": "כתבתי",
+  "cat": "past",
+  "en": "lichtov"
+ },
+ {
+  "file": "past-katavta.mp3",
+  "es": "כתבת",
+  "cat": "past",
+  "en": "lichtov"
+ },
+ {
+  "file": "past-katav.mp3",
+  "es": "כתב",
+  "cat": "past",
+  "en": "lichtov"
+ },
+ {
+  "file": "past-katva.mp3",
+  "es": "כתבה",
+  "cat": "past",
+  "en": "lichtov"
+ },
+ {
+  "file": "past-katavnu.mp3",
+  "es": "כתבנו",
+  "cat": "past",
+  "en": "lichtov"
+ },
+ {
+  "file": "past-katavtem.mp3",
+  "es": "כתבתם",
+  "cat": "past",
+  "en": "lichtov"
+ },
+ {
+  "file": "past-katvu.mp3",
+  "es": "כתבו",
+  "cat": "past",
+  "en": "lichtov"
+ },
+ {
+  "file": "future-echtov.mp3",
+  "es": "אכתוב",
+  "cat": "future",
+  "en": "lichtov"
+ },
+ {
+  "file": "future-tichtov.mp3",
+  "es": "תכתוב",
+  "cat": "future",
+  "en": "lichtov"
+ },
+ {
+  "file": "future-tichtevi.mp3",
+  "es": "תכתבי",
+  "cat": "future",
+  "en": "lichtov"
+ },
+ {
+  "file": "future-yichtov.mp3",
+  "es": "יכתוב",
+  "cat": "future",
+  "en": "lichtov"
+ },
+ {
+  "file": "future-nichtov.mp3",
+  "es": "נכתוב",
+  "cat": "future",
+  "en": "lichtov"
+ },
+ {
+  "file": "future-tichtevu.mp3",
+  "es": "תכתבו",
+  "cat": "future",
+  "en": "lichtov"
+ },
+ {
+  "file": "future-yichtevu.mp3",
+  "es": "יכתבו",
+  "cat": "future",
+  "en": "lichtov"
+ },
+ {
+  "file": "complement-meyl.mp3",
+  "es": "מייל",
+  "cat": "complement",
+  "en": "an email"
+ },
+ {
+  "file": "complement-hodaa.mp3",
+  "es": "הודעה",
+  "cat": "complement",
+  "en": "a message"
+ },
+ {
+  "file": "infinitive-liknot.mp3",
+  "es": "לקנות",
+  "cat": "infinitive",
+  "en": "to buy"
+ },
+ {
+  "file": "present-kone.mp3",
+  "es": "קונה",
+  "cat": "present",
+  "en": "liknot"
+ },
+ {
+  "file": "present-konim.mp3",
+  "es": "קונים",
+  "cat": "present",
+  "en": "liknot"
+ },
+ {
+  "file": "present-konot.mp3",
+  "es": "קונות",
+  "cat": "present",
+  "en": "liknot"
+ },
+ {
+  "file": "past-kaniti.mp3",
+  "es": "קניתי",
+  "cat": "past",
+  "en": "liknot"
+ },
+ {
+  "file": "past-kanita.mp3",
+  "es": "קנית",
+  "cat": "past",
+  "en": "liknot"
+ },
+ {
+  "file": "past-kana.mp3",
+  "es": "קנה",
+  "cat": "past",
+  "en": "liknot"
+ },
+ {
+  "file": "past-kanta.mp3",
+  "es": "קנתה",
+  "cat": "past",
+  "en": "liknot"
+ },
+ {
+  "file": "past-kaninu.mp3",
+  "es": "קנינו",
+  "cat": "past",
+  "en": "liknot"
+ },
+ {
+  "file": "past-knitem.mp3",
+  "es": "קניתם",
+  "cat": "past",
+  "en": "liknot"
+ },
+ {
+  "file": "past-kanu.mp3",
+  "es": "קנו",
+  "cat": "past",
+  "en": "liknot"
+ },
+ {
+  "file": "future-ekne.mp3",
+  "es": "אקנה",
+  "cat": "future",
+  "en": "liknot"
+ },
+ {
+  "file": "future-tikne.mp3",
+  "es": "תקנה",
+  "cat": "future",
+  "en": "liknot"
+ },
+ {
+  "file": "future-tikni.mp3",
+  "es": "תקני",
+  "cat": "future",
+  "en": "liknot"
+ },
+ {
+  "file": "future-yikne.mp3",
+  "es": "יקנה",
+  "cat": "future",
+  "en": "liknot"
+ },
+ {
+  "file": "future-nikne.mp3",
+  "es": "נקנה",
+  "cat": "future",
+  "en": "liknot"
+ },
+ {
+  "file": "future-tiknu.mp3",
+  "es": "תקנו",
+  "cat": "future",
+  "en": "liknot"
+ },
+ {
+  "file": "future-yiknu.mp3",
+  "es": "יקנו",
+  "cat": "future",
+  "en": "liknot"
+ },
+ {
+  "file": "complement-kartis.mp3",
+  "es": "כרטיס",
+  "cat": "complement",
+  "en": "a ticket"
+ },
+ {
+  "file": "infinitive-likro.mp3",
+  "es": "לקרוא",
+  "cat": "infinitive",
+  "en": "to read"
+ },
+ {
+  "file": "present-kore.mp3",
+  "es": "קורא",
+  "cat": "present",
+  "en": "likro"
+ },
+ {
+  "file": "present-koret.mp3",
+  "es": "קוראת",
+  "cat": "present",
+  "en": "likro"
+ },
+ {
+  "file": "present-kor-im.mp3",
+  "es": "קוראים",
+  "cat": "present",
+  "en": "likro"
+ },
+ {
+  "file": "present-kor-ot.mp3",
+  "es": "קוראות",
+  "cat": "present",
+  "en": "likro"
+ },
+ {
+  "file": "past-karati.mp3",
+  "es": "קראתי",
+  "cat": "past",
+  "en": "likro"
+ },
+ {
+  "file": "past-karata.mp3",
+  "es": "קראת",
+  "cat": "past",
+  "en": "likro"
+ },
+ {
+  "file": "past-kara.mp3",
+  "es": "קרא",
+  "cat": "past",
+  "en": "likro"
+ },
+ {
+  "file": "past-kar-a.mp3",
+  "es": "קראה",
+  "cat": "past",
+  "en": "likro"
+ },
+ {
+  "file": "past-karanu.mp3",
+  "es": "קראנו",
+  "cat": "past",
+  "en": "likro"
+ },
+ {
+  "file": "past-kratem.mp3",
+  "es": "קראתם",
+  "cat": "past",
+  "en": "likro"
+ },
+ {
+  "file": "past-kar-u.mp3",
+  "es": "קראו",
+  "cat": "past",
+  "en": "likro"
+ },
+ {
+  "file": "future-ekra.mp3",
+  "es": "אקרא",
+  "cat": "future",
+  "en": "likro"
+ },
+ {
+  "file": "future-tikra.mp3",
+  "es": "תקרא",
+  "cat": "future",
+  "en": "likro"
+ },
+ {
+  "file": "future-tikre-i.mp3",
+  "es": "תקראי",
+  "cat": "future",
+  "en": "likro"
+ },
+ {
+  "file": "future-yikra.mp3",
+  "es": "יקרא",
+  "cat": "future",
+  "en": "likro"
+ },
+ {
+  "file": "future-nikra.mp3",
+  "es": "נקרא",
+  "cat": "future",
+  "en": "likro"
+ },
+ {
+  "file": "future-tikre-u.mp3",
+  "es": "תקראו",
+  "cat": "future",
+  "en": "likro"
+ },
+ {
+  "file": "future-yikre-u.mp3",
+  "es": "יקראו",
+  "cat": "future",
+  "en": "likro"
+ },
+ {
+  "file": "complement-sefer.mp3",
+  "es": "ספר",
+  "cat": "complement",
+  "en": "a book"
+ },
+ {
+  "file": "complement-iton.mp3",
+  "es": "עיתון",
+  "cat": "complement",
+  "en": "the newspaper"
+ },
+ {
+  "file": "infinitive-lilmod.mp3",
+  "es": "ללמוד",
+  "cat": "infinitive",
+  "en": "to study"
+ },
+ {
+  "file": "present-lomed.mp3",
+  "es": "לומד",
+  "cat": "present",
+  "en": "lilmod"
+ },
+ {
+  "file": "present-lomedet.mp3",
+  "es": "לומדת",
+  "cat": "present",
+  "en": "lilmod"
+ },
+ {
+  "file": "present-lomdim.mp3",
+  "es": "לומדים",
+  "cat": "present",
+  "en": "lilmod"
+ },
+ {
+  "file": "present-lomdot.mp3",
+  "es": "לומדות",
+  "cat": "present",
+  "en": "lilmod"
+ },
+ {
+  "file": "past-lamadti.mp3",
+  "es": "למדתי",
+  "cat": "past",
+  "en": "lilmod"
+ },
+ {
+  "file": "past-lamadta.mp3",
+  "es": "למדת",
+  "cat": "past",
+  "en": "lilmod"
+ },
+ {
+  "file": "past-lamad.mp3",
+  "es": "למד",
+  "cat": "past",
+  "en": "lilmod"
+ },
+ {
+  "file": "past-lamda.mp3",
+  "es": "למדה",
+  "cat": "past",
+  "en": "lilmod"
+ },
+ {
+  "file": "past-lamadnu.mp3",
+  "es": "למדנו",
+  "cat": "past",
+  "en": "lilmod"
+ },
+ {
+  "file": "past-lamadtem.mp3",
+  "es": "למדתם",
+  "cat": "past",
+  "en": "lilmod"
+ },
+ {
+  "file": "past-lamdu.mp3",
+  "es": "למדו",
+  "cat": "past",
+  "en": "lilmod"
+ },
+ {
+  "file": "future-elmad.mp3",
+  "es": "אלמד",
+  "cat": "future",
+  "en": "lilmod"
+ },
+ {
+  "file": "future-tilmad.mp3",
+  "es": "תלמד",
+  "cat": "future",
+  "en": "lilmod"
+ },
+ {
+  "file": "future-tilmedi.mp3",
+  "es": "תלמדי",
+  "cat": "future",
+  "en": "lilmod"
+ },
+ {
+  "file": "future-yilmad.mp3",
+  "es": "ילמד",
+  "cat": "future",
+  "en": "lilmod"
+ },
+ {
+  "file": "future-nilmad.mp3",
+  "es": "נלמד",
+  "cat": "future",
+  "en": "lilmod"
+ },
+ {
+  "file": "future-tilmedu.mp3",
+  "es": "תלמדו",
+  "cat": "future",
+  "en": "lilmod"
+ },
+ {
+  "file": "future-yilmedu.mp3",
+  "es": "ילמדו",
+  "cat": "future",
+  "en": "lilmod"
+ },
+ {
+  "file": "complement-lamivchan.mp3",
+  "es": "למבחן",
+  "cat": "complement",
+  "en": "for the exam"
+ },
+ {
+  "file": "infinitive-lir-ot.mp3",
+  "es": "לראות",
+  "cat": "infinitive",
+  "en": "to see"
+ },
+ {
+  "file": "present-ro-e.mp3",
+  "es": "רואה",
+  "cat": "present",
+  "en": "lir’ot"
+ },
+ {
+  "file": "present-ro-im.mp3",
+  "es": "רואים",
+  "cat": "present",
+  "en": "lir’ot"
+ },
+ {
+  "file": "present-ro-ot.mp3",
+  "es": "רואות",
+  "cat": "present",
+  "en": "lir’ot"
+ },
+ {
+  "file": "past-ra-iti.mp3",
+  "es": "ראיתי",
+  "cat": "past",
+  "en": "lir’ot"
+ },
+ {
+  "file": "past-ra-ita.mp3",
+  "es": "ראית",
+  "cat": "past",
+  "en": "lir’ot"
+ },
+ {
+  "file": "past-ra-a.mp3",
+  "es": "ראה",
+  "cat": "past",
+  "en": "lir’ot"
+ },
+ {
+  "file": "past-ra-ata.mp3",
+  "es": "ראתה",
+  "cat": "past",
+  "en": "lir’ot"
+ },
+ {
+  "file": "past-ra-inu.mp3",
+  "es": "ראינו",
+  "cat": "past",
+  "en": "lir’ot"
+ },
+ {
+  "file": "past-r-item.mp3",
+  "es": "ראיתם",
+  "cat": "past",
+  "en": "lir’ot"
+ },
+ {
+  "file": "past-ra-u.mp3",
+  "es": "ראו",
+  "cat": "past",
+  "en": "lir’ot"
+ },
+ {
+  "file": "future-er-e.mp3",
+  "es": "אראה",
+  "cat": "future",
+  "en": "lir’ot"
+ },
+ {
+  "file": "future-tir-e.mp3",
+  "es": "תראה",
+  "cat": "future",
+  "en": "lir’ot"
+ },
+ {
+  "file": "future-tir-i.mp3",
+  "es": "תראי",
+  "cat": "future",
+  "en": "lir’ot"
+ },
+ {
+  "file": "future-yir-e.mp3",
+  "es": "יראה",
+  "cat": "future",
+  "en": "lir’ot"
+ },
+ {
+  "file": "future-nir-e.mp3",
+  "es": "נראה",
+  "cat": "future",
+  "en": "lir’ot"
+ },
+ {
+  "file": "future-tir-u.mp3",
+  "es": "תראו",
+  "cat": "future",
+  "en": "lir’ot"
+ },
+ {
+  "file": "future-yir-u.mp3",
+  "es": "יראו",
+  "cat": "future",
+  "en": "lir’ot"
+ },
+ {
+  "file": "complement-seret.mp3",
+  "es": "סרט",
+  "cat": "complement",
+  "en": "a movie"
+ },
+ {
+  "file": "complement-et-hachaverim.mp3",
+  "es": "את החברים",
+  "cat": "complement",
+  "en": "the friends"
+ },
+ {
+  "file": "infinitive-lishon.mp3",
+  "es": "לישון",
+  "cat": "infinitive",
+  "en": "to sleep"
+ },
+ {
+  "file": "present-yashen.mp3",
+  "es": "ישן",
+  "cat": "present",
+  "en": "lishon"
+ },
+ {
+  "file": "present-yeshena.mp3",
+  "es": "ישנה",
+  "cat": "present",
+  "en": "lishon"
+ },
+ {
+  "file": "present-yeshenim.mp3",
+  "es": "ישנים",
+  "cat": "present",
+  "en": "lishon"
+ },
+ {
+  "file": "present-yeshenot.mp3",
+  "es": "ישנות",
+  "cat": "present",
+  "en": "lishon"
+ },
+ {
+  "file": "past-yashanti.mp3",
+  "es": "ישנתי",
+  "cat": "past",
+  "en": "lishon"
+ },
+ {
+  "file": "past-yashanta.mp3",
+  "es": "ישנת",
+  "cat": "past",
+  "en": "lishon"
+ },
+ {
+  "file": "past-yashanu.mp3",
+  "es": "ישנו",
+  "cat": "past",
+  "en": "lishon"
+ },
+ {
+  "file": "past-yashantem.mp3",
+  "es": "ישנתם",
+  "cat": "past",
+  "en": "lishon"
+ },
+ {
+  "file": "future-ishan.mp3",
+  "es": "אישן",
+  "cat": "future",
+  "en": "lishon"
+ },
+ {
+  "file": "future-tishan.mp3",
+  "es": "תישן",
+  "cat": "future",
+  "en": "lishon"
+ },
+ {
+  "file": "future-tishni.mp3",
+  "es": "תישני",
+  "cat": "future",
+  "en": "lishon"
+ },
+ {
+  "file": "future-yishan.mp3",
+  "es": "יישן",
+  "cat": "future",
+  "en": "lishon"
+ },
+ {
+  "file": "future-nishan.mp3",
+  "es": "נישן",
+  "cat": "future",
+  "en": "lishon"
+ },
+ {
+  "file": "future-tishnu.mp3",
+  "es": "תישנו",
+  "cat": "future",
+  "en": "lishon"
+ },
+ {
+  "file": "future-yishnu.mp3",
+  "es": "יישנו",
+  "cat": "future",
+  "en": "lishon"
+ },
+ {
+  "file": "complement-tov.mp3",
+  "es": "טוב",
+  "cat": "complement",
+  "en": "well"
+ },
+ {
+  "file": "complement-mukdam.mp3",
+  "es": "מוקדם",
+  "cat": "complement",
+  "en": "early"
+ },
+ {
+  "file": "infinitive-lishtot.mp3",
+  "es": "לשתות",
+  "cat": "infinitive",
+  "en": "to drink"
+ },
+ {
+  "file": "present-shote.mp3",
+  "es": "שותה",
+  "cat": "present",
+  "en": "lishtot"
+ },
+ {
+  "file": "present-shotim.mp3",
+  "es": "שותים",
+  "cat": "present",
+  "en": "lishtot"
+ },
+ {
+  "file": "present-shotot.mp3",
+  "es": "שותות",
+  "cat": "present",
+  "en": "lishtot"
+ },
+ {
+  "file": "past-shatiti.mp3",
+  "es": "שתיתי",
+  "cat": "past",
+  "en": "lishtot"
+ },
+ {
+  "file": "past-shatita.mp3",
+  "es": "שתית",
+  "cat": "past",
+  "en": "lishtot"
+ },
+ {
+  "file": "past-shata.mp3",
+  "es": "שתה",
+  "cat": "past",
+  "en": "lishtot"
+ },
+ {
+  "file": "past-shatta.mp3",
+  "es": "שתתה",
+  "cat": "past",
+  "en": "lishtot"
+ },
+ {
+  "file": "past-shatinu.mp3",
+  "es": "שתינו",
+  "cat": "past",
+  "en": "lishtot"
+ },
+ {
+  "file": "past-shtitem.mp3",
+  "es": "שתיתם",
+  "cat": "past",
+  "en": "lishtot"
+ },
+ {
+  "file": "past-shatu.mp3",
+  "es": "שתו",
+  "cat": "past",
+  "en": "lishtot"
+ },
+ {
+  "file": "future-eshte.mp3",
+  "es": "אשתה",
+  "cat": "future",
+  "en": "lishtot"
+ },
+ {
+  "file": "future-tishte.mp3",
+  "es": "תשתה",
+  "cat": "future",
+  "en": "lishtot"
+ },
+ {
+  "file": "future-tishti.mp3",
+  "es": "תשתי",
+  "cat": "future",
+  "en": "lishtot"
+ },
+ {
+  "file": "future-yishte.mp3",
+  "es": "ישתה",
+  "cat": "future",
+  "en": "lishtot"
+ },
+ {
+  "file": "future-nishte.mp3",
+  "es": "נשתה",
+  "cat": "future",
+  "en": "lishtot"
+ },
+ {
+  "file": "future-tishtu.mp3",
+  "es": "תשתו",
+  "cat": "future",
+  "en": "lishtot"
+ },
+ {
+  "file": "future-yishtu.mp3",
+  "es": "ישתו",
+  "cat": "future",
+  "en": "lishtot"
+ },
+ {
+  "file": "complement-mayim.mp3",
+  "es": "מים",
+  "cat": "complement",
+  "en": "water"
+ },
+ {
+  "file": "complement-kafe.mp3",
+  "es": "קפה",
+  "cat": "complement",
+  "en": "coffee"
+ },
+ {
+  "file": "complement-yayin.mp3",
+  "es": "יין",
+  "cat": "complement",
+  "en": "wine"
+ },
+ {
+  "file": "infinitive-lomar.mp3",
+  "es": "לומר",
+  "cat": "infinitive",
+  "en": "to say"
+ },
+ {
+  "file": "present-omer.mp3",
+  "es": "אומר",
+  "cat": "present",
+  "en": "lomar"
+ },
+ {
+  "file": "present-omeret.mp3",
+  "es": "אומרת",
+  "cat": "present",
+  "en": "lomar"
+ },
+ {
+  "file": "present-omrim.mp3",
+  "es": "אומרים",
+  "cat": "present",
+  "en": "lomar"
+ },
+ {
+  "file": "present-omrot.mp3",
+  "es": "אומרות",
+  "cat": "present",
+  "en": "lomar"
+ },
+ {
+  "file": "past-amarti.mp3",
+  "es": "אמרתי",
+  "cat": "past",
+  "en": "lomar"
+ },
+ {
+  "file": "past-amarta.mp3",
+  "es": "אמרת",
+  "cat": "past",
+  "en": "lomar"
+ },
+ {
+  "file": "past-amar.mp3",
+  "es": "אמר",
+  "cat": "past",
+  "en": "lomar"
+ },
+ {
+  "file": "past-amra.mp3",
+  "es": "אמרה",
+  "cat": "past",
+  "en": "lomar"
+ },
+ {
+  "file": "past-amarnu.mp3",
+  "es": "אמרנו",
+  "cat": "past",
+  "en": "lomar"
+ },
+ {
+  "file": "past-amartem.mp3",
+  "es": "אמרתם",
+  "cat": "past",
+  "en": "lomar"
+ },
+ {
+  "file": "past-amru.mp3",
+  "es": "אמרו",
+  "cat": "past",
+  "en": "lomar"
+ },
+ {
+  "file": "future-tomar.mp3",
+  "es": "תאמר",
+  "cat": "future",
+  "en": "lomar"
+ },
+ {
+  "file": "future-tomri.mp3",
+  "es": "תאמרי",
+  "cat": "future",
+  "en": "lomar"
+ },
+ {
+  "file": "future-yomar.mp3",
+  "es": "יאמר",
+  "cat": "future",
+  "en": "lomar"
+ },
+ {
+  "file": "future-nomar.mp3",
+  "es": "נאמר",
+  "cat": "future",
+  "en": "lomar"
+ },
+ {
+  "file": "future-tomru.mp3",
+  "es": "תאמרו",
+  "cat": "future",
+  "en": "lomar"
+ },
+ {
+  "file": "future-yomru.mp3",
+  "es": "יאמרו",
+  "cat": "future",
+  "en": "lomar"
+ },
+ {
+  "file": "complement-et-ha-emet.mp3",
+  "es": "את האמת",
+  "cat": "complement",
+  "en": "the truth"
+ },
+ {
+  "file": "fixed-phrase-ma-shlomcha.mp3",
+  "es": "מה שלומך?",
+  "cat": "fixed-phrase",
+  "en": "How are you? · to a man"
+ },
+ {
+  "file": "fixed-phrase-ma-nishma.mp3",
+  "es": "מה נשמע?",
+  "cat": "fixed-phrase",
+  "en": "How's it going?"
+ },
+ {
+  "file": "fixed-phrase-kor-im-li.mp3",
+  "es": "קוראים לי…",
+  "cat": "fixed-phrase",
+  "en": "My name is…"
+ },
+ {
+  "file": "fixed-phrase-na-im-me-od.mp3",
+  "es": "נעים מאוד",
+  "cat": "fixed-phrase",
+  "en": "Nice to meet you"
+ },
+ {
+  "file": "fixed-phrase-kama-ze-ole.mp3",
+  "es": "כמה זה עולה?",
+  "cat": "fixed-phrase",
+  "en": "How much is it?"
+ },
+ {
+  "file": "fixed-phrase-cheshbon-bevakasha.mp3",
+  "es": "חשבון, בבקשה",
+  "cat": "fixed-phrase",
+  "en": "The bill, please"
+ },
+ {
+  "file": "fixed-phrase-ata-yachol-la-azor-li.mp3",
+  "es": "אתה יכול לעזור לי?",
+  "cat": "fixed-phrase",
+  "en": "Can you help me?"
+ },
+ {
+  "file": "fixed-phrase-ani-lo-mevin.mp3",
+  "es": "אני לא מבין",
+  "cat": "fixed-phrase",
+  "en": "I don't understand · male"
+ },
+ {
+  "file": "fixed-phrase-ani-lo-mevina.mp3",
+  "es": "אני לא מבינה",
+  "cat": "fixed-phrase",
+  "en": "I don't understand · female"
+ },
+ {
+  "file": "fixed-phrase-le-at-yoter-bevakasha.mp3",
+  "es": "לאט יותר, בבקשה",
+  "cat": "fixed-phrase",
+  "en": "Slower, please"
+ },
+ {
+  "file": "fixed-phrase-eich-omrim.mp3",
+  "es": "איך אומרים…?",
+  "cat": "fixed-phrase",
+  "en": "How do you say…?"
+ },
+ {
+  "file": "fixed-phrase-ma-ze-omer.mp3",
+  "es": "מה זה אומר?",
+  "cat": "fixed-phrase",
+  "en": "What does that mean?"
+ },
+ {
+  "file": "fixed-phrase-eifo-hasherutim.mp3",
+  "es": "איפה השירותים?",
+  "cat": "fixed-phrase",
+  "en": "Where's the bathroom?"
+ },
+ {
+  "file": "fixed-phrase-slicha.mp3",
+  "es": "סליחה",
+  "cat": "fixed-phrase",
+  "en": "Excuse me / sorry"
+ },
+ {
+  "file": "fixed-phrase-bevakasha.mp3",
+  "es": "בבקשה",
+  "cat": "fixed-phrase",
+  "en": "Please / here you go"
+ },
+ {
+  "file": "fixed-phrase-toda-raba.mp3",
+  "es": "תודה רבה",
+  "cat": "fixed-phrase",
+  "en": "Thank you very much"
+ },
+ {
+  "file": "fixed-phrase-ein-be-ad-ma.mp3",
+  "es": "אין בעד מה",
+  "cat": "fixed-phrase",
+  "en": "You're welcome"
+ },
+ {
+  "file": "fixed-phrase-rega-echad.mp3",
+  "es": "רגע אחד",
+  "cat": "fixed-phrase",
+  "en": "One moment"
+ },
+ {
+  "file": "fixed-phrase-ein-be-aya.mp3",
+  "es": "אין בעיה",
+  "cat": "fixed-phrase",
+  "en": "No problem"
+ }
+]

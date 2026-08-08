@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Armar · Bauen — Build Everyday Spanish and German Sentences</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2B4EC7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
 /* ============================================================
    TOKENS — azulejo: cobalt, ochre, jade on blue-biased neutrals
@@ -270,8 +275,9 @@ button.chunk:hover{background:var(--surface-2);}
 .langtabs button:last-child{border-right:0;}
 .langtabs button:hover{background:var(--surface-2); color:var(--ink);}
 .langtabs button[aria-selected="true"]{background:var(--cobalt); color:#fff;}
-body[data-active="es"] [data-lang="de"],
-body[data-active="de"] [data-lang="es"]{display:none !important;}
+body[data-active="es"] [data-lang="de"], body[data-active="es"] [data-lang="he"],
+body[data-active="de"] [data-lang="es"], body[data-active="de"] [data-lang="he"],
+body[data-active="he"] [data-lang="es"], body[data-active="he"] [data-lang="de"]{display:none !important;}
 
 /* ---------- inline glossary ---------- */
 .gterm{
@@ -299,6 +305,28 @@ body[data-active="de"] [data-lang="es"]{display:none !important;}
   color:var(--ink-faint); display:block; margin-top:.2rem;
 }
 .gpop .gex b{font-weight:400; color:var(--ochre); border-bottom:1.5px solid var(--ochre);}
+
+/* ---------- Hebrew: right-to-left, and sound spelled out ---------- */
+.he-cell{background:none; border:0; padding:0; margin:0; cursor:pointer; text-align:left; font:inherit; color:inherit;}
+.he-cell .h{display:block; font-family:var(--f-display); font-size:var(--step-1); line-height:1.25; direction:rtl; unicode-bidi:isolate;}
+.he-cell .t{display:block; font-family:var(--f-mono); font-size:var(--step-xs); color:var(--ink-faint); letter-spacing:.01em;}
+.he-cell:hover .h{color:var(--cobalt);}
+
+/* the play button stays top-right in both directions, so RTL text still needs
+   the right-hand padding — flipping it puts the first word under the button */
+.sentence.rtl{direction:rtl; text-align:right;}
+.translit{
+  font-family:var(--f-mono); font-size:var(--step-sm); line-height:1.5;
+  color:var(--ochre); margin:.5rem 0 0; letter-spacing:.01em;
+}
+.translit::before{content:"HE "; color:var(--ink-faint); letter-spacing:.1em;}
+/* isolate Hebrew runs so the bidi algorithm cannot drag neighbouring
+   punctuation or Latin sub-labels into the wrong visual order */
+body[data-active="he"] .chip > span:first-child,
+body[data-active="he"] .chunk .es,
+body[data-active="he"] .ex .es,
+body[data-active="he"] .formula{unicode-bidi:isolate;}
+body[data-active="he"] .chunk .es{direction:rtl; display:block; text-align:right;}
 
 /* the Satzklammer — verb at position 2, non-finite part waiting at the end */
 .sentence .v2, .sentence .fin{
@@ -385,6 +413,142 @@ footer p{margin:0 0 .5rem; max-width:64ch;}
   padding:.4rem .7rem; border-radius:2px; cursor:pointer;
 }
 .theme-toggle:hover{border-color:var(--cobalt); color:var(--cobalt);}
+
+/* ============================================================
+   MOBILE APP SHELL
+   Below 760px the page stops being a document and becomes an app:
+   a fixed top bar, one screen at a time, a bottom tab bar, and a
+   builder that shows a single slot rather than four cramped ones.
+   ============================================================ */
+.bottomnav{display:none;}
+.slotseg{display:none;}
+
+@media (max-width:760px){
+  :root{--topbar-h:52px; --tabbar-h:58px;}
+
+  html, body{overscroll-behavior-y:none;}
+  body{padding:0;}
+  .wrap{padding-inline:1rem;}
+
+  /* --- top bar: language + theme, nothing else --- */
+  .masthead{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:var(--surface); border-bottom:1px solid var(--rule);
+    padding-top:env(safe-area-inset-top);
+  }
+  .masthead .wrap{padding:0 .75rem; max-width:none;}
+  .masthead .topbar{margin:0; height:var(--topbar-h); align-items:center; gap:.5rem;}
+  .masthead .brand, .masthead h1, .masthead .deck, .masthead .jump{display:none !important;}
+  .masthead .topbar-right{flex:1; justify-content:space-between;}
+  .langtabs button{padding:.42rem .8rem; font-size:var(--step-xs);}
+  .theme-toggle{padding:.42rem .6rem;}
+
+  /* --- one screen at a time --- */
+  main{
+    padding-top:calc(var(--topbar-h) + env(safe-area-inset-top));
+    padding-bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 1rem);
+  }
+  main > section{display:none; border-bottom:0; padding-block:1rem 0;}
+  body[data-screen="builder"]  #builder,
+  body[data-screen="patterns"] #patterns,
+  body[data-screen="tables"]   #tables,
+  body[data-screen="drill"]    #drill,
+  body[data-screen="chunks"]   #chunks{display:block;}
+  footer{display:none;}
+  body[data-screen="chunks"] footer{display:block; padding-block:1.5rem 1rem;}
+
+  /* prose that orients a desktop reader is just an obstacle on a phone:
+     the tab bar already says which screen you are on, and the audio
+     explainer is six lines standing between you and the tool */
+  section .eyebrow{display:none;}
+  .audiohelp{display:none;}
+  #builder h2{font-size:1.3rem; margin-bottom:.3rem;}
+  #builder .lede{margin-bottom:.8rem;}
+  section h2{font-size:1.35rem; margin-bottom:.4rem;}
+  section .lede{font-size:var(--step-sm); margin-bottom:1rem;}
+
+  /* --- bottom tab bar --- */
+  .bottomnav{
+    display:flex; position:fixed; left:0; right:0; bottom:0; z-index:60;
+    background:var(--surface); border-top:1px solid var(--rule);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .bottomnav button{
+    flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:3px; height:var(--tabbar-h); border:0; background:none; cursor:pointer;
+    color:var(--ink-faint); font-family:var(--f-body); padding:0;
+  }
+  .bottomnav svg{width:21px; height:21px; fill:currentColor;}
+  .bottomnav span{font-size:.63rem; letter-spacing:.01em;}
+  .bottomnav button[aria-current]{color:var(--cobalt);}
+  .bottomnav button:active{opacity:.6;}
+
+  /* --- builder: output pinned, one slot below --- */
+  .stage{top:calc(var(--topbar-h) + env(safe-area-inset-top)); padding-top:.5rem; margin-bottom:.9rem;}
+  .tile{padding:1rem .95rem .9rem; border-radius:12px;}
+  .sentence{font-size:clamp(1.35rem,6.4vw,2rem);}
+  .note{font-size:var(--step-xs); padding:.6rem .7rem;}
+  .controls{gap:.6rem .9rem; margin-bottom:.9rem;}
+
+  .slotseg{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin-bottom:.6rem;
+  }
+  .slotseg button{
+    display:flex; flex-direction:column; gap:1px; align-items:flex-start;
+    padding:.45rem .5rem; min-height:50px; overflow:hidden;
+    border:1px solid var(--rule); border-radius:9px; background:var(--surface);
+    font-family:var(--f-body); cursor:pointer; text-align:left;
+  }
+  .slotseg b{
+    font-family:var(--f-mono); font-size:.58rem; font-weight:600;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint);
+  }
+  .slotseg em{
+    font-style:normal; font-size:.78rem; color:var(--ink); line-height:1.2;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;
+  }
+  .slotseg button[aria-selected="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .slotseg button[aria-selected="true"] b{color:var(--cobalt);}
+
+  .rack{grid-template-columns:1fr; border-radius:12px;}
+  .rack .slot{display:none;}
+  .rack[data-slot="who"]  .slot[data-hue="who"],
+  .rack[data-slot="when"] .slot[data-hue="when"],
+  .rack[data-slot="verb"] .slot[data-hue="verb"],
+  .rack[data-slot="what"] .slot[data-hue="what"]{display:flex;}
+  .slot-head{display:none;}                 /* the segmented control already names it */
+  .chips{max-height:none; gap:5px; padding:.5rem;}
+  .chip{min-height:46px; padding:.62rem .7rem; border-radius:9px; align-items:center;}
+  .chip .en{font-size:.68rem;}
+  .filter{margin:.5rem .5rem .1rem; padding:.6rem .7rem; font-size:var(--step-sm); border-radius:8px;}
+  .shuffle{width:100%; margin-top:.8rem; padding:.8rem; border-radius:9px; font-size:var(--step-xs);}
+
+  /* --- everything tappable gets a real target --- */
+  .btn, .seg button, .voicesel{min-height:42px;}
+  .play{width:2.7rem; height:2.7rem;}
+  .patterns, .chunks{grid-template-columns:1fr; border-radius:12px;}
+  button.chunk{padding:.85rem .9rem; min-height:56px;}
+  .drill{border-radius:12px; padding:1.1rem;}
+  .drill-bar{gap:.45rem;}
+  .drill-bar .btn{flex:1 1 auto;}
+  .score{flex-basis:100%; margin-left:0; padding-top:.3rem;}
+  details summary{padding:.9rem 1rem; min-height:48px;}
+  .gpop{max-width:calc(100vw - 20px);}
+}
+
+/* a tapped element must not keep its hover paint afterwards */
+@media (hover:none){
+  .chip:hover{background:transparent; border-color:transparent;}
+  .chip[aria-pressed="true"]:hover{border-color:currentColor;}
+  .btn:hover, .shuffle:hover, .theme-toggle:hover{border-color:var(--rule); color:var(--ink);}
+  button.chunk:hover{background:var(--surface);}
+  .seg button:hover{background:transparent; color:var(--ink-soft);}
+  .seg button[aria-pressed="true"]:hover{background:var(--cobalt); color:#fff;}
+}
+*{-webkit-tap-highlight-color:transparent;}
+button, .chip, a{touch-action:manipulation;}
+.chip:active, button.chunk:active, .slotseg button:active{transform:scale(.988);}
+
 </style>
 </head>
 <body data-active="es">
@@ -394,17 +558,21 @@ footer p{margin:0 0 .5rem; max-width:64ch;}
     <div class="topbar">
       <div class="brand" data-lang="es">Armar <span>· construcción de frases</span></div>
       <div class="brand" data-lang="de">Bauen <span>· Sätze zusammensetzen</span></div>
+      <div class="brand" data-lang="he">Livnot <span>· לבנות משפטים</span></div>
       <div class="topbar-right">
         <div class="langtabs" role="tablist" aria-label="Language">
           <button type="button" role="tab" data-lang-btn="es" aria-selected="true">Español</button>
           <button type="button" role="tab" data-lang-btn="de" aria-selected="false">Deutsch</button>
+          <button type="button" role="tab" data-lang-btn="he" aria-selected="false">עברית</button>
         </div>
         <button class="theme-toggle" id="themeBtn" type="button">Theme</button>
       </div>
     </div>
     <h1 data-lang="es">Five slots, <span class="num" id="comboEs">48,600</span> sentences.</h1>
     <h1 data-lang="de">Five slots, <span class="num" id="comboDe">42,840</span> sentences.</h1>
+    <h1 data-lang="he">Five slots, <span class="num" id="comboHe">20,000</span> sentences.</h1>
     <p class="deck" data-lang="es">Everyday Spanish is a small machine with enormous output. Pick a piece from each column — <strong>who</strong>, <strong>when</strong>, <strong>which verb</strong>, <strong>what</strong> — and it assembles, correctly conjugated, every time.</p>
+    <p class="deck" data-lang="he">Hebrew reshapes the machine twice over. The verb agrees with <strong>your own gender</strong>, so the WHO column carries it — and the present tense collapses to just <strong>four forms</strong> that ignore person entirely. Written right to left and without vowels, so every piece here shows its sound underneath.</p>
     <p class="deck" data-lang="de">German runs the same machine with one extra rule bolted on: the conjugated verb is welded to <strong>position two</strong>, and every non-finite part — infinitive, participle, separable prefix — waits at the <strong>very end</strong>. Both halves of that bracket are marked in the output.</p>
     <nav class="jump">
       <a href="#builder">Builder</a>
@@ -424,6 +592,7 @@ footer p{margin:0 0 .5rem; max-width:64ch;}
     <p class="eyebrow">The machine</p>
     <h2>Build a sentence</h2>
     <p class="lede" data-lang="es">The ghosted pronoun is the one Spanish normally drops — the verb ending already says who. Everything else is live.</p>
+    <p class="lede" data-lang="he">Hebrew keeps the pronoun, because in the present tense the verb alone cannot tell you who — only their gender. Swap between the two <em>ani</em> rows and watch the verb change.</p>
     <p class="lede" data-lang="de">German never drops the subject, so nothing is ghosted here. Watch the two ochre-underlined words instead — they're the bracket, and everything else is packed into the Mittelfeld between them.</p>
 
     <div class="stage">
@@ -432,6 +601,7 @@ footer p{margin:0 0 .5rem; max-width:64ch;}
           <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
         </button>
         <p class="sentence" id="out">—</p>
+        <p class="translit" id="translitOut" hidden></p>
         <p class="gloss" id="glossOut">—</p>
         <div class="recipe" id="recipeOut"></div>
         <div class="note" id="noteOut"></div>
@@ -452,15 +622,24 @@ footer p{margin:0 0 .5rem; max-width:64ch;}
       <span class="ctl-label" id="voiceLbl">Voice</span>
       <select class="voicesel" id="voiceSel" aria-label="Speech voice"></select>
     </div>
-    <p class="lede" style="margin:.9rem 0 1.4rem; font-size:var(--step-sm);">
-      Click any word to hear it, or the ▶ to hear the whole sentence. Words play a recorded
-      clip when one is installed and fall back to your browser's voice otherwise — a word
-      recorded alone is in citation form, which is exactly what you want for a single word.
-      Sentences always use the browser voice, because a concatenative splice of separate word
-      clips loses the intonation that has to run across the whole phrase.
+    <p class="lede audiohelp" style="margin:.9rem 0 1.4rem; font-size:var(--step-sm);">
+      Click any word to hear it, or the ▶ to hear the whole sentence. The <b>Voice</b> menu
+      offers recorded native speakers for each language and your device's own voices; picking a
+      recorded one plays real recordings for every word, picking a device voice synthesises
+      everything. Sentences always use a device voice either way, because a concatenative
+      splice of separate word clips loses the intonation that has to run across the whole
+      phrase — a word recorded alone is in citation form, right for a single word and wrong
+      inside a sentence.
     </p>
 
-    <div class="rack">
+    <div class="slotseg" id="slotSeg" role="tablist" aria-label="Which slot to edit">
+      <button type="button" role="tab" data-slot="who"  aria-selected="true"><b>Who</b><em id="segWho">—</em></button>
+      <button type="button" role="tab" data-slot="when" aria-selected="false"><b>When</b><em id="segWhen">—</em></button>
+      <button type="button" role="tab" data-slot="verb" aria-selected="false"><b>Action</b><em id="segVerb">—</em></button>
+      <button type="button" role="tab" data-slot="what" aria-selected="false"><b>What</b><em id="segWhat">—</em></button>
+    </div>
+
+    <div class="rack" id="rack" data-slot="who">
       <div class="slot" data-hue="who">
         <div class="slot-head"><h3 id="lblWho">Who</h3><span class="hint" id="lblWhoSub">sujeto</span></div>
         <div class="chips" id="slotWho"></div>
@@ -490,7 +669,9 @@ footer p{margin:0 0 .5rem; max-width:64ch;}
     <p class="eyebrow">Structure</p>
     <h2 data-lang="es">Twelve patterns that cover almost everything</h2>
     <h2 data-lang="de">Twelve patterns that cover almost everything</h2>
+    <h2 data-lang="he">Twelve patterns that cover almost everything</h2>
     <p class="lede" data-lang="es">These are the rules the builder is applying. Learn the pattern once and every verb inherits it.</p>
+    <p class="lede" data-lang="he">Hebrew asks you to unlearn a few things English and Spanish both take for granted — starting with the verb <em>to be</em>, which simply is not there.</p>
     <p class="lede" data-lang="de">Word order carries more weight in German than endings do. These are the rules the builder is applying — get them and the vocabulary slots straight in.</p>
     <div class="patterns" data-lang="es">
 
@@ -736,6 +917,129 @@ footer p{margin:0 0 .5rem; max-width:64ch;}
         </ul>
       </article>
     </div>
+    <div class="patterns" data-lang="he">
+
+      <article class="pat">
+        <h3>The present tense is four words</h3>
+        <div class="formula">m.sg · f.sg · m.pl · f.pl</div>
+        <p>That is the entire tense. It marks gender and number but <em>not</em> person, so <em>I eat</em>, <em>you eat</em> and <em>he eats</em> are all the same word. The pronoun does the rest.</p>
+        <ul class="ex">
+          <li><span class="es">אני אוכל · אתה אוכל · הוא אוכל</span><span class="tr">ani/ata/hu ochel — one form, three people</span></li>
+          <li><span class="es">אוכל · אוכלת · אוכלים · אוכלות</span><span class="tr">ochel · ochelet · ochlim · ochlot</span></li>
+        </ul>
+      </article>
+
+      <article class="pat">
+        <h3>The verb agrees with <em>your</em> gender</h3>
+        <div class="formula">דובר ↔ דוברת</div>
+        <p>Not the object's gender — the speaker's. A woman saying “I eat” uses a different word than a man. There is no neutral option, which is why the WHO column here splits <em>ani</em> in two.</p>
+        <ul class="ex">
+          <li><span class="es">אני אוכל / אני אוכל<b>ת</b></span><span class="tr">ani ochel (m) / ani ochelet (f) — both “I eat”</span></li>
+          <li><span class="es">אני לא מבין / אני לא מבינ<b>ה</b></span><span class="tr">ani lo mevin (m) / ani lo mevina (f)</span></li>
+        </ul>
+      </article>
+
+      <article class="pat">
+        <h3>There is no “am”, “is” or “are”</h3>
+        <div class="formula">אני + מורה</div>
+        <p>The present tense of <em>to be</em> simply does not exist. You put the two things side by side and the sentence is done — a rule that removes work rather than adding it.</p>
+        <ul class="ex">
+          <li><span class="es">אני מורה.</span><span class="tr">ani more. — I'm a teacher. (lit. “I teacher”)</span></li>
+          <li><span class="es">הקפה חם.</span><span class="tr">hakafe cham. — the coffee is hot.</span></li>
+        </ul>
+      </article>
+
+      <article class="pat">
+        <h3>No word for “a”</h3>
+        <div class="formula">ספר → הספר</div>
+        <p>An indefinite noun is just the bare noun. Definiteness is a prefix, <em>ha-</em>, glued to the front — the only article Hebrew has.</p>
+        <ul class="ex">
+          <li><span class="es">ספר · <b>ה</b>ספר</span><span class="tr">sefer (a book) · hasefer (the book)</span></li>
+          <li><span class="es">קניתי ספר.</span><span class="tr">kaniti sefer. — I bought a book.</span></li>
+        </ul>
+      </article>
+
+      <article class="pat">
+        <h3>Negate with one word</h3>
+        <div class="formula">לא + פועל</div>
+        <p><em>lo</em> goes straight before the verb and nothing else moves. No helper, no agreement, no second form to learn.</p>
+        <ul class="ex">
+          <li><span class="es">אני <b>לא</b> מבין.</span><span class="tr">ani lo mevin. — I don't understand.</span></li>
+          <li><span class="es">הוא <b>לא</b> בא מחר.</span><span class="tr">hu lo ba machar. — he isn't coming tomorrow.</span></li>
+        </ul>
+      </article>
+
+      <article class="pat">
+        <h3>Questions change nothing</h3>
+        <div class="formula">משפט + ?</div>
+        <p>No inversion, no helper. The statement <em>is</em> the question, carried by intonation. A question word simply takes first place and the rest stays put.</p>
+        <ul class="ex">
+          <li><span class="es">אתה מבין. → אתה מבין?</span><span class="tr">ata mevin. → ata mevin?</span></li>
+          <li><span class="es"><b>מה</b> אתה רוצה לאכול?</span><span class="tr">ma ata rotze le'echol? — what do you want to eat?</span></li>
+        </ul>
+      </article>
+
+      <article class="pat">
+        <h3>The past marks person with endings</h3>
+        <div class="formula">שורש + סיומת</div>
+        <p>Unlike the present, the past does care who you are — and it says so with a suffix. Learn three and you have most of it: <em>-ti</em> for I, <em>-ta/-t</em> for you, nothing at all for he.</p>
+        <ul class="ex">
+          <li><span class="es">אכל<b>תי</b> · אכל<b>ת</b> · אכל</span><span class="tr">achalti (I ate) · achalta (you ate) · achal (he ate)</span></li>
+          <li><span class="es">למד<b>נו</b> עברית.</span><span class="tr">lamadnu ivrit. — we studied Hebrew.</span></li>
+        </ul>
+      </article>
+
+      <article class="pat">
+        <h3>The future marks person with prefixes</h3>
+        <div class="formula">א · ת · י · נ + שורש</div>
+        <p>The mirror image of the past: person moves to the front. Four letters carry it — <em>alef</em> for I, <em>tav</em> for you and she, <em>yod</em> for he, <em>nun</em> for we.</p>
+        <ul class="ex">
+          <li><span class="es"><b>א</b>לך · <b>ת</b>לך · <b>י</b>לך · <b>נ</b>לך</span><span class="tr">elech · telech · yelech · nelech</span></li>
+          <li><span class="es">מתי הוא <b>י</b>בוא?</span><span class="tr">matai hu yavo? — when will he come?</span></li>
+        </ul>
+      </article>
+
+      <article class="pat">
+        <h3>את marks a definite object</h3>
+        <div class="formula">פועל + את + מיודע</div>
+        <p>An untranslatable particle before a <em>definite</em> direct object. Exactly parallel to the Spanish personal <em>a</em> — and just as conspicuous when you leave it out.</p>
+        <ul class="ex">
+          <li><span class="es">ראיתי <b>את</b> הסרט.</span><span class="tr">ra'iti et haseret. — I saw the movie.</span></li>
+          <li><span class="es">ראיתי סרט.</span><span class="tr">ra'iti seret. — I saw a movie. (indefinite: no et)</span></li>
+        </ul>
+      </article>
+
+      <article class="pat">
+        <h3>Prepositions swallow their pronoun</h3>
+        <div class="formula">ל + י ← לי</div>
+        <p>Hebrew does not say “to me” in two words; the pronoun fuses into the preposition. Each preposition has its own little paradigm, and they are worth learning as sets.</p>
+        <ul class="ex">
+          <li><span class="es">לי · לך · לו · לה</span><span class="tr">li · lecha · lo · la — to me / you / him / her</span></li>
+          <li><span class="es">יש <b>לי</b> זמן.</span><span class="tr">yesh li zman. — I have time. (lit. “there is to me”)</span></li>
+        </ul>
+      </article>
+
+      <article class="pat">
+        <h3>Three consonants carry the meaning</h3>
+        <div class="formula">כ־ת־ב</div>
+        <p>Words are not built from stems and endings but from a three-letter <em>root</em> poured into a pattern. The root carries the idea; the pattern carries the grammar. Spot the root and unfamiliar words become guessable.</p>
+        <ul class="ex">
+          <li><span class="es">כותב · כתב · מכתב</span><span class="tr">kotev (writes) · katav (wrote) · michtav (a letter)</span></li>
+          <li><span class="es">ספר · סופר · ספרייה</span><span class="tr">sefer (book) · sofer (writer) · sifriya (library)</span></li>
+        </ul>
+      </article>
+
+      <article class="pat">
+        <h3>Written without vowels</h3>
+        <div class="formula">אוכל = ochel / ochal / ochel</div>
+        <p>Everyday Hebrew omits the vowel points, so one spelling can be several words and context decides. That is why every piece in this builder shows its sound underneath — the transliteration is doing the job nikud would.</p>
+        <ul class="ex">
+          <li><span class="es">אוכל</span><span class="tr">ochel “eats” · ochal “I will eat” · ochel “food”</span></li>
+          <li><span class="es">אני אוכל / אני אוכל</span><span class="tr">ani ochel (I eat) vs ani ochal (I will eat) — identical on the page</span></li>
+        </ul>
+      </article>
+
+    </div>
   </div>
 </section>
 
@@ -745,6 +1049,7 @@ footer p{margin:0 0 .5rem; max-width:64ch;}
     <p class="eyebrow">Reference</p>
     <h2>The forms worth memorizing</h2>
     <p class="lede" data-lang="es">Ochre marks a form that breaks the regular pattern. Start with the helpers — those ten rows carry more weight than every other table combined.</p>
+    <p class="lede" data-lang="he">Every cell shows the Hebrew above its sound. The present table is deliberately short — four columns is the whole tense.</p>
     <p class="lede" data-lang="de">Ochre marks a form that breaks the regular pattern. Start with the helpers: nine rows that put every other verb at the end of the sentence, untouched.</p>
 
     <div data-lang="es">
@@ -763,6 +1068,25 @@ footer p{margin:0 0 .5rem; max-width:64ch;}
       <details>
         <summary>Regular endings — the default pattern</summary>
         <div class="tablewrap"><table id="tblReg"></table></div>
+      </details>
+    </div>
+
+    <div data-lang="he">
+      <details open>
+        <summary>Present — the entire tense, in four columns</summary>
+        <div class="tablewrap"><table id="heTblPres"></table></div>
+      </details>
+      <details>
+        <summary>The five helpers — each also just four forms</summary>
+        <div class="tablewrap"><table id="heTblAux"></table></div>
+      </details>
+      <details>
+        <summary>Past — person marked with endings</summary>
+        <div class="tablewrap"><table id="heTblPast"></table></div>
+      </details>
+      <details>
+        <summary>Future — person marked with prefixes</summary>
+        <div class="tablewrap"><table id="heTblFut"></table></div>
       </details>
     </div>
 
@@ -817,15 +1141,35 @@ footer p{margin:0 0 .5rem; max-width:64ch;}
     <p class="lede">These resist the slot machine — the grammar inside them is either irregular or beside the point. Memorize them as single units and deploy them intact. Click any one to hear it.</p>
     <div class="chunks" id="chunkGridEs" data-lang="es"></div>
     <div class="chunks" id="chunkGridDe" data-lang="de"></div>
+    <div class="chunks" id="chunkGridHe" data-lang="he"></div>
   </div>
 </section>
 
 </main>
 
+<nav class="bottomnav" id="bottomNav" aria-label="Sections">
+  <button type="button" data-screen="builder" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="12" height="3.2" rx="1.2"/><rect x="3" y="10.4" width="18" height="3.2" rx="1.2"/><rect x="3" y="15.8" width="9" height="3.2" rx="1.2"/></svg>
+    <span>Build</span></button>
+  <button type="button" data-screen="patterns">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+    <span>Patterns</span></button>
+  <button type="button" data-screen="tables">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v3H3zM3 9h5v11H3zM10 9h11v3H10zM10 14h11v3H10zM10 19h11v1.5H10z"/></svg>
+    <span>Forms</span></button>
+  <button type="button" data-screen="drill">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="2.8"/></svg>
+    <span>Drill</span></button>
+  <button type="button" data-screen="chunks">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2z"/></svg>
+    <span>Phrases</span></button>
+</nav>
+
 <footer>
   <div class="wrap">
     <p><strong>Every combination here is grammatically correct. Not every one is something a person would actually say</strong> — the same is true of any English sentence generator. Trust the shape, sanity-check the meaning.</p>
     <p data-lang="es">Spanish forms are Latin American standard: five persons, no <em>vosotros</em>. If you're heading to Spain, add the <em>-áis / -éis / -ís</em> row.</p>
+    <p data-lang="he">Hebrew is modern Israeli, written unvocalised as it actually appears — the transliteration carries the vowels instead of nikud. Verb forms are worth spot-checking with a speaker; they were authored by hand rather than generated.</p>
     <p data-lang="de">German forms are standard <em>Hochdeutsch</em>, six persons. The Präteritum is left out of the builder on purpose — outside <em>sein</em>, <em>haben</em> and the modals, spoken German reaches for the Perfekt instead.</p>
   </div>
 </footer>
@@ -1567,6 +1911,371 @@ function deClashes(frameId, comp){
 }
 
 /* ============================================================
+   HEBREW — data
+   Written unvocalised, as Hebrew actually appears; the transliteration line
+   carries the vowels instead of nikud. Modern Israeli Hebrew, SVO order.
+
+   Two things drive the whole design:
+     · the present tense has only FOUR forms (m/f × sg/pl) and ignores person
+     · every verb agrees with the speaker's gender, so WHO carries gender
+   ============================================================ */
+
+// 0 ani(m) 1 ani(f) 2 ata 3 at 4 hu 5 hi 6 anachnu 7 atem 8 hem
+const HE_PERSONS = [
+  {es:"אני",    en:"I",       sub:"I · male speaker",   be:"am",  have:"have", s3:false},
+  {es:"אני",    en:"I",       sub:"I · female speaker", be:"am",  have:"have", s3:false},
+  {es:"אתה",    en:"you",     sub:"you · to a man",     be:"are", have:"have", s3:false},
+  {es:"את",     en:"you",     sub:"you · to a woman",   be:"are", have:"have", s3:false},
+  {es:"הוא",    en:"he",      sub:"he",                 be:"is",  have:"has",  s3:true},
+  {es:"היא",    en:"she",     sub:"she",                be:"is",  have:"has",  s3:true},
+  {es:"אנחנו",  en:"we",      sub:"we",                 be:"are", have:"have", s3:false},
+  {es:"אתם",    en:"you all", sub:"you all",            be:"are", have:"have", s3:false},
+  {es:"הם",     en:"they",    sub:"they",               be:"are", have:"have", s3:false}
+];
+const HE_TPERSON = ["ani","ani","ata","at","hu","hi","anachnu","atem","hem"];
+
+// present has 4 forms: 0 m.sg  1 f.sg  2 m.pl  3 f.pl
+const HE_PRES_MAP = [0, 1, 0, 1, 0, 1, 2, 2, 2];
+// past and future have 8: 0 1sg 1 2ms 2 2fs 3 3ms 4 3fs 5 1pl 6 2pl 7 3pl
+const HE_CONJ_MAP = [0, 0, 1, 2, 3, 4, 5, 6, 7];
+
+// helper words are themselves present-tense forms, so also just four shapes
+const HE_AUX = {
+  rotze:  {he:["רוצה","רוצה","רוצים","רוצות"],       t:["rotze","rotza","rotzim","rotzot"]},
+  yachol: {he:["יכול","יכולה","יכולים","יכולות"],     t:["yachol","yechola","yecholim","yecholot"]},
+  tzarich:{he:["צריך","צריכה","צריכים","צריכות"],     t:["tzarich","tzricha","tzrichim","tzrichot"]},
+  ohev:   {he:["אוהב","אוהבת","אוהבים","אוהבות"],     t:["ohev","ohevet","ohavim","ohavot"]},
+  holech: {he:["הולך","הולכת","הולכים","הולכות"],     t:["holech","holechet","holchim","holchot"]}
+};
+
+const HE_FRAMES = [
+  {id:"pres", es:"עכשיו", t:"achshav", en:"now", aux:null, recipe:"הווה · four forms only",
+   note:"<b>Present (הווה).</b> Only four forms exist — masculine and feminine, singular and plural — and they are the same for <em>I</em>, <em>you</em> and <em>he</em>. The pronoun does all the work of saying who."},
+  {id:"past", es:"אתמול", t:"etmol", en:"did", aux:null, recipe:"עבר · person endings",
+   note:"<b>Past (עבר).</b> Here person <em>is</em> marked, with endings on the stem: <em>-ti</em> for I, <em>-ta/-t</em> for you, nothing for he."},
+  {id:"fut",  es:"מחר", t:"machar", en:"will", aux:null, recipe:"עתיד · person prefixes",
+   note:"<b>Future (עתיד).</b> Marked with <em>prefixes</em> rather than endings — א for I, ת for you, י for he, נ for we. Learn those four letters and the future largely falls out."},
+  {id:"want", es:"רוצה", t:"rotze", en:"want to", aux:"rotze", recipe:"רוצה + שם פועל",
+   note:"<b>rotze + infinitive.</b> The helper agrees with your gender, the infinitive never changes. Four helper forms unlock every verb."},
+  {id:"can",  es:"יכול", t:"yachol", en:"can", aux:"yachol", recipe:"יכול + שם פועל",
+   note:"<b>yachol + infinitive.</b> Also the polite request: <em>ata yachol la'azor li?</em> — can you help me?"},
+  {id:"must", es:"צריך", t:"tzarich", en:"need to", aux:"tzarich", recipe:"צריך + שם פועל",
+   note:"<b>tzarich + infinitive.</b> Covers both <em>need to</em> and <em>have to</em>. It is an adjective, not a verb, which is why it has only four forms."},
+  {id:"like", es:"אוהב", t:"ohev", en:"like to", aux:"ohev", recipe:"אוהב + שם פועל",
+   note:"<b>ohev + infinitive.</b> Literally <em>love</em>. Hebrew uses it where English says <em>like</em>, so it sounds less intense than the translation suggests."},
+  {id:"going",es:"הולך", t:"holech", en:"going to", aux:"holech", recipe:"הולך + שם פועל",
+   note:"<b>holech + infinitive.</b> Literally <em>walking to</em> — the same metaphor as English <em>going to</em>, and just as colloquial."}
+];
+
+// he: [4 present]  past/fut: [8]  t*: matching transliterations
+const HE_VERBS = [
+  {inf:"לאכול", tInf:"le\u2019echol", en:["eat","eats","eating","ate","eaten"],
+   pres:["אוכל","אוכלת","אוכלים","אוכלות"], tPres:["ochel","ochelet","ochlim","ochlot"],
+   past:["אכלתי","אכלת","אכלת","אכל","אכלה","אכלנו","אכלתם","אכלו"],
+   tPast:["achalti","achalta","achalt","achal","achla","achalnu","achaltem","achlu"],
+   fut:["אוכל","תאכל","תאכלי","יאכל","תאכל","נאכל","תאכלו","יאכלו"],
+   tFut:["ochal","tochal","tochli","yochal","tochal","nochal","tochlu","yochlu"],
+   comps:[["משהו","something","mashehu"],["בבית","at home","ba\u2019bayit"],["פלאפל","falafel","falafel"]]},
+
+  {inf:"לשתות", tInf:"lishtot", en:["drink","drinks","drinking","drank","drunk"],
+   pres:["שותה","שותה","שותים","שותות"], tPres:["shote","shota","shotim","shotot"],
+   past:["שתיתי","שתית","שתית","שתה","שתתה","שתינו","שתיתם","שתו"],
+   tPast:["shatiti","shatita","shatit","shata","shatta","shatinu","shtitem","shatu"],
+   fut:["אשתה","תשתה","תשתי","ישתה","תשתה","נשתה","תשתו","ישתו"],
+   tFut:["eshte","tishte","tishti","yishte","tishte","nishte","tishtu","yishtu"],
+   comps:[["מים","water","mayim"],["קפה","coffee","kafe"],["יין","wine","yayin"]]},
+
+  {inf:"ללכת", tInf:"lalechet", en:["go","goes","going","went","gone"],
+   pres:["הולך","הולכת","הולכים","הולכות"], tPres:["holech","holechet","holchim","holchot"],
+   past:["הלכתי","הלכת","הלכת","הלך","הלכה","הלכנו","הלכתם","הלכו"],
+   tPast:["halachti","halachta","halacht","halach","halcha","halachnu","halachtem","halchu"],
+   fut:["אלך","תלך","תלכי","ילך","תלך","נלך","תלכו","ילכו"],
+   tFut:["elech","telech","telchi","yelech","telech","nelech","telchu","yelchu"],
+   comps:[["הביתה","home","habayta"],["לעבודה","to work","la\u2019avoda"],["לים","to the beach","layam"]]},
+
+  {inf:"לבוא", tInf:"lavo", en:["come","comes","coming","came","come"],
+   pres:["בא","באה","באים","באות"], tPres:["ba","ba\u2019a","ba\u2019im","ba\u2019ot"],
+   past:["באתי","באת","באת","בא","באה","באנו","באתם","באו"],
+   tPast:["bati","bata","bat","ba","ba\u2019a","banu","batem","ba\u2019u"],
+   fut:["אבוא","תבוא","תבואי","יבוא","תבוא","נבוא","תבואו","יבואו"],
+   tFut:["avo","tavo","tavo\u2019i","yavo","tavo","navo","tavo\u2019u","yavo\u2019u"],
+   comps:[["מחר","tomorrow","machar","future"],["למסיבה","to the party","lamesiba"],["איתנו","with us","itanu"]]},
+
+  {inf:"לראות", tInf:"lir\u2019ot", en:["see","sees","seeing","saw","seen"],
+   pres:["רואה","רואה","רואים","רואות"], tPres:["ro\u2019e","ro\u2019a","ro\u2019im","ro\u2019ot"],
+   past:["ראיתי","ראית","ראית","ראה","ראתה","ראינו","ראיתם","ראו"],
+   tPast:["ra\u2019iti","ra\u2019ita","ra\u2019it","ra\u2019a","ra\u2019ata","ra\u2019inu","r\u2019item","ra\u2019u"],
+   fut:["אראה","תראה","תראי","יראה","תראה","נראה","תראו","יראו"],
+   tFut:["er\u2019e","tir\u2019e","tir\u2019i","yir\u2019e","tir\u2019e","nir\u2019e","tir\u2019u","yir\u2019u"],
+   comps:[["סרט","a movie","seret"],["את החברים","the friends","et hachaverim"],["הכול","everything","hakol"]]},
+
+  {inf:"לעשות", tInf:"la\u2019asot", en:["do","does","doing","did","done"],
+   pres:["עושה","עושה","עושים","עושות"], tPres:["ose","osa","osim","osot"],
+   past:["עשיתי","עשית","עשית","עשה","עשתה","עשינו","עשיתם","עשו"],
+   tPast:["asiti","asita","asit","asa","asta","asinu","asitem","asu"],
+   fut:["אעשה","תעשה","תעשי","יעשה","תעשה","נעשה","תעשו","יעשו"],
+   tFut:["e\u2019ese","ta\u2019ase","ta\u2019asi","ya\u2019ase","ta\u2019ase","na\u2019ase","ta\u2019asu","ya\u2019asu"],
+   comps:[["ארוחת ערב","dinner","aruchat erev"],["ספורט","exercise","sport"],["כלום","nothing","klum"]]},
+
+  {inf:"לדבר", tInf:"ledaber", en:["speak","speaks","speaking","spoke","spoken"],
+   pres:["מדבר","מדברת","מדברים","מדברות"], tPres:["medaber","medaberet","medabrim","medabrot"],
+   past:["דיברתי","דיברת","דיברת","דיבר","דיברה","דיברנו","דיברתם","דיברו"],
+   tPast:["dibarti","dibarta","dibart","diber","dibra","dibarnu","dibartem","dibru"],
+   fut:["אדבר","תדבר","תדברי","ידבר","תדבר","נדבר","תדברו","ידברו"],
+   tFut:["adaber","tedaber","tedabri","yedaber","tedaber","nedaber","tedabru","yedabru"],
+   comps:[["עברית","Hebrew","ivrit"],["עם הבוס","with the boss","im habos"],["לאט","slowly","le\u2019at"]]},
+
+  {inf:"לגור", tInf:"lagur", en:["live","lives","living","lived","lived"],
+   pres:["גר","גרה","גרים","גרות"], tPres:["gar","gara","garim","garot"],
+   past:["גרתי","גרת","גרת","גר","גרה","גרנו","גרתם","גרו"],
+   tPast:["garti","garta","gart","gar","gara","garnu","gartem","garu"],
+   fut:["אגור","תגור","תגורי","יגור","תגור","נגור","תגורו","יגורו"],
+   tFut:["agur","tagur","taguri","yagur","tagur","nagur","taguru","yaguru"],
+   comps:[["בתל אביב","in Tel Aviv","beTel Aviv"],["כאן","here","kan"],["לבד","alone","levad"]]},
+
+  {inf:"לעבוד", tInf:"la\u2019avod", en:["work","works","working","worked","worked"],
+   pres:["עובד","עובדת","עובדים","עובדות"], tPres:["oved","ovedet","ovdim","ovdot"],
+   past:["עבדתי","עבדת","עבדת","עבד","עבדה","עבדנו","עבדתם","עבדו"],
+   tPast:["avadti","avadta","avadt","avad","avda","avadnu","avadtem","avdu"],
+   fut:["אעבוד","תעבוד","תעבדי","יעבוד","תעבוד","נעבוד","תעבדו","יעבדו"],
+   tFut:["e\u2019evod","ta\u2019avod","ta\u2019avdi","ya\u2019avod","ta\u2019avod","na\u2019avod","ta\u2019avdu","ya\u2019avdu"],
+   comps:[["הרבה","a lot","harbe"],["מהבית","from home","mehabayit"],["היום","today","hayom"]]},
+
+  {inf:"ללמוד", tInf:"lilmod", en:["study","studies","studying","studied","studied"],
+   pres:["לומד","לומדת","לומדים","לומדות"], tPres:["lomed","lomedet","lomdim","lomdot"],
+   past:["למדתי","למדת","למדת","למד","למדה","למדנו","למדתם","למדו"],
+   tPast:["lamadti","lamadta","lamadt","lamad","lamda","lamadnu","lamadtem","lamdu"],
+   fut:["אלמד","תלמד","תלמדי","ילמד","תלמד","נלמד","תלמדו","ילמדו"],
+   tFut:["elmad","tilmad","tilmedi","yilmad","tilmad","nilmad","tilmedu","yilmedu"],
+   comps:[["עברית","Hebrew","ivrit"],["למבחן","for the exam","lamivchan"]]},
+
+  {inf:"לקנות", tInf:"liknot", en:["buy","buys","buying","bought","bought"],
+   pres:["קונה","קונה","קונים","קונות"], tPres:["kone","kona","konim","konot"],
+   past:["קניתי","קנית","קנית","קנה","קנתה","קנינו","קניתם","קנו"],
+   tPast:["kaniti","kanita","kanit","kana","kanta","kaninu","knitem","kanu"],
+   fut:["אקנה","תקנה","תקני","יקנה","תקנה","נקנה","תקנו","יקנו"],
+   tFut:["ekne","tikne","tikni","yikne","tikne","nikne","tiknu","yiknu"],
+   comps:[["אוכל","food","ochel"],["כרטיס","a ticket","kartis"],["מתנה","a gift","matana"]]},
+
+  {inf:"לתת", tInf:"latet", en:["give","gives","giving","gave","given"],
+   pres:["נותן","נותנת","נותנים","נותנות"], tPres:["noten","notenet","notnim","notnot"],
+   past:["נתתי","נתת","נתת","נתן","נתנה","נתנו","נתתם","נתנו"],
+   tPast:["natati","natata","natat","natan","natna","natanu","n\u2019tatem","natnu"],
+   fut:["אתן","תתן","תתני","ייתן","תתן","ניתן","תתנו","ייתנו"],
+   tFut:["eten","titen","titni","yiten","titen","niten","titnu","yitnu"],
+   comps:[["מתנה","a gift","matana"],["תשובה","an answer","tshuva"]]},
+
+  {inf:"לדעת", tInf:"lada\u2019at", en:["know","knows","knowing","knew","known"],
+   pres:["יודע","יודעת","יודעים","יודעות"], tPres:["yodea","yoda\u2019at","yod\u2019im","yod\u2019ot"],
+   past:["ידעתי","ידעת","ידעת","ידע","ידעה","ידענו","ידעתם","ידעו"],
+   tPast:["yadati","yadata","yadat","yada","yad\u2019a","yadanu","yadatem","yad\u2019u"],
+   fut:["אדע","תדע","תדעי","ידע","תדע","נדע","תדעו","ידעו"],
+   tFut:["eda","teda","ted\u2019i","yeda","teda","neda","ted\u2019u","yed\u2019u"],
+   comps:[["את התשובה","the answer","et hatshuva"],["הכול","everything","hakol"]]},
+
+  {inf:"לומר", tInf:"lomar", en:["say","says","saying","said","said"],
+   pres:["אומר","אומרת","אומרים","אומרות"], tPres:["omer","omeret","omrim","omrot"],
+   past:["אמרתי","אמרת","אמרת","אמר","אמרה","אמרנו","אמרתם","אמרו"],
+   tPast:["amarti","amarta","amart","amar","amra","amarnu","amartem","amru"],
+   fut:["אומר","תאמר","תאמרי","יאמר","תאמר","נאמר","תאמרו","יאמרו"],
+   tFut:["omar","tomar","tomri","yomar","tomar","nomar","tomru","yomru"],
+   comps:[["את האמת","the truth","et ha\u2019emet"],["משהו","something","mashehu"]]},
+
+  {inf:"לכתוב", tInf:"lichtov", en:["write","writes","writing","wrote","written"],
+   pres:["כותב","כותבת","כותבים","כותבות"], tPres:["kotev","kotevet","kotvim","kotvot"],
+   past:["כתבתי","כתבת","כתבת","כתב","כתבה","כתבנו","כתבתם","כתבו"],
+   tPast:["katavti","katavta","katavt","katav","katva","katavnu","katavtem","katvu"],
+   fut:["אכתוב","תכתוב","תכתבי","יכתוב","תכתוב","נכתוב","תכתבו","יכתבו"],
+   tFut:["echtov","tichtov","tichtevi","yichtov","tichtov","nichtov","tichtevu","yichtevu"],
+   comps:[["מייל","an email","meyl"],["הודעה","a message","hodaa"]]},
+
+  {inf:"לקרוא", tInf:"likro", en:["read","reads","reading","read","read"],
+   pres:["קורא","קוראת","קוראים","קוראות"], tPres:["kore","koret","kor\u2019im","kor\u2019ot"],
+   past:["קראתי","קראת","קראת","קרא","קראה","קראנו","קראתם","קראו"],
+   tPast:["karati","karata","karat","kara","kar\u2019a","karanu","kratem","kar\u2019u"],
+   fut:["אקרא","תקרא","תקראי","יקרא","תקרא","נקרא","תקראו","יקראו"],
+   tFut:["ekra","tikra","tikre\u2019i","yikra","tikra","nikra","tikre\u2019u","yikre\u2019u"],
+   comps:[["ספר","a book","sefer"],["עיתון","the newspaper","iton"]]},
+
+  {inf:"לישון", tInf:"lishon", en:["sleep","sleeps","sleeping","slept","slept"],
+   pres:["ישן","ישנה","ישנים","ישנות"], tPres:["yashen","yeshena","yeshenim","yeshenot"],
+   past:["ישנתי","ישנת","ישנת","ישן","ישנה","ישנו","ישנתם","ישנו"],
+   tPast:["yashanti","yashanta","yashant","yashan","yashna","yashanu","yashantem","yashnu"],
+   fut:["אישן","תישן","תישני","יישן","תישן","נישן","תישנו","יישנו"],
+   tFut:["ishan","tishan","tishni","yishan","tishan","nishan","tishnu","yishnu"],
+   comps:[["טוב","well","tov"],["מוקדם","early","mukdam"]]},
+
+  {inf:"להבין", tInf:"lehavin", en:["understand","understands","understanding","understood","understood"],
+   pres:["מבין","מבינה","מבינים","מבינות"], tPres:["mevin","mevina","mevinim","mevinot"],
+   past:["הבנתי","הבנת","הבנת","הבין","הבינה","הבנו","הבנתם","הבינו"],
+   tPast:["hevanti","hevanta","hevant","hevin","hevina","hevanu","hevantem","hevinu"],
+   fut:["אבין","תבין","תביני","יבין","תבין","נבין","תבינו","יבינו"],
+   tFut:["avin","tavin","tavini","yavin","tavin","navin","tavinu","yavinu"],
+   comps:[["את הבעיה","the problem","et habaaya"],["הכול","everything","hakol"]]},
+
+  {inf:"לעזור", tInf:"la\u2019azor", en:["help","helps","helping","helped","helped"],
+   pres:["עוזר","עוזרת","עוזרים","עוזרות"], tPres:["ozer","ozeret","ozrim","ozrot"],
+   past:["עזרתי","עזרת","עזרת","עזר","עזרה","עזרנו","עזרתם","עזרו"],
+   tPast:["azarti","azarta","azart","azar","azra","azarnu","azartem","azru"],
+   fut:["אעזור","תעזור","תעזרי","יעזור","תעזור","נעזור","תעזרו","יעזרו"],
+   tFut:["e\u2019ezor","ta\u2019azor","ta\u2019azri","ya\u2019azor","ta\u2019azor","na\u2019azor","ta\u2019azru","ya\u2019azru"],
+   comps:[["לחבר","a friend","lechaver"],["בבית","at home","babayit"]]},
+
+  {inf:"לחכות", tInf:"lechakot", en:["wait","waits","waiting","waited","waited"],
+   pres:["מחכה","מחכה","מחכים","מחכות"], tPres:["mechake","mechaka","mechakim","mechakot"],
+   past:["חיכיתי","חיכית","חיכית","חיכה","חיכתה","חיכינו","חיכיתם","חיכו"],
+   tPast:["chikiti","chikita","chikit","chika","chikta","chikinu","chikitem","chiku"],
+   fut:["אחכה","תחכה","תחכי","יחכה","תחכה","נחכה","תחכו","יחכו"],
+   tFut:["achake","techake","techaki","yechake","techake","nechake","techaku","yechaku"],
+   comps:[["רגע","a moment","rega"],["לאוטובוס","for the bus","la\u2019otobus"],["כאן","here","kan"]]}
+];
+HE_VERBS.sort(function(a, b){ return a.tInf.localeCompare(b.tInf, "en"); });
+
+const HE_QWORDS = [
+  {id:"",     es:"—",       t:"",        en:""},
+  {id:"ma",   es:"מה",      t:"ma",      en:"What"},
+  {id:"eifo", es:"איפה",    t:"eifo",    en:"Where"},
+  {id:"matai",es:"מתי",     t:"matai",   en:"When"},
+  {id:"lama", es:"למה",     t:"lama",    en:"Why"},
+  {id:"eich", es:"איך",     t:"eich",    en:"How"},
+  {id:"immi", es:"עם מי",   t:"im mi",   en:"Who with"}
+];
+
+const HE_CHUNKS = [
+  ["מה שלומך?","How are you? · to a man","ma shlomcha?"],
+  ["מה שלומך?","How are you? · to a woman","ma shlomech?"],
+  ["מה נשמע?","How's it going?","ma nishma?"],
+  ["קוראים לי…","My name is…","kor\u2019im li…"],
+  ["נעים מאוד","Nice to meet you","na\u2019im me\u2019od"],
+  ["כמה זה עולה?","How much is it?","kama ze ole?"],
+  ["חשבון, בבקשה","The bill, please","cheshbon, bevakasha"],
+  ["אתה יכול לעזור לי?","Can you help me?","ata yachol la\u2019azor li?"],
+  ["אני לא מבין","I don't understand · male","ani lo mevin"],
+  ["אני לא מבינה","I don't understand · female","ani lo mevina"],
+  ["לאט יותר, בבקשה","Slower, please","le\u2019at yoter, bevakasha"],
+  ["איך אומרים…?","How do you say…?","eich omrim…?"],
+  ["מה זה אומר?","What does that mean?","ma ze omer?"],
+  ["איפה השירותים?","Where's the bathroom?","eifo hasherutim?"],
+  ["סליחה","Excuse me / sorry","slicha"],
+  ["בבקשה","Please / here you go","bevakasha"],
+  ["תודה רבה","Thank you very much","toda raba"],
+  ["אין בעד מה","You're welcome","ein be\u2019ad ma"],
+  ["רגע אחד","One moment","rega echad"],
+  ["אין בעיה","No problem","ein be\u2019aya"]
+];
+
+/* ============================================================
+   HEBREW — engine
+   ============================================================ */
+
+function heClashes(frameId, comp){
+  return !!(comp && comp[3] === "future" && frameId === "past");
+}
+
+function heEnglishVP(v, frameId, p){
+  const P = HE_PERSONS[p];
+  const s3 = P.s3, DO = s3 ? "does" : "do";
+  const be = P.be;
+  const base = v.en[0], pres = s3 ? v.en[1] : v.en[0], past = v.en[3];
+  switch(frameId){
+    case "pres":  return {aff:pres, neg:DO + "n't " + base, qFront:DO, qRest:base};
+    case "past":  return {aff:past, neg:"didn't " + base, qFront:"did", qRest:base};
+    case "fut":   return {aff:"will " + base, neg:"won't " + base, qFront:"will", qRest:base};
+    case "want":  return {aff:(s3?"wants":"want") + " to " + base, neg:DO + "n't want to " + base, qFront:DO, qRest:"want to " + base};
+    case "can":   return {aff:"can " + base, neg:"can't " + base, qFront:"can", qRest:base};
+    case "must":  return {aff:(s3?"needs":"need") + " to " + base, neg:DO + "n't need to " + base, qFront:DO, qRest:"need to " + base};
+    case "like":  return {aff:(s3?"likes":"like") + " to " + base, neg:DO + "n't like to " + base, qFront:DO, qRest:"like to " + base};
+    case "going": return {aff:be + " going to " + base, neg:be + " not going to " + base, qFront:be, qRest:"going to " + base};
+  }
+}
+
+function assembleHE(st){
+  const v = HE_VERBS[st.verb];
+  const f = HE_FRAMES[st.frame];
+  const p = st.person;
+  const P = HE_PERSONS[p];
+  const comp = st.comp >= 0 ? v.comps[st.comp] : null;
+  const qw = HE_QWORDS[st.qword];
+  const asking = st.mode === "q";
+  const negated = st.mode === "neg";
+  const useComp = comp && !(asking && qw.id);
+
+  // ---- the verb, in Hebrew and in transliteration ----
+  let vHe, vT, auxHe = "", auxT = "";
+  if(f.id === "pres"){
+    vHe = v.pres[HE_PRES_MAP[p]];  vT = v.tPres[HE_PRES_MAP[p]];
+  } else if(f.id === "past"){
+    vHe = v.past[HE_CONJ_MAP[p]];  vT = v.tPast[HE_CONJ_MAP[p]];
+  } else if(f.id === "fut"){
+    vHe = v.fut[HE_CONJ_MAP[p]];   vT = v.tFut[HE_CONJ_MAP[p]];
+  } else {
+    const a = HE_AUX[f.aux];
+    auxHe = a.he[HE_PRES_MAP[p]];  auxT = a.t[HE_PRES_MAP[p]];
+    vHe = v.inf;                   vT = v.tInf;
+  }
+
+  // ---- assemble, logical order; the browser handles RTL display ----
+  const parts   = [];
+  const tParts  = [];
+  if(asking && qw.id){ parts.push(qw.es); tParts.push(qw.t); }
+  parts.push(P.es);  tParts.push(HE_TPERSON[p]);
+  if(negated){ parts.push("לא"); tParts.push("lo"); }
+  if(auxHe){ parts.push(auxHe); tParts.push(auxT); }
+  parts.push(vHe);   tParts.push(vT);
+  if(useComp){ parts.push(comp[0]); tParts.push(comp[2]); }
+
+  const end = asking ? "?" : ".";
+  const esPlain = parts.join(" ") + end;
+  const translit = tParts.join(" ") + end;
+  // the verb is the piece worth seeing; the helper too when there is one
+  const esHTML = parts.map(function(w){
+    return (w === vHe || (auxHe && w === auxHe)) ? '<span class="v2">' + esc(w) + '</span>' : esc(w);
+  }).join(" ") + end;
+
+  // ---- English ----
+  const vp = heEnglishVP(v, f.id, p);
+  const enTail = useComp ? " " + (negated ? negEn(comp[1]) : comp[1]) : "";
+  let en;
+  if(asking){
+    const rest = vp.qRest ? " " + vp.qRest : "";
+    en = qw.id ? qw.en + " " + vp.qFront + " " + P.en + rest + enTail + "?"
+               : cap(vp.qFront) + " " + P.en + rest + enTail + "?";
+  } else {
+    en = cap(P.en) + " " + (negated ? vp.neg : vp.aff) + enTail + ".";
+  }
+
+  // ---- recipe ----
+  const pieces = [];
+  if(asking && qw.id) pieces.push(["rest", qw.t]);
+  pieces.push(["who", HE_TPERSON[p]]);
+  if(negated) pieces.push(["rest", "lo"]);
+  if(auxT) pieces.push(["aux", auxT]);
+  pieces.push(["verb", vT]);
+  if(useComp) pieces.push(["rest", comp[2]]);
+
+  // ---- note ----
+  let note = f.note;
+  if(f.id === "pres"){
+    const label = ["masculine singular","feminine singular","plural"][HE_PRES_MAP[p]];
+    note += " <br><b>This form.</b> <em>" + esc(vT) + "</em> is the " + label +
+            " form — the same word " + (HE_PRES_MAP[p] === 2 ? "for we, you all and they" : "for I, you and he/she") + ".";
+  }
+  if(negated){
+    note += " <br><b>Negation.</b> One word, <em>lo</em> (לא), straight before the verb. No helper, no agreement, nothing else changes.";
+  } else if(asking && !qw.id){
+    note += " <br><b>Yes/no question.</b> Identical to the statement — only the rising intonation and the question mark differ. Hebrew moves nothing.";
+  } else if(asking){
+    note += " <br><b>Question word first</b>, then the subject, then the verb. The rest of the sentence keeps its normal shape.";
+  }
+  if(useComp && /^et /.test(comp[2])){
+    note += " <br><b>et (את).</b> This marks a <em>definite</em> direct object and has no English translation. Drop it and the sentence sounds foreign — but it never appears before an indefinite one.";
+  }
+
+  return {esHTML:esHTML, esPlain:esPlain, translit:translit, en:en,
+          pieces:pieces, note:note, recipeText:f.recipe};
+}
+
+/* ============================================================
    LANGUAGE PACKS
    The UI below is generic; everything language-specific lives here.
    ============================================================ */
@@ -1599,7 +2308,45 @@ const DE = {
   yesNo:"ja / nein"
 };
 
-const PACKS = {es:ES, de:DE};
+const HE = {
+  id:"he", label:"עברית", nav:"Hebrew", rtl:true,
+  persons:HE_PERSONS, frames:HE_FRAMES, verbs:HE_VERBS, qwords:HE_QWORDS, chunks:HE_CHUNKS,
+  assemble:assembleHE, clash:heClashes,
+  slots:{who:"Who", whoSub:"מי", when:"When / How", whenSub:"זמן",
+         verb:"Action", verbSub:"פועל", what:"What", whatSub:"משלים"},
+  filterHint:"filter verbs…",
+  frameLabel:function(f, p){ return f.aux ? HE_AUX[f.aux].he[HE_PRES_MAP[p]] : f.es; },
+  frameCat: function(f){ return f.aux ? "helper" : "complement"; },
+  // unvocalised Hebrew is unreadable to a beginner, so every chip carries its sound
+  verbSub:  function(v){ return v.tInf + " · to " + v.en[0]; },
+  compSub:  function(c){ return c[2] + " · " + c[1]; },
+  frameSub: function(f){ return f.t ? f.t + " · " + f.en : f.en; },
+  yesNo:"כן / לא"
+};
+
+// Hebrew script slugs to an empty string, which would collapse every clip onto
+// one filename. Clips are therefore keyed by the transliteration instead.
+const HE_SOUND = new Map();
+(function(){
+  const put = function(he, t){ if(he && t && !HE_SOUND.has(he)) HE_SOUND.set(he, t); };
+  HE_PERSONS.forEach(function(p, i){ put(p.es, HE_TPERSON[i]); });
+  HE_QWORDS.forEach(function(q){ put(q.es, q.t); });
+  HE_FRAMES.forEach(function(f){ put(f.es, f.t); });
+  Object.keys(HE_AUX).forEach(function(k){
+    HE_AUX[k].he.forEach(function(h, i){ put(h, HE_AUX[k].t[i]); });
+  });
+  HE_VERBS.forEach(function(v){
+    put(v.inf, v.tInf);
+    v.pres.forEach(function(h, i){ put(h, v.tPres[i]); });
+    v.past.forEach(function(h, i){ put(h, v.tPast[i]); });
+    v.fut.forEach(function(h, i){ put(h, v.tFut[i]); });
+    v.comps.forEach(function(c){ put(c[0], c[2]); });
+  });
+  HE_CHUNKS.forEach(function(c){ put(c[0], c[2]); });
+})();
+HE.clipKey = function(text){ return HE_SOUND.get(text) || text; };
+
+const PACKS = {es:ES, de:DE, he:HE};
 let L = ES;
 
 /* ============================================================
@@ -1609,10 +2356,24 @@ let L = ES;
    Spanish voice, which carries intonation across the whole phrase.
    ============================================================ */
 const AUDIO_DIR = "audio/";
+
+// Recorded voice sets, one folder each under audio/<lang>/<pack>/.
+// Choosing one means words play recordings; choosing a device voice below
+// means everything is synthesised instead.
+const CLIPS = {
+  es:[{id:"alejandro", name:"Alejandro", sub:"Latin American · male"},
+      {id:"diana",     name:"Diana",     sub:"Colombian · female"}],
+  de:[{id:"george",    name:"George",    sub:"British · male"},
+      {id:"tomas",     name:"Tomas",     sub:"Hochdeutsch · male"},
+      {id:"birgit",    name:"Birgit",    sub:"Hochdeutsch · female"}],
+  he:[{id:"george",    name:"George",    sub:"male"},
+      {id:"sarah",     name:"Sarah",     sub:"female"}]
+};
+const CLIP_PACK = {es:null, de:null, he:null};      // null => device voice for everything
 let audioOn = true;
-const clipsInstalled = {es:true, de:true};   // flipped off per language after repeated misses
-const clipMisses     = {es:0,    de:0};
-const clipHits       = {es:0,    de:0};     // one success means the folder exists — never give up after that
+const clipsInstalled = {es:true, de:true, he:true};   // flipped off per language after repeated misses
+const clipMisses     = {es:0,    de:0,    he:0};
+const clipHits       = {es:0,    de:0,    he:0};     // one success means the folder exists — never give up after that
 const clipCache = new Map();                 // path -> HTMLAudioElement | "missing"
 
 // must match the slug in tts/extract.mjs, or filenames won't line up
@@ -1625,7 +2386,7 @@ function slugify(s){
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-const VOICES = {es:null, de:null};
+const VOICES = {es:null, de:null, he:null};
 // The Web Speech API exposes no gender field, so known male voices are matched by
 // name. macOS and Windows ship these but usually need installing; when none are
 // present the locale ranking alone decides.
@@ -1647,7 +2408,8 @@ function maleRank(v){
 // peninsular Spanish is demoted, because it contradicts the ustedes tables.
 const LOCALE_TIER = {
   es: function(l){ return /^es-(mx|us|419)/.test(l) ? 0 : /^es-es/.test(l) ? 2 : 1; },
-  de: function(l){ return /^de-de/.test(l) ? 0 : 1; }
+  de: function(l){ return /^de-de/.test(l) ? 0 : 1; },
+  he: function(l){ return /^he/.test(l) ? 0 : 1; }
 };
 // Network voices (Google's, among others) are generally the better-sounding ones.
 function qualityRank(v){ return v.localService === false ? 0 : 1; }
@@ -1683,22 +2445,62 @@ function voicesFor(id){
 }
 function voiceKey(id){ return "armar.voice." + id; }
 
+// The hosted page cannot carry 36 MB of audio, so the recorded sets simply are
+// not there. Probe one clip per language and drop the group rather than offering
+// options that silently fall back to synthesis.
+const packsProbed = {es:false, de:false, he:false};
+function probePacks(id){
+  if(packsProbed[id] || !(CLIPS[id] || []).length) return;
+  packsProbed[id] = true;
+  const pack = PACKS[id];
+  const v = pack && pack.verbs && pack.verbs[0];
+  if(!v) return;
+  const key = pack.clipKey ? pack.clipKey(v.inf) : v.inf;
+  const a = new Audio(AUDIO_DIR + id + "/" + CLIPS[id][0].id + "/infinitive-" + slugify(key) + ".mp3");
+  a.addEventListener("error", function(){
+    CLIPS[id] = [];
+    CLIP_PACK[id] = null;
+    renderVoicePicker();
+  }, {once:true});
+  a.load();
+}
+
 function renderVoicePicker(){
   const sel = document.getElementById("voiceSel");
   const lbl = document.getElementById("voiceLbl");
   if(!sel) return;
-  const list = rankVoices(voicesFor(L.id), L.id);
+  probePacks(L.id);
+  const devices = rankVoices(voicesFor(L.id), L.id);
+  const packs = CLIPS[L.id] || [];
   sel.textContent = "";
-  const none = !list.length;
+  const none = (!devices.length && !packs.length) || !!nativeTTS();
   sel.hidden = none; if(lbl) lbl.hidden = none;
   if(none) return;
-  list.forEach(function(v){
-    const o = document.createElement("option");
-    o.value = v.name;
-    o.textContent = v.name.replace(/\s*\(.*\)\s*$/, "") + " · " + v.lang;
-    sel.appendChild(o);
-  });
-  if(VOICES[L.id]) sel.value = VOICES[L.id].name;
+
+  if(packs.length){
+    const g = document.createElement("optgroup");
+    g.label = "Recorded";
+    packs.forEach(function(pk){
+      const o = document.createElement("option");
+      o.value = "clip:" + pk.id;
+      o.textContent = pk.name + " · " + pk.sub;
+      g.appendChild(o);
+    });
+    sel.appendChild(g);
+  }
+  if(devices.length){
+    const g = document.createElement("optgroup");
+    g.label = "Device";
+    devices.forEach(function(v){
+      const o = document.createElement("option");
+      o.value = "dev:" + v.name;
+      o.textContent = v.name.replace(/\s*\(.*\)\s*$/, "") + " · " + v.lang;
+      g.appendChild(o);
+    });
+    sel.appendChild(g);
+  }
+  sel.value = CLIP_PACK[L.id] ? "clip:" + CLIP_PACK[L.id]
+            : (VOICES[L.id] ? "dev:" + VOICES[L.id].name : sel.options[0].value);
 }
 function pickVoices(){
   if(!window.speechSynthesis) return;
@@ -1707,13 +2509,20 @@ function pickVoices(){
   // the app teaches Latin American Spanish and standard German
   VOICES.es = bestVoice(all, "es");
   VOICES.de = bestVoice(all, "de");
-  // a choice made in the picker outranks the automatic ranking
-  ["es","de"].forEach(function(id){
+  VOICES.he = bestVoice(all, "he");
+  // a recorded set is the better default where one exists; a saved choice beats both
+  ["es","de","he"].forEach(function(id){
+    if((CLIPS[id] || []).length && !CLIP_PACK[id]) CLIP_PACK[id] = CLIPS[id][0].id;
     let saved = null;
     try { saved = localStorage.getItem(voiceKey(id)); } catch(e){}
     if(!saved) return;
-    const hit = voicesFor(id).filter(function(v){ return v.name === saved; })[0];
-    if(hit) VOICES[id] = hit;
+    if(saved.indexOf("clip:") === 0){
+      const want = saved.slice(5);
+      if((CLIPS[id] || []).some(function(pk){ return pk.id === want; })) CLIP_PACK[id] = want;
+    } else if(saved.indexOf("dev:") === 0){
+      const hit = voicesFor(id).filter(function(v){ return v.name === saved.slice(4); })[0];
+      if(hit){ VOICES[id] = hit; CLIP_PACK[id] = null; }
+    }
   });
   renderVoicePicker();
 }
@@ -1722,13 +2531,31 @@ if(window.speechSynthesis){
   speechSynthesis.addEventListener("voiceschanged", pickVoices);
 }
 
+// Android WebView has no speechSynthesis, so the packaged app routes speech
+// through the OS engine instead. Web build is unaffected — this is null there.
+function nativeTTS(){
+  const C = window.Capacitor;
+  return (C && C.Plugins && C.Plugins.TextToSpeech) || null;
+}
+function speechLang(langId){
+  const v = VOICES[langId];
+  return (v && v.lang) ? v.lang.replace("_", "-") : ({de:"de-DE", he:"he-IL"}[langId] || "es-MX");
+}
+
 function synth(text, langId, isRetry){
+  const native = nativeTTS();
+  if(native){
+    native.stop().catch(function(){});
+    native.speak({ text: text, lang: speechLang(langId), rate: 0.9, pitch: 1.0, volume: 1.0 })
+          .catch(function(){});
+    return;
+  }
   if(!window.speechSynthesis) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   const v = isRetry ? localFallback(langId) : VOICES[langId];
   if(v) u.voice = v;
-  u.lang = v ? v.lang : (langId === "de" ? "de-DE" : "es-MX");
+  u.lang = v ? v.lang : ({de:"de-DE", he:"he-IL"}[langId] || "es-MX");
   u.rate = 0.9;                 // a shade under natural pace, for learners
   if(!isRetry && v && v.localService === false){
     // a network voice just goes quiet when offline — retry once on a local one.
@@ -1747,8 +2574,10 @@ function synth(text, langId, isRetry){
 function say(text, cat, pack){
   const id = (pack || L).id;
   if(!audioOn || !text) return;
-  if(!cat || !clipsInstalled[id]){ synth(text, id); return; }
-  const path = AUDIO_DIR + id + "/" + cat + "-" + slugify(text) + ".mp3";
+  if(!cat || !CLIP_PACK[id] || !clipsInstalled[id]){ synth(text, id); return; }
+  const P = pack || L;
+  const path = AUDIO_DIR + id + "/" + CLIP_PACK[id] + "/" + cat + "-" +
+               slugify(P.clipKey ? P.clipKey(text) : text) + ".mp3";
   const hit = clipCache.get(path);
   if(hit === "missing"){ synth(text, id); return; }
   if(hit){ hit.currentTime = 0; hit.play().catch(function(){ synth(text, id); }); return; }
@@ -1782,10 +2611,12 @@ function say(text, cat, pack){
 
 const STATES = {
   es:{person:0, frame:0, verb:0, comp:0, mode:"stmt", qword:0},
-  de:{person:0, frame:0, verb:0, comp:0, mode:"stmt", qword:0}
+  de:{person:0, frame:0, verb:0, comp:0, mode:"stmt", qword:0},
+  he:{person:0, frame:0, verb:0, comp:0, mode:"stmt", qword:0}
 };
 STATES.es.verb = Math.max(0, VERBS.findIndex(function(v){ return v.inf === "comer"; }));
 STATES.de.verb = Math.max(0, DE_VERBS.findIndex(function(v){ return v.inf === "essen"; }));
+STATES.he.verb = Math.max(0, HE_VERBS.findIndex(function(v){ return v.tInf.indexOf("echol") > -1; }));
 let state = STATES.es;
 
 const $ = function(id){ return document.getElementById(id); };
@@ -1822,7 +2653,7 @@ function renderWho(){
   host.textContent = "";
   L.persons.forEach(function(p, i){
     host.appendChild(chip(p.es, p.sub || p.en, state.person === i, function(){
-      state.person = i; render(); say(p.es, "pronoun");
+      state.person = i; render(); say(p.es, "pronoun"); advanceSlot("who");
     }));
   });
 }
@@ -1833,8 +2664,8 @@ function renderWhen(){
   L.frames.forEach(function(f, i){
     const label = L.frameLabel(f, state.person);
     const cat = L.frameCat(f);
-    host.appendChild(chip(label, f.en, state.frame === i, function(){
-      state.frame = i; render();
+    host.appendChild(chip(label, L.frameSub ? L.frameSub(f) : f.en, state.frame === i, function(){
+      state.frame = i; render(); advanceSlot("when");
       if(label.indexOf("/") < 0) say(label, cat);   // "habe / bin" is two words, not one clip
     }));
   });
@@ -1846,10 +2677,11 @@ function renderVerb(){
   host.textContent = "";
   L.verbs.forEach(function(v, i){
     if(q && v.inf.toLowerCase().indexOf(q) < 0 && v.en[0].indexOf(q) < 0) return;
-    host.appendChild(chip(v.inf, "to " + v.en[0], state.verb === i, function(){
+    const vsub = L.verbSub ? L.verbSub(v) : "to " + v.en[0];
+    host.appendChild(chip(v.inf, vsub, state.verb === i, function(){
       state.verb = i;
       state.comp = L.verbs[i].comps.length ? 0 : -1;
-      render(); say(v.inf, "infinitive");
+      render(); say(v.inf, "infinitive"); advanceSlot("verb");
     }));
   });
 }
@@ -1862,7 +2694,7 @@ function renderWhat(){
     state.comp = -1; render();
   }));
   v.comps.forEach(function(c, i){
-    host.appendChild(chip(c[0], c[1], state.comp === i, function(){
+    host.appendChild(chip(c[0], L.compSub ? L.compSub(c) : c[1], state.comp === i, function(){
       state.comp = i; render(); say(c[0], "complement");
     }));
   });
@@ -1888,6 +2720,10 @@ function renderQWords(){
 function renderOutput(){
   const r = L.assemble(state);
   $("out").innerHTML = r.esHTML;
+  $("out").classList.toggle("rtl", !!L.rtl);
+  const tr = $("translitOut");
+  tr.hidden = !r.translit;
+  if(r.translit) tr.textContent = r.translit;
   $("glossOut").textContent = r.en;
   $("noteOut").innerHTML = r.note;
   annotate($("noteOut"));
@@ -1915,6 +2751,7 @@ function renderOutput(){
 }
 
 function render(){
+  renderSegs();
   renderVoicePicker();
   renderSlotLabels();
   renderWho();
@@ -1926,6 +2763,14 @@ function render(){
 }
 
 function rnd(n){ return Math.floor(Math.random() * n); }
+
+// on a phone the slots are a sequence, so choosing one moves you to the next
+const SLOT_ORDER = ["who", "when", "verb", "what"];
+function advanceSlot(from){
+  if(!window.matchMedia || !window.matchMedia("(max-width:760px)").matches) return;
+  const i = SLOT_ORDER.indexOf(from);
+  if(i > -1 && i < SLOT_ORDER.length - 1) setSlot(SLOT_ORDER[i + 1]);
+}
 
 $("modeSeg").addEventListener("click", function(e){
   const b = e.target.closest("button[data-mode]");
@@ -1946,18 +2791,28 @@ $("playBtn").addEventListener("click", function(){
 });
 $("voiceSel").addEventListener("change", function(){
   const want = this.value;
-  const picked = voicesFor(L.id).filter(function(v){ return v.name === want; })[0];
-  if(!picked) return;
-  VOICES[L.id] = picked;
-  try { localStorage.setItem(voiceKey(L.id), picked.name); } catch(e){}
-  say(L.assemble(state).esPlain);          // hear the change straight away
+  if(want.indexOf("clip:") === 0){
+    CLIP_PACK[L.id] = want.slice(5);
+    clipsInstalled[L.id] = true; clipMisses[L.id] = 0;   // a new pack deserves a fresh try
+  } else {
+    const picked = voicesFor(L.id).filter(function(v){ return v.name === want.slice(4); })[0];
+    if(!picked) return;
+    VOICES[L.id] = picked;
+    CLIP_PACK[L.id] = null;                              // a device voice means no recordings
+  }
+  try { localStorage.setItem(voiceKey(L.id), want); } catch(e){}
+  say(L.verbs[state.verb].inf, "infinitive");            // one word, so the change is audible
 });
 $("audioBtn").addEventListener("click", function(){
   audioOn = !audioOn;
   this.setAttribute("aria-pressed", audioOn ? "true" : "false");
   this.textContent = audioOn ? "On" : "Off";
   document.body.classList.toggle("audio-off", !audioOn);
-  if(!audioOn && window.speechSynthesis) speechSynthesis.cancel();
+  if(!audioOn){
+    const native = nativeTTS();
+    if(native) native.stop().catch(function(){});
+    else if(window.speechSynthesis) speechSynthesis.cancel();
+  }
 });
 $("shuffleBtn").addEventListener("click", function(){
   for(let guard = 0; guard < 30; guard++){
@@ -1975,6 +2830,40 @@ $("shuffleBtn").addEventListener("click", function(){
 // language visibility keys off this attribute; set from script so the page also
 // works where the host supplies its own <body> tag (e.g. the published artifact)
 document.body.setAttribute("data-active", L.id);
+document.body.setAttribute("data-screen", "builder");
+
+/* ---- mobile: screens and the single-slot builder ---- */
+function setScreen(name){
+  document.body.setAttribute("data-screen", name);
+  Array.prototype.forEach.call($("bottomNav").children, function(b){
+    if(b.dataset.screen === name) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  });
+  window.scrollTo(0, 0);
+}
+Array.prototype.forEach.call(document.getElementById("bottomNav").children, function(b){
+  b.addEventListener("click", function(){ setScreen(b.dataset.screen); });
+});
+
+function setSlot(name){
+  $("rack").setAttribute("data-slot", name);
+  Array.prototype.forEach.call($("slotSeg").children, function(b){
+    b.setAttribute("aria-selected", b.dataset.slot === name ? "true" : "false");
+  });
+}
+Array.prototype.forEach.call(document.getElementById("slotSeg").children, function(b){
+  b.addEventListener("click", function(){ setSlot(b.dataset.slot); });
+});
+
+// the segmented control doubles as a read-out of what is currently chosen
+function renderSegs(){
+  const v = L.verbs[state.verb];
+  const comp = state.comp >= 0 ? v.comps[state.comp] : null;
+  $("segWho").textContent  = L.persons[state.person].es;
+  $("segWhen").textContent = L.frameLabel(L.frames[state.frame], state.person);
+  $("segVerb").textContent = v.inf;
+  $("segWhat").textContent = comp ? comp[0] : "—";
+}
 
 function setLang(id){
   if(!PACKS[id] || L.id === id) return;
@@ -2006,6 +2895,7 @@ function comboCount(pack){
 }
 $("comboEs").textContent = comboCount(ES).toLocaleString("en-US");
 $("comboDe").textContent = comboCount(DE).toLocaleString("en-US");
+$("comboHe").textContent = comboCount(HE).toLocaleString("en-US");
 
 /* ============================================================
    TABLES
@@ -2157,6 +3047,68 @@ function buildPerfTable(el, verbs){
 }
 buildPerfTable($("deTblPerf"), DE_VERBS);
 
+/* ---- Hebrew: each cell carries the form and its sound ---- */
+const HE_HEADS_PRES = ["m. singular", "f. singular", "m. plural", "f. plural"];
+const HE_HEADS_CONJ = ["ani", "ata", "at", "hu", "hi", "anachnu", "atem", "hem"];
+
+function buildHeTable(el, rows, caption, heads, cat){
+  const thead = document.createElement("thead");
+  const hr = document.createElement("tr");
+  hr.appendChild(th(caption));
+  heads.forEach(function(h){ hr.appendChild(th(h)); });
+  thead.appendChild(hr);
+  const tbody = document.createElement("tbody");
+  rows.forEach(function(r){
+    const tr = document.createElement("tr");
+    const head = document.createElement("th");
+    head.scope = "row";
+    head.textContent = r.label;
+    if(r.sub){
+      const sm = document.createElement("small");
+      sm.textContent = r.sub;
+      head.appendChild(sm);
+    }
+    tr.appendChild(head);
+    r.he.forEach(function(form, i){
+      const td = document.createElement("td");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "he-cell";
+      b.title = "Hear it";
+      const h = document.createElement("span"); h.className = "h"; h.textContent = form;
+      const t = document.createElement("span"); t.className = "t"; t.textContent = r.t[i] || "";
+      b.appendChild(h); b.appendChild(t);
+      b.addEventListener("click", function(){ say(form, cat || null, HE); });
+      td.appendChild(b);
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  el.textContent = "";
+  el.appendChild(thead);
+  el.appendChild(tbody);
+}
+
+buildHeTable($("heTblPres"), HE_VERBS.map(function(v){
+  return {label:v.tInf, sub:"to " + v.en[0], he:v.pres, t:v.tPres};
+}), "Present", HE_HEADS_PRES, "present");
+
+buildHeTable($("heTblAux"), [
+  {label:"rotze + inf.",   sub:"want to",   he:HE_AUX.rotze.he,   t:HE_AUX.rotze.t},
+  {label:"yachol + inf.",  sub:"can",       he:HE_AUX.yachol.he,  t:HE_AUX.yachol.t},
+  {label:"tzarich + inf.", sub:"need to",   he:HE_AUX.tzarich.he, t:HE_AUX.tzarich.t},
+  {label:"ohev + inf.",    sub:"like to",   he:HE_AUX.ohev.he,    t:HE_AUX.ohev.t},
+  {label:"holech + inf.",  sub:"going to",  he:HE_AUX.holech.he,  t:HE_AUX.holech.t}
+], "Helper", HE_HEADS_PRES, "helper");
+
+buildHeTable($("heTblPast"), HE_VERBS.map(function(v){
+  return {label:v.tInf, sub:"to " + v.en[0], he:v.past, t:v.tPast};
+}), "Past", HE_HEADS_CONJ, "past");
+
+buildHeTable($("heTblFut"), HE_VERBS.map(function(v){
+  return {label:v.tInf, sub:"to " + v.en[0], he:v.fut, t:v.tFut};
+}), "Future", HE_HEADS_CONJ, "future");
+
 /* ============================================================
    DRILL
    ============================================================ */
@@ -2212,7 +3164,7 @@ $("missedBtn").addEventListener("click", function(){
 /* ============================================================
    FIXED PHRASES
    ============================================================ */
-[[$("chunkGridEs"), ES], [$("chunkGridDe"), DE]].forEach(function(pair){
+[[$("chunkGridEs"), ES], [$("chunkGridDe"), DE], [$("chunkGridHe"), HE]].forEach(function(pair){
   const grid = pair[0], pack = pair[1];
   pack.chunks.forEach(function(c){
     const d = document.createElement("button");
@@ -2220,7 +3172,8 @@ $("missedBtn").addEventListener("click", function(){
     d.className = "chunk";
     d.title = "Hear it";
     const es = document.createElement("span"); es.className = "es"; es.textContent = c[0];
-    const en = document.createElement("span"); en.className = "en"; en.textContent = c[1];
+    const en = document.createElement("span"); en.className = "en";
+    en.textContent = c[2] ? c[2] + " · " + c[1] : c[1];
     d.appendChild(es); d.appendChild(en);
     d.addEventListener("click", function(){ say(c[0], "fixed-phrase", pack); });
     grid.appendChild(d);
@@ -2448,6 +3401,14 @@ $("themeBtn").addEventListener("click", function(){
     (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
   root.setAttribute("data-theme", dark ? "light" : "dark");
 });
+
+/* ---- offline shell, when served over http(s); a no-op from file:// or a host
+       that does not ship sw.js ---- */
+if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){ /* not fatal */ });
+  });
+}
 
 /* ---- go ---- */
 render();

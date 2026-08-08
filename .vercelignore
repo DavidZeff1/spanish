@@ -1,0 +1,11 @@
+# The Capacitor project is 237 MB of node_modules and a native Android build.
+# None of it is served.
+app/
+
+# Generation scripts and word lists — build-time only.
+tts/
+
+# The Android package itself; 34 MB nobody downloads from the site.
+*.apk
+
+.DS_Store

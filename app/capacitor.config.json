@@ -1,0 +1,11 @@
+{
+  "appId": "com.davidzeff.armar",
+  "appName": "Armar",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

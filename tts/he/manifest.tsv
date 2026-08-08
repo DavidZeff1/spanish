@@ -1,0 +1,457 @@
+file	word	category	english
+pronoun-ani.mp3	אני	pronoun	I
+pronoun-ata.mp3	אתה	pronoun	you
+pronoun-at.mp3	את	pronoun	you
+pronoun-hu.mp3	הוא	pronoun	he
+pronoun-hi.mp3	היא	pronoun	she
+pronoun-anachnu.mp3	אנחנו	pronoun	we
+pronoun-atem.mp3	אתם	pronoun	you all
+pronoun-hem.mp3	הם	pronoun	they
+question-word-ma.mp3	מה	question-word	What
+question-word-eifo.mp3	איפה	question-word	Where
+question-word-matai.mp3	מתי	question-word	When
+question-word-lama.mp3	למה	question-word	Why
+question-word-eich.mp3	איך	question-word	How
+question-word-im-mi.mp3	עם מי	question-word	Who with
+complement-achshav.mp3	עכשיו	complement	now
+complement-etmol.mp3	אתמול	complement	did
+complement-machar.mp3	מחר	complement	will
+helper-rotze.mp3	רוצה	helper	
+helper-rotzim.mp3	רוצים	helper	
+helper-rotzot.mp3	רוצות	helper	
+helper-yachol.mp3	יכול	helper	
+helper-yechola.mp3	יכולה	helper	
+helper-yecholim.mp3	יכולים	helper	
+helper-yecholot.mp3	יכולות	helper	
+helper-tzarich.mp3	צריך	helper	
+helper-tzricha.mp3	צריכה	helper	
+helper-tzrichim.mp3	צריכים	helper	
+helper-tzrichot.mp3	צריכות	helper	
+helper-ohev.mp3	אוהב	helper	
+helper-ohevet.mp3	אוהבת	helper	
+helper-ohavim.mp3	אוהבים	helper	
+helper-ohavot.mp3	אוהבות	helper	
+helper-holech.mp3	הולך	helper	
+helper-holechet.mp3	הולכת	helper	
+helper-holchim.mp3	הולכים	helper	
+helper-holchot.mp3	הולכות	helper	
+infinitive-la-asot.mp3	לעשות	infinitive	to do
+present-ose.mp3	עושה	present	la’asot
+present-osim.mp3	עושים	present	la’asot
+present-osot.mp3	עושות	present	la’asot
+past-asiti.mp3	עשיתי	past	la’asot
+past-asita.mp3	עשית	past	la’asot
+past-asa.mp3	עשה	past	la’asot
+past-asta.mp3	עשתה	past	la’asot
+past-asinu.mp3	עשינו	past	la’asot
+past-asitem.mp3	עשיתם	past	la’asot
+past-asu.mp3	עשו	past	la’asot
+future-e-ese.mp3	אעשה	future	la’asot
+future-ta-ase.mp3	תעשה	future	la’asot
+future-ta-asi.mp3	תעשי	future	la’asot
+future-ya-ase.mp3	יעשה	future	la’asot
+future-na-ase.mp3	נעשה	future	la’asot
+future-ta-asu.mp3	תעשו	future	la’asot
+future-ya-asu.mp3	יעשו	future	la’asot
+complement-aruchat-erev.mp3	ארוחת ערב	complement	dinner
+complement-sport.mp3	ספורט	complement	exercise
+complement-klum.mp3	כלום	complement	nothing
+infinitive-la-avod.mp3	לעבוד	infinitive	to work
+present-oved.mp3	עובד	present	la’avod
+present-ovedet.mp3	עובדת	present	la’avod
+present-ovdim.mp3	עובדים	present	la’avod
+present-ovdot.mp3	עובדות	present	la’avod
+past-avadti.mp3	עבדתי	past	la’avod
+past-avadta.mp3	עבדת	past	la’avod
+past-avad.mp3	עבד	past	la’avod
+past-avda.mp3	עבדה	past	la’avod
+past-avadnu.mp3	עבדנו	past	la’avod
+past-avadtem.mp3	עבדתם	past	la’avod
+past-avdu.mp3	עבדו	past	la’avod
+future-e-evod.mp3	אעבוד	future	la’avod
+future-ta-avod.mp3	תעבוד	future	la’avod
+future-ta-avdi.mp3	תעבדי	future	la’avod
+future-ya-avod.mp3	יעבוד	future	la’avod
+future-na-avod.mp3	נעבוד	future	la’avod
+future-ta-avdu.mp3	תעבדו	future	la’avod
+future-ya-avdu.mp3	יעבדו	future	la’avod
+complement-harbe.mp3	הרבה	complement	a lot
+complement-mehabayit.mp3	מהבית	complement	from home
+complement-hayom.mp3	היום	complement	today
+infinitive-la-azor.mp3	לעזור	infinitive	to help
+present-ozer.mp3	עוזר	present	la’azor
+present-ozeret.mp3	עוזרת	present	la’azor
+present-ozrim.mp3	עוזרים	present	la’azor
+present-ozrot.mp3	עוזרות	present	la’azor
+past-azarti.mp3	עזרתי	past	la’azor
+past-azarta.mp3	עזרת	past	la’azor
+past-azar.mp3	עזר	past	la’azor
+past-azra.mp3	עזרה	past	la’azor
+past-azarnu.mp3	עזרנו	past	la’azor
+past-azartem.mp3	עזרתם	past	la’azor
+past-azru.mp3	עזרו	past	la’azor
+future-e-ezor.mp3	אעזור	future	la’azor
+future-ta-azor.mp3	תעזור	future	la’azor
+future-ta-azri.mp3	תעזרי	future	la’azor
+future-ya-azor.mp3	יעזור	future	la’azor
+future-na-azor.mp3	נעזור	future	la’azor
+future-ta-azru.mp3	תעזרו	future	la’azor
+future-ya-azru.mp3	יעזרו	future	la’azor
+complement-lechaver.mp3	לחבר	complement	a friend
+complement-babayit.mp3	בבית	complement	at home
+infinitive-lada-at.mp3	לדעת	infinitive	to know
+present-yodea.mp3	יודע	present	lada’at
+present-yoda-at.mp3	יודעת	present	lada’at
+present-yod-im.mp3	יודעים	present	lada’at
+present-yod-ot.mp3	יודעות	present	lada’at
+past-yadati.mp3	ידעתי	past	lada’at
+past-yadata.mp3	ידעת	past	lada’at
+past-yada.mp3	ידע	past	lada’at
+past-yad-a.mp3	ידעה	past	lada’at
+past-yadanu.mp3	ידענו	past	lada’at
+past-yadatem.mp3	ידעתם	past	lada’at
+past-yad-u.mp3	ידעו	past	lada’at
+future-eda.mp3	אדע	future	lada’at
+future-teda.mp3	תדע	future	lada’at
+future-ted-i.mp3	תדעי	future	lada’at
+future-neda.mp3	נדע	future	lada’at
+future-ted-u.mp3	תדעו	future	lada’at
+complement-et-hatshuva.mp3	את התשובה	complement	the answer
+complement-hakol.mp3	הכול	complement	everything
+infinitive-lagur.mp3	לגור	infinitive	to live
+present-gar.mp3	גר	present	lagur
+present-gara.mp3	גרה	present	lagur
+present-garim.mp3	גרים	present	lagur
+present-garot.mp3	גרות	present	lagur
+past-garti.mp3	גרתי	past	lagur
+past-garta.mp3	גרת	past	lagur
+past-garnu.mp3	גרנו	past	lagur
+past-gartem.mp3	גרתם	past	lagur
+past-garu.mp3	גרו	past	lagur
+future-agur.mp3	אגור	future	lagur
+future-tagur.mp3	תגור	future	lagur
+future-taguri.mp3	תגורי	future	lagur
+future-yagur.mp3	יגור	future	lagur
+future-nagur.mp3	נגור	future	lagur
+future-taguru.mp3	תגורו	future	lagur
+future-yaguru.mp3	יגורו	future	lagur
+complement-betel-aviv.mp3	בתל אביב	complement	in Tel Aviv
+complement-kan.mp3	כאן	complement	here
+complement-levad.mp3	לבד	complement	alone
+infinitive-lalechet.mp3	ללכת	infinitive	to go
+past-halachti.mp3	הלכתי	past	lalechet
+past-halachta.mp3	הלכת	past	lalechet
+past-halach.mp3	הלך	past	lalechet
+past-halcha.mp3	הלכה	past	lalechet
+past-halachnu.mp3	הלכנו	past	lalechet
+past-halachtem.mp3	הלכתם	past	lalechet
+past-halchu.mp3	הלכו	past	lalechet
+future-elech.mp3	אלך	future	lalechet
+future-telech.mp3	תלך	future	lalechet
+future-telchi.mp3	תלכי	future	lalechet
+future-yelech.mp3	ילך	future	lalechet
+future-nelech.mp3	נלך	future	lalechet
+future-telchu.mp3	תלכו	future	lalechet
+future-yelchu.mp3	ילכו	future	lalechet
+complement-habayta.mp3	הביתה	complement	home
+complement-la-avoda.mp3	לעבודה	complement	to work
+complement-layam.mp3	לים	complement	to the beach
+infinitive-latet.mp3	לתת	infinitive	to give
+present-noten.mp3	נותן	present	latet
+present-notenet.mp3	נותנת	present	latet
+present-notnim.mp3	נותנים	present	latet
+present-notnot.mp3	נותנות	present	latet
+past-natati.mp3	נתתי	past	latet
+past-natata.mp3	נתת	past	latet
+past-natan.mp3	נתן	past	latet
+past-natna.mp3	נתנה	past	latet
+past-natanu.mp3	נתנו	past	latet
+past-n-tatem.mp3	נתתם	past	latet
+future-eten.mp3	אתן	future	latet
+future-titen.mp3	תתן	future	latet
+future-titni.mp3	תתני	future	latet
+future-yiten.mp3	ייתן	future	latet
+future-niten.mp3	ניתן	future	latet
+future-titnu.mp3	תתנו	future	latet
+future-yitnu.mp3	ייתנו	future	latet
+complement-matana.mp3	מתנה	complement	a gift
+complement-tshuva.mp3	תשובה	complement	an answer
+infinitive-lavo.mp3	לבוא	infinitive	to come
+present-ba.mp3	בא	present	lavo
+present-ba-a.mp3	באה	present	lavo
+present-ba-im.mp3	באים	present	lavo
+present-ba-ot.mp3	באות	present	lavo
+past-bati.mp3	באתי	past	lavo
+past-bata.mp3	באת	past	lavo
+past-banu.mp3	באנו	past	lavo
+past-batem.mp3	באתם	past	lavo
+past-ba-u.mp3	באו	past	lavo
+future-avo.mp3	אבוא	future	lavo
+future-tavo.mp3	תבוא	future	lavo
+future-tavo-i.mp3	תבואי	future	lavo
+future-yavo.mp3	יבוא	future	lavo
+future-navo.mp3	נבוא	future	lavo
+future-tavo-u.mp3	תבואו	future	lavo
+future-yavo-u.mp3	יבואו	future	lavo
+complement-lamesiba.mp3	למסיבה	complement	to the party
+complement-itanu.mp3	איתנו	complement	with us
+infinitive-le-echol.mp3	לאכול	infinitive	to eat
+present-ochel.mp3	אוכל	present	le’echol
+present-ochelet.mp3	אוכלת	present	le’echol
+present-ochlim.mp3	אוכלים	present	le’echol
+present-ochlot.mp3	אוכלות	present	le’echol
+past-achalti.mp3	אכלתי	past	le’echol
+past-achalta.mp3	אכלת	past	le’echol
+past-achal.mp3	אכל	past	le’echol
+past-achla.mp3	אכלה	past	le’echol
+past-achalnu.mp3	אכלנו	past	le’echol
+past-achaltem.mp3	אכלתם	past	le’echol
+past-achlu.mp3	אכלו	past	le’echol
+future-tochal.mp3	תאכל	future	le’echol
+future-tochli.mp3	תאכלי	future	le’echol
+future-yochal.mp3	יאכל	future	le’echol
+future-nochal.mp3	נאכל	future	le’echol
+future-tochlu.mp3	תאכלו	future	le’echol
+future-yochlu.mp3	יאכלו	future	le’echol
+complement-mashehu.mp3	משהו	complement	something
+complement-falafel.mp3	פלאפל	complement	falafel
+infinitive-lechakot.mp3	לחכות	infinitive	to wait
+present-mechake.mp3	מחכה	present	lechakot
+present-mechakim.mp3	מחכים	present	lechakot
+present-mechakot.mp3	מחכות	present	lechakot
+past-chikiti.mp3	חיכיתי	past	lechakot
+past-chikita.mp3	חיכית	past	lechakot
+past-chika.mp3	חיכה	past	lechakot
+past-chikta.mp3	חיכתה	past	lechakot
+past-chikinu.mp3	חיכינו	past	lechakot
+past-chikitem.mp3	חיכיתם	past	lechakot
+past-chiku.mp3	חיכו	past	lechakot
+future-achake.mp3	אחכה	future	lechakot
+future-techake.mp3	תחכה	future	lechakot
+future-techaki.mp3	תחכי	future	lechakot
+future-yechake.mp3	יחכה	future	lechakot
+future-nechake.mp3	נחכה	future	lechakot
+future-techaku.mp3	תחכו	future	lechakot
+future-yechaku.mp3	יחכו	future	lechakot
+complement-rega.mp3	רגע	complement	a moment
+complement-la-otobus.mp3	לאוטובוס	complement	for the bus
+infinitive-ledaber.mp3	לדבר	infinitive	to speak
+present-medaber.mp3	מדבר	present	ledaber
+present-medaberet.mp3	מדברת	present	ledaber
+present-medabrim.mp3	מדברים	present	ledaber
+present-medabrot.mp3	מדברות	present	ledaber
+past-dibarti.mp3	דיברתי	past	ledaber
+past-dibarta.mp3	דיברת	past	ledaber
+past-diber.mp3	דיבר	past	ledaber
+past-dibra.mp3	דיברה	past	ledaber
+past-dibarnu.mp3	דיברנו	past	ledaber
+past-dibartem.mp3	דיברתם	past	ledaber
+past-dibru.mp3	דיברו	past	ledaber
+future-adaber.mp3	אדבר	future	ledaber
+future-tedaber.mp3	תדבר	future	ledaber
+future-tedabri.mp3	תדברי	future	ledaber
+future-yedaber.mp3	ידבר	future	ledaber
+future-nedaber.mp3	נדבר	future	ledaber
+future-tedabru.mp3	תדברו	future	ledaber
+future-yedabru.mp3	ידברו	future	ledaber
+complement-ivrit.mp3	עברית	complement	Hebrew
+complement-im-habos.mp3	עם הבוס	complement	with the boss
+complement-le-at.mp3	לאט	complement	slowly
+infinitive-lehavin.mp3	להבין	infinitive	to understand
+present-mevin.mp3	מבין	present	lehavin
+present-mevina.mp3	מבינה	present	lehavin
+present-mevinim.mp3	מבינים	present	lehavin
+present-mevinot.mp3	מבינות	present	lehavin
+past-hevanti.mp3	הבנתי	past	lehavin
+past-hevanta.mp3	הבנת	past	lehavin
+past-hevin.mp3	הבין	past	lehavin
+past-hevina.mp3	הבינה	past	lehavin
+past-hevanu.mp3	הבנו	past	lehavin
+past-hevantem.mp3	הבנתם	past	lehavin
+past-hevinu.mp3	הבינו	past	lehavin
+future-avin.mp3	אבין	future	lehavin
+future-tavin.mp3	תבין	future	lehavin
+future-tavini.mp3	תביני	future	lehavin
+future-yavin.mp3	יבין	future	lehavin
+future-navin.mp3	נבין	future	lehavin
+future-tavinu.mp3	תבינו	future	lehavin
+future-yavinu.mp3	יבינו	future	lehavin
+complement-et-habaaya.mp3	את הבעיה	complement	the problem
+infinitive-lichtov.mp3	לכתוב	infinitive	to write
+present-kotev.mp3	כותב	present	lichtov
+present-kotevet.mp3	כותבת	present	lichtov
+present-kotvim.mp3	כותבים	present	lichtov
+present-kotvot.mp3	כותבות	present	lichtov
+past-katavti.mp3	כתבתי	past	lichtov
+past-katavta.mp3	כתבת	past	lichtov
+past-katav.mp3	כתב	past	lichtov
+past-katva.mp3	כתבה	past	lichtov
+past-katavnu.mp3	כתבנו	past	lichtov
+past-katavtem.mp3	כתבתם	past	lichtov
+past-katvu.mp3	כתבו	past	lichtov
+future-echtov.mp3	אכתוב	future	lichtov
+future-tichtov.mp3	תכתוב	future	lichtov
+future-tichtevi.mp3	תכתבי	future	lichtov
+future-yichtov.mp3	יכתוב	future	lichtov
+future-nichtov.mp3	נכתוב	future	lichtov
+future-tichtevu.mp3	תכתבו	future	lichtov
+future-yichtevu.mp3	יכתבו	future	lichtov
+complement-meyl.mp3	מייל	complement	an email
+complement-hodaa.mp3	הודעה	complement	a message
+infinitive-liknot.mp3	לקנות	infinitive	to buy
+present-kone.mp3	קונה	present	liknot
+present-konim.mp3	קונים	present	liknot
+present-konot.mp3	קונות	present	liknot
+past-kaniti.mp3	קניתי	past	liknot
+past-kanita.mp3	קנית	past	liknot
+past-kana.mp3	קנה	past	liknot
+past-kanta.mp3	קנתה	past	liknot
+past-kaninu.mp3	קנינו	past	liknot
+past-knitem.mp3	קניתם	past	liknot
+past-kanu.mp3	קנו	past	liknot
+future-ekne.mp3	אקנה	future	liknot
+future-tikne.mp3	תקנה	future	liknot
+future-tikni.mp3	תקני	future	liknot
+future-yikne.mp3	יקנה	future	liknot
+future-nikne.mp3	נקנה	future	liknot
+future-tiknu.mp3	תקנו	future	liknot
+future-yiknu.mp3	יקנו	future	liknot
+complement-kartis.mp3	כרטיס	complement	a ticket
+infinitive-likro.mp3	לקרוא	infinitive	to read
+present-kore.mp3	קורא	present	likro
+present-koret.mp3	קוראת	present	likro
+present-kor-im.mp3	קוראים	present	likro
+present-kor-ot.mp3	קוראות	present	likro
+past-karati.mp3	קראתי	past	likro
+past-karata.mp3	קראת	past	likro
+past-kara.mp3	קרא	past	likro
+past-kar-a.mp3	קראה	past	likro
+past-karanu.mp3	קראנו	past	likro
+past-kratem.mp3	קראתם	past	likro
+past-kar-u.mp3	קראו	past	likro
+future-ekra.mp3	אקרא	future	likro
+future-tikra.mp3	תקרא	future	likro
+future-tikre-i.mp3	תקראי	future	likro
+future-yikra.mp3	יקרא	future	likro
+future-nikra.mp3	נקרא	future	likro
+future-tikre-u.mp3	תקראו	future	likro
+future-yikre-u.mp3	יקראו	future	likro
+complement-sefer.mp3	ספר	complement	a book
+complement-iton.mp3	עיתון	complement	the newspaper
+infinitive-lilmod.mp3	ללמוד	infinitive	to study
+present-lomed.mp3	לומד	present	lilmod
+present-lomedet.mp3	לומדת	present	lilmod
+present-lomdim.mp3	לומדים	present	lilmod
+present-lomdot.mp3	לומדות	present	lilmod
+past-lamadti.mp3	למדתי	past	lilmod
+past-lamadta.mp3	למדת	past	lilmod
+past-lamad.mp3	למד	past	lilmod
+past-lamda.mp3	למדה	past	lilmod
+past-lamadnu.mp3	למדנו	past	lilmod
+past-lamadtem.mp3	למדתם	past	lilmod
+past-lamdu.mp3	למדו	past	lilmod
+future-elmad.mp3	אלמד	future	lilmod
+future-tilmad.mp3	תלמד	future	lilmod
+future-tilmedi.mp3	תלמדי	future	lilmod
+future-yilmad.mp3	ילמד	future	lilmod
+future-nilmad.mp3	נלמד	future	lilmod
+future-tilmedu.mp3	תלמדו	future	lilmod
+future-yilmedu.mp3	ילמדו	future	lilmod
+complement-lamivchan.mp3	למבחן	complement	for the exam
+infinitive-lir-ot.mp3	לראות	infinitive	to see
+present-ro-e.mp3	רואה	present	lir’ot
+present-ro-im.mp3	רואים	present	lir’ot
+present-ro-ot.mp3	רואות	present	lir’ot
+past-ra-iti.mp3	ראיתי	past	lir’ot
+past-ra-ita.mp3	ראית	past	lir’ot
+past-ra-a.mp3	ראה	past	lir’ot
+past-ra-ata.mp3	ראתה	past	lir’ot
+past-ra-inu.mp3	ראינו	past	lir’ot
+past-r-item.mp3	ראיתם	past	lir’ot
+past-ra-u.mp3	ראו	past	lir’ot
+future-er-e.mp3	אראה	future	lir’ot
+future-tir-e.mp3	תראה	future	lir’ot
+future-tir-i.mp3	תראי	future	lir’ot
+future-yir-e.mp3	יראה	future	lir’ot
+future-nir-e.mp3	נראה	future	lir’ot
+future-tir-u.mp3	תראו	future	lir’ot
+future-yir-u.mp3	יראו	future	lir’ot
+complement-seret.mp3	סרט	complement	a movie
+complement-et-hachaverim.mp3	את החברים	complement	the friends
+infinitive-lishon.mp3	לישון	infinitive	to sleep
+present-yashen.mp3	ישן	present	lishon
+present-yeshena.mp3	ישנה	present	lishon
+present-yeshenim.mp3	ישנים	present	lishon
+present-yeshenot.mp3	ישנות	present	lishon
+past-yashanti.mp3	ישנתי	past	lishon
+past-yashanta.mp3	ישנת	past	lishon
+past-yashanu.mp3	ישנו	past	lishon
+past-yashantem.mp3	ישנתם	past	lishon
+future-ishan.mp3	אישן	future	lishon
+future-tishan.mp3	תישן	future	lishon
+future-tishni.mp3	תישני	future	lishon
+future-yishan.mp3	יישן	future	lishon
+future-nishan.mp3	נישן	future	lishon
+future-tishnu.mp3	תישנו	future	lishon
+future-yishnu.mp3	יישנו	future	lishon
+complement-tov.mp3	טוב	complement	well
+complement-mukdam.mp3	מוקדם	complement	early
+infinitive-lishtot.mp3	לשתות	infinitive	to drink
+present-shote.mp3	שותה	present	lishtot
+present-shotim.mp3	שותים	present	lishtot
+present-shotot.mp3	שותות	present	lishtot
+past-shatiti.mp3	שתיתי	past	lishtot
+past-shatita.mp3	שתית	past	lishtot
+past-shata.mp3	שתה	past	lishtot
+past-shatta.mp3	שתתה	past	lishtot
+past-shatinu.mp3	שתינו	past	lishtot
+past-shtitem.mp3	שתיתם	past	lishtot
+past-shatu.mp3	שתו	past	lishtot
+future-eshte.mp3	אשתה	future	lishtot
+future-tishte.mp3	תשתה	future	lishtot
+future-tishti.mp3	תשתי	future	lishtot
+future-yishte.mp3	ישתה	future	lishtot
+future-nishte.mp3	נשתה	future	lishtot
+future-tishtu.mp3	תשתו	future	lishtot
+future-yishtu.mp3	ישתו	future	lishtot
+complement-mayim.mp3	מים	complement	water
+complement-kafe.mp3	קפה	complement	coffee
+complement-yayin.mp3	יין	complement	wine
+infinitive-lomar.mp3	לומר	infinitive	to say
+present-omer.mp3	אומר	present	lomar
+present-omeret.mp3	אומרת	present	lomar
+present-omrim.mp3	אומרים	present	lomar
+present-omrot.mp3	אומרות	present	lomar
+past-amarti.mp3	אמרתי	past	lomar
+past-amarta.mp3	אמרת	past	lomar
+past-amar.mp3	אמר	past	lomar
+past-amra.mp3	אמרה	past	lomar
+past-amarnu.mp3	אמרנו	past	lomar
+past-amartem.mp3	אמרתם	past	lomar
+past-amru.mp3	אמרו	past	lomar
+future-tomar.mp3	תאמר	future	lomar
+future-tomri.mp3	תאמרי	future	lomar
+future-yomar.mp3	יאמר	future	lomar
+future-nomar.mp3	נאמר	future	lomar
+future-tomru.mp3	תאמרו	future	lomar
+future-yomru.mp3	יאמרו	future	lomar
+complement-et-ha-emet.mp3	את האמת	complement	the truth
+fixed-phrase-ma-shlomcha.mp3	מה שלומך?	fixed-phrase	How are you? · to a man
+fixed-phrase-ma-nishma.mp3	מה נשמע?	fixed-phrase	How's it going?
+fixed-phrase-kor-im-li.mp3	קוראים לי…	fixed-phrase	My name is…
+fixed-phrase-na-im-me-od.mp3	נעים מאוד	fixed-phrase	Nice to meet you
+fixed-phrase-kama-ze-ole.mp3	כמה זה עולה?	fixed-phrase	How much is it?
+fixed-phrase-cheshbon-bevakasha.mp3	חשבון, בבקשה	fixed-phrase	The bill, please
+fixed-phrase-ata-yachol-la-azor-li.mp3	אתה יכול לעזור לי?	fixed-phrase	Can you help me?
+fixed-phrase-ani-lo-mevin.mp3	אני לא מבין	fixed-phrase	I don't understand · male
+fixed-phrase-ani-lo-mevina.mp3	אני לא מבינה	fixed-phrase	I don't understand · female
+fixed-phrase-le-at-yoter-bevakasha.mp3	לאט יותר, בבקשה	fixed-phrase	Slower, please
+fixed-phrase-eich-omrim.mp3	איך אומרים…?	fixed-phrase	How do you say…?
+fixed-phrase-ma-ze-omer.mp3	מה זה אומר?	fixed-phrase	What does that mean?
+fixed-phrase-eifo-hasherutim.mp3	איפה השירותים?	fixed-phrase	Where's the bathroom?
+fixed-phrase-slicha.mp3	סליחה	fixed-phrase	Excuse me / sorry
+fixed-phrase-bevakasha.mp3	בבקשה	fixed-phrase	Please / here you go
+fixed-phrase-toda-raba.mp3	תודה רבה	fixed-phrase	Thank you very much
+fixed-phrase-ein-be-ad-ma.mp3	אין בעד מה	fixed-phrase	You're welcome
+fixed-phrase-rega-echad.mp3	רגע אחד	fixed-phrase	One moment
+fixed-phrase-ein-be-aya.mp3	אין בעיה	fixed-phrase	No problem
