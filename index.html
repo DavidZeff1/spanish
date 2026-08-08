@@ -414,6 +414,35 @@ footer p{margin:0 0 .5rem; max-width:64ch;}
 }
 .theme-toggle:hover{border-color:var(--cobalt); color:var(--cobalt);}
 
+/* ---------- settings panel: a card on a desktop, a sheet on a phone ---------- */
+.gear{
+  display:grid; place-items:center; width:2.1rem; height:2.1rem; padding:0;
+  border:1px solid var(--rule); border-radius:8px; background:var(--surface);
+  color:var(--ink-soft); cursor:pointer; transition:border-color .15s, color .15s;
+}
+.gear:hover{border-color:var(--cobalt); color:var(--cobalt);}
+.gear svg{width:18px; height:18px; fill:currentColor;}
+
+.settings{
+  position:fixed; z-index:80; top:1rem; right:1rem;
+  width:min(330px, calc(100vw - 2rem));
+  display:none; flex-direction:column; gap:.6rem;
+  background:var(--surface); border:1px solid var(--rule); border-top:3px solid var(--cobalt);
+  border-radius:10px; box-shadow:var(--shadow-tile); padding:1rem;
+}
+body.sheet-open .settings{display:flex; animation:sheetIn .2s ease both;}
+@keyframes sheetIn{from{transform:translateY(-8px); opacity:0;} to{transform:none; opacity:1;}}
+.settings .sheet-grip{display:none;}
+.sheet-title{
+  margin:0; font-family:var(--f-mono); font-size:var(--step-xs); font-weight:600;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--cobalt);
+}
+.setting-row{display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:38px;}
+.setting-row .voicesel{max-width:62%;}
+.sheet-done{width:100%; margin-top:.2rem;}
+.sheet-scrim{position:fixed; inset:0; z-index:70; background:rgba(4,8,18,.45);}
+@media (prefers-reduced-motion:reduce){ body.sheet-open .settings{animation:none;} }
+
 /* ============================================================
    MOBILE APP SHELL
    Below 760px the page stops being a document and becomes an app:
@@ -536,6 +565,77 @@ footer p{margin:0 0 .5rem; max-width:64ch;}
   .gpop{max-width:calc(100vw - 20px);}
 }
 
+@media (max-width:760px){
+  /* ---------- the builder is a screen, not a document ----------
+     Fixed card and slot rail, one scrolling list. Everything else on the
+     page scrolls normally; only this screen pins its chrome. */
+  body[data-screen="builder"] #builder{
+    display:flex; flex-direction:column; padding:0;
+    position:fixed; left:0; right:0;
+    top:calc(var(--topbar-h) + env(safe-area-inset-top));
+    bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+  }
+  #builder .wrap{display:flex; flex-direction:column; height:100%; min-height:0; padding:.6rem .8rem 0;}
+  #builder h2, #builder .lede{display:none;}
+
+  .stage{position:static; padding:0; margin:0 0 .5rem; background:none;}
+  .tile{padding:.8rem .85rem .75rem; border-radius:14px; cursor:pointer;}
+  .sentence{font-size:clamp(1.25rem,5.8vw,1.8rem); padding-right:2.6rem;}
+  .sentence.rtl{padding-right:2.6rem;}
+  .gloss{margin-top:.45rem; padding-top:.45rem; font-size:.74rem;}
+  .translit{margin-top:.35rem; font-size:.74rem;}
+  .recipe{display:none;}                 /* the slot rail already names the parts */
+  .play{width:2.2rem; height:2.2rem; top:.7rem; right:.7rem; pointer-events:none;}
+
+  /* mode is a primary control; it gets the full width */
+  .controls{margin:0 0 .5rem; gap:.35rem;}
+  .controls .ctl-label{display:none;}
+  #modeSeg{width:100%;}
+  #modeSeg button{flex:1; padding:.5rem .2rem; font-size:.6rem; letter-spacing:.04em;}
+  #qwSeg{width:100%; overflow-x:auto; margin-top:.35rem;}
+  #qwSeg button{flex:0 0 auto; padding:.45rem .6rem;}
+
+  .slotseg{gap:4px; margin:0 0 .5rem;}
+  .slotseg button{padding:.38rem .42rem; min-height:44px; border-radius:10px; gap:0;}
+  .slotseg b{font-size:.53rem; letter-spacing:.06em;}
+  .slotseg em{font-size:.75rem;}
+
+  /* the one scrolling region */
+  .builder-scroll{flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; padding-bottom:.9rem;}
+  .note{margin:0 0 .55rem; font-size:.74rem; padding:.55rem .65rem; border-radius:0 8px 8px 0;}
+
+  /* options read as a list of cards rather than a boxed grid */
+  .rack{border:0; background:none; border-radius:0; gap:0;}
+  .rack .slot{background:none;}
+  .chips{padding:0; gap:5px; max-height:none; overflow:visible;}
+  .chip{
+    min-height:50px; padding:.6rem .75rem; border-radius:11px;
+    border:1px solid var(--rule); background:var(--surface);
+  }
+  .chip[aria-pressed="true"]{border-width:1.5px;}
+  .filter{margin:0 0 5px; width:100%; padding:.65rem .75rem; border-radius:10px; font-size:.8rem;}
+  .shuffle{width:100%; margin-top:.7rem; padding:.75rem; border-radius:11px;}
+
+  /* ---------- settings become a bottom sheet ---------- */
+  .settings{
+    top:auto; left:0; right:0; bottom:0; width:auto;
+    border:0; border-top:1px solid var(--rule); border-radius:16px 16px 0 0;
+    padding:.4rem 1rem calc(1rem + env(safe-area-inset-bottom));
+    box-shadow:0 -14px 44px -18px rgba(0,0,0,.7); gap:.55rem;
+  }
+  body.sheet-open .settings{animation:sheetUp .22s ease both;}
+  @keyframes sheetUp{from{transform:translateY(16px); opacity:.4;} to{transform:none; opacity:1;}}
+  .settings .sheet-grip{
+    display:block; width:36px; height:4px; border-radius:2px;
+    background:var(--rule); margin:.25rem auto .2rem;
+  }
+  .setting-row{min-height:46px;}
+  .sheet-done{padding:.75rem; border-radius:11px;}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){
+  .settings{transition:none;}
+}
+
 /* a tapped element must not keep its hover paint afterwards */
 @media (hover:none){
   .chip:hover{background:transparent; border-color:transparent;}
@@ -565,7 +665,9 @@ button, .chip, a{touch-action:manipulation;}
           <button type="button" role="tab" data-lang-btn="de" aria-selected="false">Deutsch</button>
           <button type="button" role="tab" data-lang-btn="he" aria-selected="false">עברית</button>
         </div>
-        <button class="theme-toggle" id="themeBtn" type="button">Theme</button>
+        <button class="gear" id="gearBtn" type="button" aria-label="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9.4 4a7.6 7.6 0 0 0-.14-1.4l2.05-1.6-2-3.46-2.42 1a7.6 7.6 0 0 0-2.42-1.4L16.1 2h-4l-.37 2.6a7.6 7.6 0 0 0-2.42 1.4l-2.42-1-2 3.46 2.05 1.6a7.7 7.7 0 0 0 0 2.8L2.89 14.4l2 3.46 2.42-1a7.6 7.6 0 0 0 2.42 1.4l.37 2.6h4l.37-2.6a7.6 7.6 0 0 0 2.42-1.4l2.42 1 2-3.46-2.05-1.6c.09-.46.14-.93.14-1.4z"/></svg>
+        </button>
       </div>
     </div>
     <h1 data-lang="es">Five slots, <span class="num" id="comboEs">48,600</span> sentences.</h1>
@@ -604,7 +706,6 @@ button, .chip, a{touch-action:manipulation;}
         <p class="translit" id="translitOut" hidden></p>
         <p class="gloss" id="glossOut">—</p>
         <div class="recipe" id="recipeOut"></div>
-        <div class="note" id="noteOut"></div>
       </div>
     </div>
 
@@ -617,11 +718,9 @@ button, .chip, a{touch-action:manipulation;}
       </div>
       <span class="ctl-label" id="qwLabel" hidden>Ask</span>
       <div class="seg" id="qwSeg" role="group" aria-label="Question word" hidden></div>
-      <span class="ctl-label">Sound</span>
-      <button class="btn" id="audioBtn" type="button" aria-pressed="true">On</button>
-      <span class="ctl-label" id="voiceLbl">Voice</span>
-      <select class="voicesel" id="voiceSel" aria-label="Speech voice"></select>
     </div>
+
+
     <p class="lede audiohelp" style="margin:.9rem 0 1.4rem; font-size:var(--step-sm);">
       Click any word to hear it, or the ▶ to hear the whole sentence. The <b>Voice</b> menu
       offers recorded native speakers for each language and your device's own voices; picking a
@@ -638,6 +737,9 @@ button, .chip, a{touch-action:manipulation;}
       <button type="button" role="tab" data-slot="verb" aria-selected="false"><b>Action</b><em id="segVerb">—</em></button>
       <button type="button" role="tab" data-slot="what" aria-selected="false"><b>What</b><em id="segWhat">—</em></button>
     </div>
+
+    <div class="builder-scroll" id="builderScroll">
+    <div class="note" id="noteOut"></div>
 
     <div class="rack" id="rack" data-slot="who">
       <div class="slot" data-hue="who">
@@ -660,6 +762,7 @@ button, .chip, a{touch-action:manipulation;}
     </div>
 
     <button class="shuffle" id="shuffleBtn" type="button">↻ Shuffle everything</button>
+    </div>
   </div>
 </section>
 
@@ -1164,6 +1267,25 @@ button, .chip, a{touch-action:manipulation;}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2z"/></svg>
     <span>Phrases</span></button>
 </nav>
+
+<div class="settings" id="settings">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <h3 class="sheet-title">Audio</h3>
+      <div class="setting-row">
+        <span class="ctl-label">Sound</span>
+        <button class="btn" id="audioBtn" type="button" aria-pressed="true">On</button>
+      </div>
+      <div class="setting-row">
+        <span class="ctl-label" id="voiceLbl">Voice</span>
+        <select class="voicesel" id="voiceSel" aria-label="Speech voice"></select>
+      </div>
+      <div class="setting-row theme-row">
+        <span class="ctl-label">Theme</span>
+        <button class="btn" id="themeBtn2" type="button">Switch</button>
+      </div>
+      <button class="btn sheet-done" id="sheetDone" type="button">Done</button>
+    </div>
+    <div class="sheet-scrim" id="sheetScrim" hidden></div>
 
 <footer>
   <div class="wrap">
@@ -3512,12 +3634,31 @@ window.addEventListener("resize", closePop);
 document.querySelectorAll(".deck, .lede, .pat h3, .pat p, summary, footer p")
   .forEach(function(el){ annotate(el); });
 
-$("themeBtn").addEventListener("click", function(){
+/* ---- the settings sheet ---- */
+function openSheet(open){
+  document.body.classList.toggle("sheet-open", open);
+  $("sheetScrim").hidden = !open;
+}
+$("gearBtn").addEventListener("click", function(){ openSheet(true); });
+$("sheetDone").addEventListener("click", function(){ openSheet(false); });
+$("sheetScrim").addEventListener("click", function(){ openSheet(false); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") openSheet(false); });
+
+/* ---- the whole card plays, not just the small button ---- */
+document.querySelector(".tile").addEventListener("click", function(e){
+  if(e.target.closest(".gterm")) return;          // glossary terms keep their own job
+  $("playBtn").click();
+});
+
+function toggleTheme(){
   const root = document.documentElement;
   const dark = root.getAttribute("data-theme") === "dark" ||
     (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
   root.setAttribute("data-theme", dark ? "light" : "dark");
-});
+}
+$("themeBtn2").addEventListener("click", toggleTheme);
+
+
 
 /* ---- offline shell, when served over http(s); a no-op from file:// or a host
        that does not ship sw.js ---- */
