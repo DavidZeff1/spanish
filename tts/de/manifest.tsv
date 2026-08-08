@@ -57,6 +57,7 @@ infinitive-wohnen.mp3	wohnen	infinitive	to live
 helper-habe.mp3	habe	helper	haben · I
 helper-hast.mp3	hast	helper	haben · you
 helper-hat.mp3	hat	helper	haben · he
+helper-haben.mp3	haben	helper	haben · we
 helper-habt.mp3	habt	helper	haben · you all
 helper-bin.mp3	bin	helper	sein · I
 helper-bist.mp3	bist	helper	sein · you
@@ -106,6 +107,7 @@ participle-angerufen.mp3	angerufen	participle	anrufen
 present-arbeite.mp3	arbeite	present	arbeiten · I
 present-arbeitest.mp3	arbeitest	present	arbeiten · you
 present-arbeitet.mp3	arbeitet	present	arbeiten · he
+present-arbeiten.mp3	arbeiten	present	arbeiten · we
 participle-gearbeitet.mp3	gearbeitet	participle	arbeiten
 present-stehe.mp3	stehe	present	aufstehen · I
 present-stehst.mp3	stehst	present	aufstehen · you
@@ -115,151 +117,198 @@ participle-aufgestanden.mp3	aufgestanden	participle	aufstehen
 present-bezahle.mp3	bezahle	present	bezahlen · I
 present-bezahlst.mp3	bezahlst	present	bezahlen · you
 present-bezahlt.mp3	bezahlt	present	bezahlen · he
+present-bezahlen.mp3	bezahlen	present	bezahlen · we
+participle-bezahlt.mp3	bezahlt	participle	bezahlen
 present-bleibe.mp3	bleibe	present	bleiben · I
 present-bleibst.mp3	bleibst	present	bleiben · you
 present-bleibt.mp3	bleibt	present	bleiben · he
+present-bleiben.mp3	bleiben	present	bleiben · we
 participle-geblieben.mp3	geblieben	participle	bleiben
 present-brauche.mp3	brauche	present	brauchen · I
 present-brauchst.mp3	brauchst	present	brauchen · you
 present-braucht.mp3	braucht	present	brauchen · he
+present-brauchen.mp3	brauchen	present	brauchen · we
 participle-gebraucht.mp3	gebraucht	participle	brauchen
 present-bringe.mp3	bringe	present	bringen · I
 present-bringst.mp3	bringst	present	bringen · you
 present-bringt.mp3	bringt	present	bringen · he
+present-bringen.mp3	bringen	present	bringen · we
 participle-gebracht.mp3	gebracht	participle	bringen
 present-denke.mp3	denke	present	denken · I
 present-denkst.mp3	denkst	present	denken · you
 present-denkt.mp3	denkt	present	denken · he
+present-denken.mp3	denken	present	denken · we
 participle-gedacht.mp3	gedacht	participle	denken
 present-kaufe.mp3	kaufe	present	einkaufen · I
 present-kaufst.mp3	kaufst	present	einkaufen · you
 present-kauft.mp3	kauft	present	einkaufen · he
+present-kaufen.mp3	kaufen	present	einkaufen · we
 participle-eingekauft.mp3	eingekauft	participle	einkaufen
 present-esse.mp3	esse	present	essen · I
 present-isst.mp3	isst	present	essen · you
+present-essen.mp3	essen	present	essen · we
 present-esst.mp3	esst	present	essen · you all
 participle-gegessen.mp3	gegessen	participle	essen
 present-fahre.mp3	fahre	present	fahren · I
 present-faehrst.mp3	fährst	present	fahren · you
 present-faehrt.mp3	fährt	present	fahren · he
+present-fahren.mp3	fahren	present	fahren · we
 present-fahrt.mp3	fahrt	present	fahren · you all
 participle-gefahren.mp3	gefahren	participle	fahren
 present-finde.mp3	finde	present	finden · I
 present-findest.mp3	findest	present	finden · you
 present-findet.mp3	findet	present	finden · he
+present-finden.mp3	finden	present	finden · we
 participle-gefunden.mp3	gefunden	participle	finden
 present-frage.mp3	frage	present	fragen · I
 present-fragst.mp3	fragst	present	fragen · you
 present-fragt.mp3	fragt	present	fragen · he
+present-fragen.mp3	fragen	present	fragen · we
 participle-gefragt.mp3	gefragt	participle	fragen
 present-gebe.mp3	gebe	present	geben · I
 present-gibst.mp3	gibst	present	geben · you
 present-gibt.mp3	gibt	present	geben · he
+present-geben.mp3	geben	present	geben · we
 present-gebt.mp3	gebt	present	geben · you all
 participle-gegeben.mp3	gegeben	participle	geben
 present-gehe.mp3	gehe	present	gehen · I
 present-gehst.mp3	gehst	present	gehen · you
 present-geht.mp3	geht	present	gehen · he
+present-gehen.mp3	gehen	present	gehen · we
 participle-gegangen.mp3	gegangen	participle	gehen
+present-habe.mp3	habe	present	haben · I
+present-hast.mp3	hast	present	haben · you
+present-hat.mp3	hat	present	haben · he
+present-haben.mp3	haben	present	haben · we
+present-habt.mp3	habt	present	haben · you all
 participle-gehabt.mp3	gehabt	participle	haben
 present-helfe.mp3	helfe	present	helfen · I
 present-hilfst.mp3	hilfst	present	helfen · you
 present-hilft.mp3	hilft	present	helfen · he
+present-helfen.mp3	helfen	present	helfen · we
 present-helft.mp3	helft	present	helfen · you all
 participle-geholfen.mp3	geholfen	participle	helfen
 present-hoere.mp3	höre	present	hören · I
 present-hoerst.mp3	hörst	present	hören · you
 present-hoert.mp3	hört	present	hören · he
+present-hoeren.mp3	hören	present	hören · we
 participle-gehoert.mp3	gehört	participle	hören
 participle-gekauft.mp3	gekauft	participle	kaufen
 present-komme.mp3	komme	present	kommen · I
 present-kommst.mp3	kommst	present	kommen · you
 present-kommt.mp3	kommt	present	kommen · he
+present-kommen.mp3	kommen	present	kommen · we
 participle-gekommen.mp3	gekommen	participle	kommen
 present-lerne.mp3	lerne	present	lernen · I
 present-lernst.mp3	lernst	present	lernen · you
 present-lernt.mp3	lernt	present	lernen · he
+present-lernen.mp3	lernen	present	lernen · we
 participle-gelernt.mp3	gelernt	participle	lernen
 present-lese.mp3	lese	present	lesen · I
 present-liest.mp3	liest	present	lesen · you
+present-lesen.mp3	lesen	present	lesen · we
 present-lest.mp3	lest	present	lesen · you all
 participle-gelesen.mp3	gelesen	participle	lesen
 present-mache.mp3	mache	present	machen · I
 present-machst.mp3	machst	present	machen · you
 present-macht.mp3	macht	present	machen · he
+present-machen.mp3	machen	present	machen · we
 participle-gemacht.mp3	gemacht	participle	machen
 participle-mitgekommen.mp3	mitgekommen	participle	mitkommen
 present-nehme.mp3	nehme	present	nehmen · I
 present-nimmst.mp3	nimmst	present	nehmen · you
 present-nimmt.mp3	nimmt	present	nehmen · he
+present-nehmen.mp3	nehmen	present	nehmen · we
 present-nehmt.mp3	nehmt	present	nehmen · you all
 participle-genommen.mp3	genommen	participle	nehmen
 present-oeffne.mp3	öffne	present	öffnen · I
 present-oeffnest.mp3	öffnest	present	öffnen · you
 present-oeffnet.mp3	öffnet	present	öffnen · he
+present-oeffnen.mp3	öffnen	present	öffnen · we
 participle-geoeffnet.mp3	geöffnet	participle	öffnen
 present-reise.mp3	reise	present	reisen · I
 present-reist.mp3	reist	present	reisen · you
+present-reisen.mp3	reisen	present	reisen · we
 participle-gereist.mp3	gereist	participle	reisen
 present-sage.mp3	sage	present	sagen · I
 present-sagst.mp3	sagst	present	sagen · you
 present-sagt.mp3	sagt	present	sagen · he
+present-sagen.mp3	sagen	present	sagen · we
 participle-gesagt.mp3	gesagt	participle	sagen
 present-schlafe.mp3	schlafe	present	schlafen · I
 present-schlaefst.mp3	schläfst	present	schlafen · you
 present-schlaeft.mp3	schläft	present	schlafen · he
+present-schlafen.mp3	schlafen	present	schlafen · we
 present-schlaft.mp3	schlaft	present	schlafen · you all
 participle-geschlafen.mp3	geschlafen	participle	schlafen
 present-schreibe.mp3	schreibe	present	schreiben · I
 present-schreibst.mp3	schreibst	present	schreiben · you
 present-schreibt.mp3	schreibt	present	schreiben · he
+present-schreiben.mp3	schreiben	present	schreiben · we
 participle-geschrieben.mp3	geschrieben	participle	schreiben
 present-sehe.mp3	sehe	present	sehen · I
 present-siehst.mp3	siehst	present	sehen · you
 present-sieht.mp3	sieht	present	sehen · he
+present-sehen.mp3	sehen	present	sehen · we
 present-seht.mp3	seht	present	sehen · you all
 participle-gesehen.mp3	gesehen	participle	sehen
+present-bin.mp3	bin	present	sein · I
+present-bist.mp3	bist	present	sein · you
+present-ist.mp3	ist	present	sein · he
+present-sind.mp3	sind	present	sein · we
+present-seid.mp3	seid	present	sein · you all
 participle-gewesen.mp3	gewesen	participle	sein
 present-spiele.mp3	spiele	present	spielen · I
 present-spielst.mp3	spielst	present	spielen · you
 present-spielt.mp3	spielt	present	spielen · he
+present-spielen.mp3	spielen	present	spielen · we
 participle-gespielt.mp3	gespielt	participle	spielen
 present-spreche.mp3	spreche	present	sprechen · I
 present-sprichst.mp3	sprichst	present	sprechen · you
 present-spricht.mp3	spricht	present	sprechen · he
+present-sprechen.mp3	sprechen	present	sprechen · we
 present-sprecht.mp3	sprecht	present	sprechen · you all
 participle-gesprochen.mp3	gesprochen	participle	sprechen
 present-suche.mp3	suche	present	suchen · I
 present-suchst.mp3	suchst	present	suchen · you
 present-sucht.mp3	sucht	present	suchen · he
+present-suchen.mp3	suchen	present	suchen · we
 participle-gesucht.mp3	gesucht	participle	suchen
 present-treffe.mp3	treffe	present	treffen · I
 present-triffst.mp3	triffst	present	treffen · you
 present-trifft.mp3	trifft	present	treffen · he
+present-treffen.mp3	treffen	present	treffen · we
 present-trefft.mp3	trefft	present	treffen · you all
 participle-getroffen.mp3	getroffen	participle	treffen
 present-trinke.mp3	trinke	present	trinken · I
 present-trinkst.mp3	trinkst	present	trinken · you
 present-trinkt.mp3	trinkt	present	trinken · he
+present-trinken.mp3	trinken	present	trinken · we
 participle-getrunken.mp3	getrunken	participle	trinken
 present-vergesse.mp3	vergesse	present	vergessen · I
 present-vergisst.mp3	vergisst	present	vergessen · you
+present-vergessen.mp3	vergessen	present	vergessen · we
 present-vergesst.mp3	vergesst	present	vergessen · you all
+participle-vergessen.mp3	vergessen	participle	vergessen
 present-verstehe.mp3	verstehe	present	verstehen · I
 present-verstehst.mp3	verstehst	present	verstehen · you
 present-versteht.mp3	versteht	present	verstehen · he
+present-verstehen.mp3	verstehen	present	verstehen · we
 participle-verstanden.mp3	verstanden	participle	verstehen
 present-warte.mp3	warte	present	warten · I
 present-wartest.mp3	wartest	present	warten · you
 present-wartet.mp3	wartet	present	warten · he
+present-warten.mp3	warten	present	warten · we
 participle-gewartet.mp3	gewartet	participle	warten
 present-weiss.mp3	weiß	present	wissen · I
 present-weisst.mp3	weißt	present	wissen · you
+present-wissen.mp3	wissen	present	wissen · we
 present-wisst.mp3	wisst	present	wissen · you all
 participle-gewusst.mp3	gewusst	participle	wissen
 present-wohne.mp3	wohne	present	wohnen · I
 present-wohnst.mp3	wohnst	present	wohnen · you
 present-wohnt.mp3	wohnt	present	wohnen · he
+present-wohnen.mp3	wohnen	present	wohnen · we
 participle-gewohnt.mp3	gewohnt	participle	wohnen
 complement-um-neun.mp3	um neun	complement	at nine
 complement-morgen.mp3	morgen	complement	tomorrow
@@ -369,3 +418,94 @@ fixed-phrase-entschuldigung.mp3	Entschuldigung.	fixed-phrase	Excuse me.
 fixed-phrase-kein-problem.mp3	Kein Problem.	fixed-phrase	No problem.
 complement-jetzt.mp3	jetzt	complement	now
 complement-gern.mp3	gern	complement	gladly
+connector-nicht.mp3	nicht	connector	not
+connector-an.mp3	an	connector	prefix
+connector-auf.mp3	auf	connector	prefix
+connector-ein.mp3	ein	connector	prefix
+connector-mit.mp3	mit	connector	prefix
+complement-nicht-um-neun.mp3	nicht um neun	complement	not at nine
+complement-morgen-nicht.mp3	morgen nicht	complement	not tomorrow
+complement-meine-mutter-nicht.mp3	meine Mutter nicht	complement	not my mother
+complement-spaeter-nicht.mp3	später nicht	complement	not later
+complement-nicht-viel.mp3	nicht viel	complement	not a lot
+complement-nicht-von-zu-hause.mp3	nicht von zu Hause	complement	not from home
+complement-heute-nicht.mp3	heute nicht	complement	not today
+complement-nicht-frueh.mp3	nicht früh	complement	not early
+complement-nicht-um-sieben.mp3	nicht um sieben	complement	not at seven
+complement-die-rechnung-nicht.mp3	die Rechnung nicht	complement	not the bill
+complement-nicht-mit-karte.mp3	nicht mit Karte	complement	not by card
+complement-nicht-bar.mp3	nicht bar	complement	not cash
+complement-nicht-zu-hause.mp3	nicht zu Hause	complement	not at home
+complement-nicht-hier.mp3	nicht hier	complement	not here
+complement-nicht-lange.mp3	nicht lange	complement	not long
+complement-keine-hilfe.mp3	keine Hilfe	complement	not help
+complement-nicht-mehr-zeit.mp3	nicht mehr Zeit	complement	not more time
+complement-keine-pause.mp3	keine Pause	complement	not a break
+complement-nichts.mp3	nichts	complement	not something
+complement-nicht-an-dich.mp3	nicht an dich	complement	not about you
+complement-nicht-dasselbe.mp3	nicht dasselbe	complement	not the same
+complement-nicht-im-supermarkt.mp3	nicht im Supermarkt	complement	not at the supermarket
+complement-keine-pizza.mp3	keine Pizza	complement	not pizza
+complement-nicht-nach-berlin.mp3	nicht nach Berlin	complement	not to Berlin
+complement-nicht-mit-dem-zug.mp3	nicht mit dem Zug	complement	not by train
+complement-meine-schluessel-nicht.mp3	meine Schlüssel nicht	complement	not my keys
+complement-die-adresse-nicht.mp3	die Adresse nicht	complement	not the address
+complement-keine-zeit.mp3	keine Zeit	complement	not time
+complement-den-kellner-nicht.mp3	den Kellner nicht	complement	not the waiter
+complement-kein-geschenk.mp3	kein Geschenk	complement	not a gift
+complement-keine-antwort.mp3	keine Antwort	complement	not an answer
+complement-nicht-nach-hause.mp3	nicht nach Hause	complement	not home
+complement-nicht-zur-arbeit.mp3	nicht zur Arbeit	complement	not to work
+complement-nicht-ins-kino.mp3	nicht ins Kino	complement	not to the movies
+complement-keinen-hunger.mp3	keinen Hunger	complement	not hunger
+complement-kein-problem.mp3	kein Problem	complement	not a problem
+complement-meinem-freund-nicht.mp3	meinem Freund nicht	complement	not my friend
+complement-nicht-beim-essen.mp3	nicht beim Essen	complement	not with dinner
+complement-keine-musik.mp3	keine Musik	complement	not music
+complement-kein-radio.mp3	kein Radio	complement	not the radio
+complement-kein-essen.mp3	kein Essen	complement	not food
+complement-kein-ticket.mp3	kein Ticket	complement	not a ticket
+complement-nicht-aus-berlin.mp3	nicht aus Berlin	complement	not from Berlin
+complement-nicht-zur-party.mp3	nicht zur Party	complement	not to the party
+complement-kein-deutsch.mp3	kein Deutsch	complement	not German
+complement-nicht-fuer-die-pruefung.mp3	nicht für die Prüfung	complement	not for the exam
+complement-kein-buch.mp3	kein Buch	complement	not a book
+complement-die-zeitung-nicht.mp3	die Zeitung nicht	complement	not the newspaper
+complement-die-karte-nicht.mp3	die Karte nicht	complement	not the menu
+complement-das-essen-nicht.mp3	das Essen nicht	complement	not dinner
+complement-keinen-sport.mp3	keinen Sport	complement	not exercise
+complement-keine-hausaufgaben.mp3	keine Hausaufgaben	complement	not homework
+complement-heute-abend-nicht.mp3	heute Abend nicht	complement	not tonight
+complement-kein-taxi.mp3	kein Taxi	complement	not a taxi
+complement-den-bus-nicht.mp3	den Bus nicht	complement	not the bus
+complement-keinen-urlaub.mp3	keinen Urlaub	complement	not vacation
+complement-das-fenster-nicht.mp3	das Fenster nicht	complement	not the window
+complement-die-tuer-nicht.mp3	die Tür nicht	complement	not the door
+complement-nicht-nach-deutschland.mp3	nicht nach Deutschland	complement	not to Germany
+complement-die-wahrheit-nicht.mp3	die Wahrheit nicht	complement	not the truth
+complement-nicht-gut.mp3	nicht gut	complement	not well
+complement-keine-acht-stunden.mp3	keine acht Stunden	complement	not eight hours
+complement-keine-e-mail.mp3	keine E-Mail	complement	not an email
+complement-keine-nachricht.mp3	keine Nachricht	complement	not a message
+complement-keinen-film.mp3	keinen Film	complement	not a movie
+complement-meine-freunde-nicht.mp3	meine Freunde nicht	complement	not my friends
+complement-das-problem-nicht.mp3	das Problem nicht	complement	not the problem
+complement-nicht-muede.mp3	nicht müde	complement	not tired
+complement-nicht-fertig.mp3	nicht fertig	complement	not ready
+complement-keinen-fussball.mp3	keinen Fußball	complement	not soccer
+complement-nicht-mit-den-kindern.mp3	nicht mit den Kindern	complement	not with the kids
+complement-nicht-mit-meinem-chef.mp3	nicht mit meinem Chef	complement	not with my boss
+complement-nicht-langsamer.mp3	nicht langsamer	complement	not more slowly
+complement-keine-arbeit.mp3	keine Arbeit	complement	not work
+complement-ihn-nicht.mp3	ihn nicht	complement	not him
+complement-kein-wasser.mp3	kein Wasser	complement	not water
+complement-keinen-kaffee.mp3	keinen Kaffee	complement	not a coffee
+complement-keinen-wein.mp3	keinen Wein	complement	not wine
+complement-den-termin-nicht.mp3	den Termin nicht	complement	not the appointment
+complement-nicht-alles.mp3	nicht alles	complement	not everything
+complement-die-frage-nicht.mp3	die Frage nicht	complement	not the question
+complement-keinen-moment.mp3	keinen Moment	complement	not a moment
+complement-nicht-auf-den-bus.mp3	nicht auf den Bus	complement	not for the bus
+complement-die-antwort-nicht.mp3	die Antwort nicht	complement	not the answer
+complement-nicht-in-berlin.mp3	nicht in Berlin	complement	not in Berlin
+complement-nicht-allein.mp3	nicht allein	complement	not alone

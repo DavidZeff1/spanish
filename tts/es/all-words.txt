@@ -116,6 +116,7 @@ abriste
 abre
 abrió
 abrimos
+abrimos
 abren
 abrieron
 abriendo
@@ -126,6 +127,7 @@ ayudas
 ayudaste
 ayuda
 ayudó
+ayudamos
 ayudamos
 ayudan
 ayudaron
@@ -150,6 +152,7 @@ buscaste
 busca
 buscó
 buscamos
+buscamos
 buscan
 buscaron
 buscando
@@ -160,6 +163,7 @@ cierras
 cerraste
 cierra
 cerró
+cerramos
 cerramos
 cierran
 cerraron
@@ -183,6 +187,7 @@ compras
 compraste
 compra
 compró
+compramos
 compramos
 compran
 compraron
@@ -231,6 +236,7 @@ dormiste
 duerme
 durmió
 dormimos
+dormimos
 duermen
 durmieron
 durmiendo
@@ -242,6 +248,7 @@ empezaste
 empieza
 empezó
 empezamos
+empezamos
 empiezan
 empezaron
 empezando
@@ -252,6 +259,7 @@ encuentras
 encontraste
 encuentra
 encontró
+encontramos
 encontramos
 encuentran
 encontraron
@@ -276,6 +284,7 @@ escribiste
 escribe
 escribió
 escribimos
+escribimos
 escriben
 escribieron
 escribiendo
@@ -286,6 +295,7 @@ escuchas
 escuchaste
 escucha
 escuchó
+escuchamos
 escuchamos
 escuchan
 escucharon
@@ -298,14 +308,20 @@ esperaste
 espera
 esperó
 esperamos
+esperamos
 esperan
 esperaron
 esperando
 esperado
+estoy
 estuve
+estás
 estuviste
+está
 estuvo
+estamos
 estuvimos
+están
 estuvieron
 estando
 estado
@@ -315,6 +331,7 @@ estudias
 estudiaste
 estudia
 estudió
+estudiamos
 estudiamos
 estudian
 estudiaron
@@ -326,6 +343,7 @@ hablas
 hablaste
 habla
 habló
+hablamos
 hablamos
 hablan
 hablaron
@@ -343,10 +361,15 @@ hacen
 hicieron
 haciendo
 hecho
+voy
 fui
+vas
 fuiste
+va
 fue
+vamos
 fuimos
+van
 fueron
 yendo
 ido
@@ -356,6 +379,7 @@ juegas
 jugaste
 juega
 jugó
+jugamos
 jugamos
 juegan
 jugaron
@@ -380,6 +404,7 @@ llegaste
 llega
 llegó
 llegamos
+llegamos
 llegan
 llegaron
 llegando
@@ -391,13 +416,20 @@ miraste
 mira
 miró
 miramos
+miramos
 miran
 miraron
 mirando
 mirado
+necesito
 necesité
+necesitas
 necesitaste
+necesita
 necesitó
+necesitamos
+necesitamos
+necesitan
 necesitaron
 necesitando
 necesitado
@@ -407,6 +439,7 @@ pagas
 pagaste
 paga
 pagó
+pagamos
 pagamos
 pagan
 pagaron
@@ -419,6 +452,7 @@ pediste
 pide
 pidió
 pedimos
+pedimos
 piden
 pidieron
 pidiendo
@@ -429,6 +463,7 @@ piensas
 pensaste
 piensa
 pensó
+pensamos
 pensamos
 piensan
 pensaron
@@ -446,10 +481,15 @@ ponen
 pusieron
 poniendo
 puesto
+quiero
 quise
+quieres
 quisiste
+quiere
 quiso
+queremos
 quisimos
+quieren
 quisieron
 queriendo
 querido
@@ -471,6 +511,7 @@ sales
 saliste
 sale
 salió
+salimos
 salimos
 salen
 salieron
@@ -502,6 +543,7 @@ terminaste
 termina
 terminó
 terminamos
+terminamos
 terminan
 terminaron
 terminando
@@ -512,6 +554,7 @@ tomas
 tomaste
 toma
 tomó
+tomamos
 tomamos
 toman
 tomaron
@@ -524,6 +567,7 @@ trabajaste
 trabaja
 trabajó
 trabajamos
+trabajamos
 trabajan
 trabajaron
 trabajando
@@ -534,6 +578,7 @@ usas
 usaste
 usa
 usó
+usamos
 usamos
 usan
 usaron
@@ -570,6 +615,7 @@ viajaste
 viaja
 viajó
 viajamos
+viajamos
 viajan
 viajaron
 viajando
@@ -580,6 +626,7 @@ vives
 viviste
 vive
 vivió
+vivimos
 vivimos
 viven
 vivieron
@@ -603,8 +650,10 @@ a mi amigo
 con la cena
 agua
 un café
+vino
 mis llaves
 un taxi
+trabajo
 algo
 en casa
 una ensalada
@@ -659,6 +708,7 @@ el menú
 tarde
 a las ocho
 la tele
+ayuda
 más tiempo
 un descanso
 la cuenta
@@ -717,3 +767,5 @@ Un momento.
 Con permiso.
 Perdón.
 ayer
+no
+a

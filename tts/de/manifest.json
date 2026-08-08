@@ -348,6 +348,12 @@
   "en": "haben · he"
  },
  {
+  "file": "helper-haben.mp3",
+  "es": "haben",
+  "cat": "helper",
+  "en": "haben · we"
+ },
+ {
   "file": "helper-habt.mp3",
   "es": "habt",
   "cat": "helper",
@@ -642,6 +648,12 @@
   "en": "arbeiten · he"
  },
  {
+  "file": "present-arbeiten.mp3",
+  "es": "arbeiten",
+  "cat": "present",
+  "en": "arbeiten · we"
+ },
+ {
   "file": "participle-gearbeitet.mp3",
   "es": "gearbeitet",
   "cat": "participle",
@@ -696,6 +708,18 @@
   "en": "bezahlen · he"
  },
  {
+  "file": "present-bezahlen.mp3",
+  "es": "bezahlen",
+  "cat": "present",
+  "en": "bezahlen · we"
+ },
+ {
+  "file": "participle-bezahlt.mp3",
+  "es": "bezahlt",
+  "cat": "participle",
+  "en": "bezahlen"
+ },
+ {
   "file": "present-bleibe.mp3",
   "es": "bleibe",
   "cat": "present",
@@ -712,6 +736,12 @@
   "es": "bleibt",
   "cat": "present",
   "en": "bleiben · he"
+ },
+ {
+  "file": "present-bleiben.mp3",
+  "es": "bleiben",
+  "cat": "present",
+  "en": "bleiben · we"
  },
  {
   "file": "participle-geblieben.mp3",
@@ -738,6 +768,12 @@
   "en": "brauchen · he"
  },
  {
+  "file": "present-brauchen.mp3",
+  "es": "brauchen",
+  "cat": "present",
+  "en": "brauchen · we"
+ },
+ {
   "file": "participle-gebraucht.mp3",
   "es": "gebraucht",
   "cat": "participle",
@@ -760,6 +796,12 @@
   "es": "bringt",
   "cat": "present",
   "en": "bringen · he"
+ },
+ {
+  "file": "present-bringen.mp3",
+  "es": "bringen",
+  "cat": "present",
+  "en": "bringen · we"
  },
  {
   "file": "participle-gebracht.mp3",
@@ -786,6 +828,12 @@
   "en": "denken · he"
  },
  {
+  "file": "present-denken.mp3",
+  "es": "denken",
+  "cat": "present",
+  "en": "denken · we"
+ },
+ {
   "file": "participle-gedacht.mp3",
   "es": "gedacht",
   "cat": "participle",
@@ -810,6 +858,12 @@
   "en": "einkaufen · he"
  },
  {
+  "file": "present-kaufen.mp3",
+  "es": "kaufen",
+  "cat": "present",
+  "en": "einkaufen · we"
+ },
+ {
   "file": "participle-eingekauft.mp3",
   "es": "eingekauft",
   "cat": "participle",
@@ -826,6 +880,12 @@
   "es": "isst",
   "cat": "present",
   "en": "essen · you"
+ },
+ {
+  "file": "present-essen.mp3",
+  "es": "essen",
+  "cat": "present",
+  "en": "essen · we"
  },
  {
   "file": "present-esst.mp3",
@@ -858,6 +918,12 @@
   "en": "fahren · he"
  },
  {
+  "file": "present-fahren.mp3",
+  "es": "fahren",
+  "cat": "present",
+  "en": "fahren · we"
+ },
+ {
   "file": "present-fahrt.mp3",
   "es": "fahrt",
   "cat": "present",
@@ -888,6 +954,12 @@
   "en": "finden · he"
  },
  {
+  "file": "present-finden.mp3",
+  "es": "finden",
+  "cat": "present",
+  "en": "finden · we"
+ },
+ {
   "file": "participle-gefunden.mp3",
   "es": "gefunden",
   "cat": "participle",
@@ -912,6 +984,12 @@
   "en": "fragen · he"
  },
  {
+  "file": "present-fragen.mp3",
+  "es": "fragen",
+  "cat": "present",
+  "en": "fragen · we"
+ },
+ {
   "file": "participle-gefragt.mp3",
   "es": "gefragt",
   "cat": "participle",
@@ -934,6 +1012,12 @@
   "es": "gibt",
   "cat": "present",
   "en": "geben · he"
+ },
+ {
+  "file": "present-geben.mp3",
+  "es": "geben",
+  "cat": "present",
+  "en": "geben · we"
  },
  {
   "file": "present-gebt.mp3",
@@ -966,10 +1050,46 @@
   "en": "gehen · he"
  },
  {
+  "file": "present-gehen.mp3",
+  "es": "gehen",
+  "cat": "present",
+  "en": "gehen · we"
+ },
+ {
   "file": "participle-gegangen.mp3",
   "es": "gegangen",
   "cat": "participle",
   "en": "gehen"
+ },
+ {
+  "file": "present-habe.mp3",
+  "es": "habe",
+  "cat": "present",
+  "en": "haben · I"
+ },
+ {
+  "file": "present-hast.mp3",
+  "es": "hast",
+  "cat": "present",
+  "en": "haben · you"
+ },
+ {
+  "file": "present-hat.mp3",
+  "es": "hat",
+  "cat": "present",
+  "en": "haben · he"
+ },
+ {
+  "file": "present-haben.mp3",
+  "es": "haben",
+  "cat": "present",
+  "en": "haben · we"
+ },
+ {
+  "file": "present-habt.mp3",
+  "es": "habt",
+  "cat": "present",
+  "en": "haben · you all"
  },
  {
   "file": "participle-gehabt.mp3",
@@ -994,6 +1114,12 @@
   "es": "hilft",
   "cat": "present",
   "en": "helfen · he"
+ },
+ {
+  "file": "present-helfen.mp3",
+  "es": "helfen",
+  "cat": "present",
+  "en": "helfen · we"
  },
  {
   "file": "present-helft.mp3",
@@ -1026,6 +1152,12 @@
   "en": "hören · he"
  },
  {
+  "file": "present-hoeren.mp3",
+  "es": "hören",
+  "cat": "present",
+  "en": "hören · we"
+ },
+ {
   "file": "participle-gehoert.mp3",
   "es": "gehört",
   "cat": "participle",
@@ -1056,6 +1188,12 @@
   "en": "kommen · he"
  },
  {
+  "file": "present-kommen.mp3",
+  "es": "kommen",
+  "cat": "present",
+  "en": "kommen · we"
+ },
+ {
   "file": "participle-gekommen.mp3",
   "es": "gekommen",
   "cat": "participle",
@@ -1080,6 +1218,12 @@
   "en": "lernen · he"
  },
  {
+  "file": "present-lernen.mp3",
+  "es": "lernen",
+  "cat": "present",
+  "en": "lernen · we"
+ },
+ {
   "file": "participle-gelernt.mp3",
   "es": "gelernt",
   "cat": "participle",
@@ -1096,6 +1240,12 @@
   "es": "liest",
   "cat": "present",
   "en": "lesen · you"
+ },
+ {
+  "file": "present-lesen.mp3",
+  "es": "lesen",
+  "cat": "present",
+  "en": "lesen · we"
  },
  {
   "file": "present-lest.mp3",
@@ -1128,6 +1278,12 @@
   "en": "machen · he"
  },
  {
+  "file": "present-machen.mp3",
+  "es": "machen",
+  "cat": "present",
+  "en": "machen · we"
+ },
+ {
   "file": "participle-gemacht.mp3",
   "es": "gemacht",
   "cat": "participle",
@@ -1156,6 +1312,12 @@
   "es": "nimmt",
   "cat": "present",
   "en": "nehmen · he"
+ },
+ {
+  "file": "present-nehmen.mp3",
+  "es": "nehmen",
+  "cat": "present",
+  "en": "nehmen · we"
  },
  {
   "file": "present-nehmt.mp3",
@@ -1188,6 +1350,12 @@
   "en": "öffnen · he"
  },
  {
+  "file": "present-oeffnen.mp3",
+  "es": "öffnen",
+  "cat": "present",
+  "en": "öffnen · we"
+ },
+ {
   "file": "participle-geoeffnet.mp3",
   "es": "geöffnet",
   "cat": "participle",
@@ -1204,6 +1372,12 @@
   "es": "reist",
   "cat": "present",
   "en": "reisen · you"
+ },
+ {
+  "file": "present-reisen.mp3",
+  "es": "reisen",
+  "cat": "present",
+  "en": "reisen · we"
  },
  {
   "file": "participle-gereist.mp3",
@@ -1230,6 +1404,12 @@
   "en": "sagen · he"
  },
  {
+  "file": "present-sagen.mp3",
+  "es": "sagen",
+  "cat": "present",
+  "en": "sagen · we"
+ },
+ {
   "file": "participle-gesagt.mp3",
   "es": "gesagt",
   "cat": "participle",
@@ -1252,6 +1432,12 @@
   "es": "schläft",
   "cat": "present",
   "en": "schlafen · he"
+ },
+ {
+  "file": "present-schlafen.mp3",
+  "es": "schlafen",
+  "cat": "present",
+  "en": "schlafen · we"
  },
  {
   "file": "present-schlaft.mp3",
@@ -1284,6 +1470,12 @@
   "en": "schreiben · he"
  },
  {
+  "file": "present-schreiben.mp3",
+  "es": "schreiben",
+  "cat": "present",
+  "en": "schreiben · we"
+ },
+ {
   "file": "participle-geschrieben.mp3",
   "es": "geschrieben",
   "cat": "participle",
@@ -1308,6 +1500,12 @@
   "en": "sehen · he"
  },
  {
+  "file": "present-sehen.mp3",
+  "es": "sehen",
+  "cat": "present",
+  "en": "sehen · we"
+ },
+ {
   "file": "present-seht.mp3",
   "es": "seht",
   "cat": "present",
@@ -1318,6 +1516,36 @@
   "es": "gesehen",
   "cat": "participle",
   "en": "sehen"
+ },
+ {
+  "file": "present-bin.mp3",
+  "es": "bin",
+  "cat": "present",
+  "en": "sein · I"
+ },
+ {
+  "file": "present-bist.mp3",
+  "es": "bist",
+  "cat": "present",
+  "en": "sein · you"
+ },
+ {
+  "file": "present-ist.mp3",
+  "es": "ist",
+  "cat": "present",
+  "en": "sein · he"
+ },
+ {
+  "file": "present-sind.mp3",
+  "es": "sind",
+  "cat": "present",
+  "en": "sein · we"
+ },
+ {
+  "file": "present-seid.mp3",
+  "es": "seid",
+  "cat": "present",
+  "en": "sein · you all"
  },
  {
   "file": "participle-gewesen.mp3",
@@ -1344,6 +1572,12 @@
   "en": "spielen · he"
  },
  {
+  "file": "present-spielen.mp3",
+  "es": "spielen",
+  "cat": "present",
+  "en": "spielen · we"
+ },
+ {
   "file": "participle-gespielt.mp3",
   "es": "gespielt",
   "cat": "participle",
@@ -1366,6 +1600,12 @@
   "es": "spricht",
   "cat": "present",
   "en": "sprechen · he"
+ },
+ {
+  "file": "present-sprechen.mp3",
+  "es": "sprechen",
+  "cat": "present",
+  "en": "sprechen · we"
  },
  {
   "file": "present-sprecht.mp3",
@@ -1398,6 +1638,12 @@
   "en": "suchen · he"
  },
  {
+  "file": "present-suchen.mp3",
+  "es": "suchen",
+  "cat": "present",
+  "en": "suchen · we"
+ },
+ {
   "file": "participle-gesucht.mp3",
   "es": "gesucht",
   "cat": "participle",
@@ -1420,6 +1666,12 @@
   "es": "trifft",
   "cat": "present",
   "en": "treffen · he"
+ },
+ {
+  "file": "present-treffen.mp3",
+  "es": "treffen",
+  "cat": "present",
+  "en": "treffen · we"
  },
  {
   "file": "present-trefft.mp3",
@@ -1452,6 +1704,12 @@
   "en": "trinken · he"
  },
  {
+  "file": "present-trinken.mp3",
+  "es": "trinken",
+  "cat": "present",
+  "en": "trinken · we"
+ },
+ {
   "file": "participle-getrunken.mp3",
   "es": "getrunken",
   "cat": "participle",
@@ -1470,10 +1728,22 @@
   "en": "vergessen · you"
  },
  {
+  "file": "present-vergessen.mp3",
+  "es": "vergessen",
+  "cat": "present",
+  "en": "vergessen · we"
+ },
+ {
   "file": "present-vergesst.mp3",
   "es": "vergesst",
   "cat": "present",
   "en": "vergessen · you all"
+ },
+ {
+  "file": "participle-vergessen.mp3",
+  "es": "vergessen",
+  "cat": "participle",
+  "en": "vergessen"
  },
  {
   "file": "present-verstehe.mp3",
@@ -1492,6 +1762,12 @@
   "es": "versteht",
   "cat": "present",
   "en": "verstehen · he"
+ },
+ {
+  "file": "present-verstehen.mp3",
+  "es": "verstehen",
+  "cat": "present",
+  "en": "verstehen · we"
  },
  {
   "file": "participle-verstanden.mp3",
@@ -1518,6 +1794,12 @@
   "en": "warten · he"
  },
  {
+  "file": "present-warten.mp3",
+  "es": "warten",
+  "cat": "present",
+  "en": "warten · we"
+ },
+ {
   "file": "participle-gewartet.mp3",
   "es": "gewartet",
   "cat": "participle",
@@ -1534,6 +1816,12 @@
   "es": "weißt",
   "cat": "present",
   "en": "wissen · you"
+ },
+ {
+  "file": "present-wissen.mp3",
+  "es": "wissen",
+  "cat": "present",
+  "en": "wissen · we"
  },
  {
   "file": "present-wisst.mp3",
@@ -1564,6 +1852,12 @@
   "es": "wohnt",
   "cat": "present",
   "en": "wohnen · he"
+ },
+ {
+  "file": "present-wohnen.mp3",
+  "es": "wohnen",
+  "cat": "present",
+  "en": "wohnen · we"
  },
  {
   "file": "participle-gewohnt.mp3",
@@ -2218,5 +2512,551 @@
   "es": "gern",
   "cat": "complement",
   "en": "gladly"
+ },
+ {
+  "file": "connector-nicht.mp3",
+  "es": "nicht",
+  "cat": "connector",
+  "en": "not"
+ },
+ {
+  "file": "connector-an.mp3",
+  "es": "an",
+  "cat": "connector",
+  "en": "prefix"
+ },
+ {
+  "file": "connector-auf.mp3",
+  "es": "auf",
+  "cat": "connector",
+  "en": "prefix"
+ },
+ {
+  "file": "connector-ein.mp3",
+  "es": "ein",
+  "cat": "connector",
+  "en": "prefix"
+ },
+ {
+  "file": "connector-mit.mp3",
+  "es": "mit",
+  "cat": "connector",
+  "en": "prefix"
+ },
+ {
+  "file": "complement-nicht-um-neun.mp3",
+  "es": "nicht um neun",
+  "cat": "complement",
+  "en": "not at nine"
+ },
+ {
+  "file": "complement-morgen-nicht.mp3",
+  "es": "morgen nicht",
+  "cat": "complement",
+  "en": "not tomorrow"
+ },
+ {
+  "file": "complement-meine-mutter-nicht.mp3",
+  "es": "meine Mutter nicht",
+  "cat": "complement",
+  "en": "not my mother"
+ },
+ {
+  "file": "complement-spaeter-nicht.mp3",
+  "es": "später nicht",
+  "cat": "complement",
+  "en": "not later"
+ },
+ {
+  "file": "complement-nicht-viel.mp3",
+  "es": "nicht viel",
+  "cat": "complement",
+  "en": "not a lot"
+ },
+ {
+  "file": "complement-nicht-von-zu-hause.mp3",
+  "es": "nicht von zu Hause",
+  "cat": "complement",
+  "en": "not from home"
+ },
+ {
+  "file": "complement-heute-nicht.mp3",
+  "es": "heute nicht",
+  "cat": "complement",
+  "en": "not today"
+ },
+ {
+  "file": "complement-nicht-frueh.mp3",
+  "es": "nicht früh",
+  "cat": "complement",
+  "en": "not early"
+ },
+ {
+  "file": "complement-nicht-um-sieben.mp3",
+  "es": "nicht um sieben",
+  "cat": "complement",
+  "en": "not at seven"
+ },
+ {
+  "file": "complement-die-rechnung-nicht.mp3",
+  "es": "die Rechnung nicht",
+  "cat": "complement",
+  "en": "not the bill"
+ },
+ {
+  "file": "complement-nicht-mit-karte.mp3",
+  "es": "nicht mit Karte",
+  "cat": "complement",
+  "en": "not by card"
+ },
+ {
+  "file": "complement-nicht-bar.mp3",
+  "es": "nicht bar",
+  "cat": "complement",
+  "en": "not cash"
+ },
+ {
+  "file": "complement-nicht-zu-hause.mp3",
+  "es": "nicht zu Hause",
+  "cat": "complement",
+  "en": "not at home"
+ },
+ {
+  "file": "complement-nicht-hier.mp3",
+  "es": "nicht hier",
+  "cat": "complement",
+  "en": "not here"
+ },
+ {
+  "file": "complement-nicht-lange.mp3",
+  "es": "nicht lange",
+  "cat": "complement",
+  "en": "not long"
+ },
+ {
+  "file": "complement-keine-hilfe.mp3",
+  "es": "keine Hilfe",
+  "cat": "complement",
+  "en": "not help"
+ },
+ {
+  "file": "complement-nicht-mehr-zeit.mp3",
+  "es": "nicht mehr Zeit",
+  "cat": "complement",
+  "en": "not more time"
+ },
+ {
+  "file": "complement-keine-pause.mp3",
+  "es": "keine Pause",
+  "cat": "complement",
+  "en": "not a break"
+ },
+ {
+  "file": "complement-nichts.mp3",
+  "es": "nichts",
+  "cat": "complement",
+  "en": "not something"
+ },
+ {
+  "file": "complement-nicht-an-dich.mp3",
+  "es": "nicht an dich",
+  "cat": "complement",
+  "en": "not about you"
+ },
+ {
+  "file": "complement-nicht-dasselbe.mp3",
+  "es": "nicht dasselbe",
+  "cat": "complement",
+  "en": "not the same"
+ },
+ {
+  "file": "complement-nicht-im-supermarkt.mp3",
+  "es": "nicht im Supermarkt",
+  "cat": "complement",
+  "en": "not at the supermarket"
+ },
+ {
+  "file": "complement-keine-pizza.mp3",
+  "es": "keine Pizza",
+  "cat": "complement",
+  "en": "not pizza"
+ },
+ {
+  "file": "complement-nicht-nach-berlin.mp3",
+  "es": "nicht nach Berlin",
+  "cat": "complement",
+  "en": "not to Berlin"
+ },
+ {
+  "file": "complement-nicht-mit-dem-zug.mp3",
+  "es": "nicht mit dem Zug",
+  "cat": "complement",
+  "en": "not by train"
+ },
+ {
+  "file": "complement-meine-schluessel-nicht.mp3",
+  "es": "meine Schlüssel nicht",
+  "cat": "complement",
+  "en": "not my keys"
+ },
+ {
+  "file": "complement-die-adresse-nicht.mp3",
+  "es": "die Adresse nicht",
+  "cat": "complement",
+  "en": "not the address"
+ },
+ {
+  "file": "complement-keine-zeit.mp3",
+  "es": "keine Zeit",
+  "cat": "complement",
+  "en": "not time"
+ },
+ {
+  "file": "complement-den-kellner-nicht.mp3",
+  "es": "den Kellner nicht",
+  "cat": "complement",
+  "en": "not the waiter"
+ },
+ {
+  "file": "complement-kein-geschenk.mp3",
+  "es": "kein Geschenk",
+  "cat": "complement",
+  "en": "not a gift"
+ },
+ {
+  "file": "complement-keine-antwort.mp3",
+  "es": "keine Antwort",
+  "cat": "complement",
+  "en": "not an answer"
+ },
+ {
+  "file": "complement-nicht-nach-hause.mp3",
+  "es": "nicht nach Hause",
+  "cat": "complement",
+  "en": "not home"
+ },
+ {
+  "file": "complement-nicht-zur-arbeit.mp3",
+  "es": "nicht zur Arbeit",
+  "cat": "complement",
+  "en": "not to work"
+ },
+ {
+  "file": "complement-nicht-ins-kino.mp3",
+  "es": "nicht ins Kino",
+  "cat": "complement",
+  "en": "not to the movies"
+ },
+ {
+  "file": "complement-keinen-hunger.mp3",
+  "es": "keinen Hunger",
+  "cat": "complement",
+  "en": "not hunger"
+ },
+ {
+  "file": "complement-kein-problem.mp3",
+  "es": "kein Problem",
+  "cat": "complement",
+  "en": "not a problem"
+ },
+ {
+  "file": "complement-meinem-freund-nicht.mp3",
+  "es": "meinem Freund nicht",
+  "cat": "complement",
+  "en": "not my friend"
+ },
+ {
+  "file": "complement-nicht-beim-essen.mp3",
+  "es": "nicht beim Essen",
+  "cat": "complement",
+  "en": "not with dinner"
+ },
+ {
+  "file": "complement-keine-musik.mp3",
+  "es": "keine Musik",
+  "cat": "complement",
+  "en": "not music"
+ },
+ {
+  "file": "complement-kein-radio.mp3",
+  "es": "kein Radio",
+  "cat": "complement",
+  "en": "not the radio"
+ },
+ {
+  "file": "complement-kein-essen.mp3",
+  "es": "kein Essen",
+  "cat": "complement",
+  "en": "not food"
+ },
+ {
+  "file": "complement-kein-ticket.mp3",
+  "es": "kein Ticket",
+  "cat": "complement",
+  "en": "not a ticket"
+ },
+ {
+  "file": "complement-nicht-aus-berlin.mp3",
+  "es": "nicht aus Berlin",
+  "cat": "complement",
+  "en": "not from Berlin"
+ },
+ {
+  "file": "complement-nicht-zur-party.mp3",
+  "es": "nicht zur Party",
+  "cat": "complement",
+  "en": "not to the party"
+ },
+ {
+  "file": "complement-kein-deutsch.mp3",
+  "es": "kein Deutsch",
+  "cat": "complement",
+  "en": "not German"
+ },
+ {
+  "file": "complement-nicht-fuer-die-pruefung.mp3",
+  "es": "nicht für die Prüfung",
+  "cat": "complement",
+  "en": "not for the exam"
+ },
+ {
+  "file": "complement-kein-buch.mp3",
+  "es": "kein Buch",
+  "cat": "complement",
+  "en": "not a book"
+ },
+ {
+  "file": "complement-die-zeitung-nicht.mp3",
+  "es": "die Zeitung nicht",
+  "cat": "complement",
+  "en": "not the newspaper"
+ },
+ {
+  "file": "complement-die-karte-nicht.mp3",
+  "es": "die Karte nicht",
+  "cat": "complement",
+  "en": "not the menu"
+ },
+ {
+  "file": "complement-das-essen-nicht.mp3",
+  "es": "das Essen nicht",
+  "cat": "complement",
+  "en": "not dinner"
+ },
+ {
+  "file": "complement-keinen-sport.mp3",
+  "es": "keinen Sport",
+  "cat": "complement",
+  "en": "not exercise"
+ },
+ {
+  "file": "complement-keine-hausaufgaben.mp3",
+  "es": "keine Hausaufgaben",
+  "cat": "complement",
+  "en": "not homework"
+ },
+ {
+  "file": "complement-heute-abend-nicht.mp3",
+  "es": "heute Abend nicht",
+  "cat": "complement",
+  "en": "not tonight"
+ },
+ {
+  "file": "complement-kein-taxi.mp3",
+  "es": "kein Taxi",
+  "cat": "complement",
+  "en": "not a taxi"
+ },
+ {
+  "file": "complement-den-bus-nicht.mp3",
+  "es": "den Bus nicht",
+  "cat": "complement",
+  "en": "not the bus"
+ },
+ {
+  "file": "complement-keinen-urlaub.mp3",
+  "es": "keinen Urlaub",
+  "cat": "complement",
+  "en": "not vacation"
+ },
+ {
+  "file": "complement-das-fenster-nicht.mp3",
+  "es": "das Fenster nicht",
+  "cat": "complement",
+  "en": "not the window"
+ },
+ {
+  "file": "complement-die-tuer-nicht.mp3",
+  "es": "die Tür nicht",
+  "cat": "complement",
+  "en": "not the door"
+ },
+ {
+  "file": "complement-nicht-nach-deutschland.mp3",
+  "es": "nicht nach Deutschland",
+  "cat": "complement",
+  "en": "not to Germany"
+ },
+ {
+  "file": "complement-die-wahrheit-nicht.mp3",
+  "es": "die Wahrheit nicht",
+  "cat": "complement",
+  "en": "not the truth"
+ },
+ {
+  "file": "complement-nicht-gut.mp3",
+  "es": "nicht gut",
+  "cat": "complement",
+  "en": "not well"
+ },
+ {
+  "file": "complement-keine-acht-stunden.mp3",
+  "es": "keine acht Stunden",
+  "cat": "complement",
+  "en": "not eight hours"
+ },
+ {
+  "file": "complement-keine-e-mail.mp3",
+  "es": "keine E-Mail",
+  "cat": "complement",
+  "en": "not an email"
+ },
+ {
+  "file": "complement-keine-nachricht.mp3",
+  "es": "keine Nachricht",
+  "cat": "complement",
+  "en": "not a message"
+ },
+ {
+  "file": "complement-keinen-film.mp3",
+  "es": "keinen Film",
+  "cat": "complement",
+  "en": "not a movie"
+ },
+ {
+  "file": "complement-meine-freunde-nicht.mp3",
+  "es": "meine Freunde nicht",
+  "cat": "complement",
+  "en": "not my friends"
+ },
+ {
+  "file": "complement-das-problem-nicht.mp3",
+  "es": "das Problem nicht",
+  "cat": "complement",
+  "en": "not the problem"
+ },
+ {
+  "file": "complement-nicht-muede.mp3",
+  "es": "nicht müde",
+  "cat": "complement",
+  "en": "not tired"
+ },
+ {
+  "file": "complement-nicht-fertig.mp3",
+  "es": "nicht fertig",
+  "cat": "complement",
+  "en": "not ready"
+ },
+ {
+  "file": "complement-keinen-fussball.mp3",
+  "es": "keinen Fußball",
+  "cat": "complement",
+  "en": "not soccer"
+ },
+ {
+  "file": "complement-nicht-mit-den-kindern.mp3",
+  "es": "nicht mit den Kindern",
+  "cat": "complement",
+  "en": "not with the kids"
+ },
+ {
+  "file": "complement-nicht-mit-meinem-chef.mp3",
+  "es": "nicht mit meinem Chef",
+  "cat": "complement",
+  "en": "not with my boss"
+ },
+ {
+  "file": "complement-nicht-langsamer.mp3",
+  "es": "nicht langsamer",
+  "cat": "complement",
+  "en": "not more slowly"
+ },
+ {
+  "file": "complement-keine-arbeit.mp3",
+  "es": "keine Arbeit",
+  "cat": "complement",
+  "en": "not work"
+ },
+ {
+  "file": "complement-ihn-nicht.mp3",
+  "es": "ihn nicht",
+  "cat": "complement",
+  "en": "not him"
+ },
+ {
+  "file": "complement-kein-wasser.mp3",
+  "es": "kein Wasser",
+  "cat": "complement",
+  "en": "not water"
+ },
+ {
+  "file": "complement-keinen-kaffee.mp3",
+  "es": "keinen Kaffee",
+  "cat": "complement",
+  "en": "not a coffee"
+ },
+ {
+  "file": "complement-keinen-wein.mp3",
+  "es": "keinen Wein",
+  "cat": "complement",
+  "en": "not wine"
+ },
+ {
+  "file": "complement-den-termin-nicht.mp3",
+  "es": "den Termin nicht",
+  "cat": "complement",
+  "en": "not the appointment"
+ },
+ {
+  "file": "complement-nicht-alles.mp3",
+  "es": "nicht alles",
+  "cat": "complement",
+  "en": "not everything"
+ },
+ {
+  "file": "complement-die-frage-nicht.mp3",
+  "es": "die Frage nicht",
+  "cat": "complement",
+  "en": "not the question"
+ },
+ {
+  "file": "complement-keinen-moment.mp3",
+  "es": "keinen Moment",
+  "cat": "complement",
+  "en": "not a moment"
+ },
+ {
+  "file": "complement-nicht-auf-den-bus.mp3",
+  "es": "nicht auf den Bus",
+  "cat": "complement",
+  "en": "not for the bus"
+ },
+ {
+  "file": "complement-die-antwort-nicht.mp3",
+  "es": "die Antwort nicht",
+  "cat": "complement",
+  "en": "not the answer"
+ },
+ {
+  "file": "complement-nicht-in-berlin.mp3",
+  "es": "nicht in Berlin",
+  "cat": "complement",
+  "en": "not in Berlin"
+ },
+ {
+  "file": "complement-nicht-allein.mp3",
+  "es": "nicht allein",
+  "cat": "complement",
+  "en": "not alone"
  }
 ]

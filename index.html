@@ -1473,27 +1473,34 @@ function assemble(st){
   const useComp = comp && !(asking && qw.id);
 
   // ---- Spanish verb complex ----
-  let core, recipe;
+  let core, recipe, vparts;
   if(f.id === "pres"){
     core = conjugate(v, "pres", p);
     recipe = [["verb", core]];
+    vparts = [{t:core, c:"present"}];
   } else if(f.id === "pret"){
     core = conjugate(v, "pret", p);
     recipe = [["verb", core]];
+    vparts = [{t:core, c:"preterite"}];
   } else if(f.id === "prog"){
     core = AUX.estar[p] + " " + gerundOf(v);
     recipe = [["aux", AUX.estar[p]], ["verb", gerundOf(v)]];
+    vparts = [{t:AUX.estar[p], c:"helper"}, {t:gerundOf(v), c:"gerund"}];
   } else if(f.id === "perf"){
     core = AUX.haber[p] + " " + participleOf(v);
     recipe = [["aux", AUX.haber[p]], ["verb", participleOf(v)]];
+    vparts = [{t:AUX.haber[p], c:"helper"}, {t:participleOf(v), c:"participle"}];
   } else if(f.id === "fut"){
     core = AUX.ir[p] + " a " + v.inf;
     recipe = [["aux", AUX.ir[p] + " a"], ["verb", v.inf]];
+    // "a" is its own tiny recording; splitting keeps every piece playable
+    vparts = [{t:AUX.ir[p], c:"helper"}, {t:"a", c:"connector"}, {t:v.inf, c:"infinitive"}];
   } else {
     const key = {want:"querer", can:"poder", must:"tenerque", need:"necesitar",
                  like:"gustar", just:"acabar", should:"deber"}[f.id];
     core = AUX[key][p] + " " + v.inf;
     recipe = [["aux", AUX[key][p]], ["verb", v.inf]];
+    vparts = [{t:AUX[key][p], c:"helper"}, {t:v.inf, c:"infinitive"}];
   }
 
   const negated = st.mode === "neg";
@@ -1501,6 +1508,15 @@ function assemble(st){
 
   // gustar is the one frame where the standalone pronoun isn't the subject form
   const pron = f.id === "like" ? PREP[p] : P.es;
+
+  // the same sentence as a list of recordable segments, so ▶ can stay in the
+  // chosen voice instead of handing off to the device
+  const parts = [];
+  if(!asking) parts.push({t:pron, c:"pronoun"});
+  if(asking && qw.id) parts.push({t:qw.es.replace(/[¿…?]/g,""), c:"question-word"});
+  if(negated) parts.push({t:"no", c:"connector"});
+  vparts.forEach(function(x){ parts.push(x); });
+  if(useComp) parts.push({t:comp[0], c:"complement"});
 
   // ---- Spanish sentence ----
   let esHTML, esPlain;
@@ -1561,7 +1577,7 @@ function assemble(st){
             "so you need the prepositional pronoun.";
   }
 
-  return {esHTML:esHTML, esPlain:esPlain, en:en, pieces:pieces, note:note, recipeText:f.recipe};
+  return {esHTML:esHTML, esPlain:esPlain, en:en, pieces:pieces, parts:parts, note:note, recipeText:f.recipe};
 }
 
 function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -1826,16 +1842,16 @@ function assembleDE(st){
   const useComp = comp && !(asking && qw.id);
 
   // ---- the bracket: what sits at position 2, and what waits at the end ----
-  let v2, fin = "";
+  let v2, fin = "", v2cat, fincat;
   if(f.id === "pres" || f.id === "like"){
-    v2 = dePres(v, p);
-    if(v.sep) fin = v.sep;                 // prefix flies to the end
+    v2 = dePres(v, p); v2cat = "present";
+    if(v.sep){ fin = v.sep; fincat = "connector"; }   // prefix flies to the end
   } else if(f.id === "perf"){
-    v2 = DE_AUX[v.aux][p];                 // habe / bin
-    fin = v.pp;
+    v2 = DE_AUX[v.aux][p]; v2cat = "helper";          // habe / bin
+    fin = v.pp; fincat = "participle";
   } else {
-    v2 = DE_AUX[f.aux][p];                 // werde / will / kann / …
-    fin = v.inf;                           // separable verbs stay whole here
+    v2 = DE_AUX[f.aux][p]; v2cat = "helper";          // werde / will / kann / …
+    fin = v.inf; fincat = "infinitive";               // separable verbs stay whole here
   }
 
   // ---- middle field ----
@@ -1845,6 +1861,16 @@ function assembleDE(st){
   else if(negated) mid.push("nicht");
 
   // ---- assemble ----
+  // recordable segments, in spoken order
+  const parts = [];
+  if(asking && qw.id) parts.push({t:qw.es.replace(/[…?]/g,""), c:"question-word"});
+  if(asking){ parts.push({t:v2, c:v2cat}); parts.push({t:P.es, c:"pronoun"}); }
+  else { parts.push({t:P.es, c:"pronoun"}); parts.push({t:v2, c:v2cat}); }
+  if(f.id === "like") parts.push({t:"gern", c:"complement"});
+  if(useComp) parts.push({t:negated ? comp[2] : comp[0], c:"complement"});
+  else if(negated) parts.push({t:"nicht", c:"connector"});
+  if(fin) parts.push({t:fin, c:fincat});
+
   const midStr = mid.length ? " " + mid.join(" ") : "";
   const finStr = fin ? " " + fin : "";
   let esPlain, esHTML;
@@ -1902,7 +1928,7 @@ function assembleDE(st){
       : " <br><b>nicht.</b> It lands late — after the objects and time words, but before whatever closes the bracket.";
   }
 
-  return {esHTML:esHTML, esPlain:esPlain, en:en, pieces:pieces, note:note, recipeText:f.recipe};
+  return {esHTML:esHTML, esPlain:esPlain, en:en, pieces:pieces, parts:parts, note:note, recipeText:f.recipe};
 }
 
 // "Ich bin morgen gekommen" — I came tomorrow. Grammatical, meaningless.
@@ -2224,6 +2250,16 @@ function assembleHE(st){
   parts.push(vHe);   tParts.push(vT);
   if(useComp){ parts.push(comp[0]); tParts.push(comp[2]); }
 
+  // recordable segments, in spoken order
+  const heParts = [];
+  if(asking && qw.id) heParts.push({t:qw.es, c:"question-word", k:qw.t});
+  heParts.push({t:P.es, c:"pronoun", k:HE_TPERSON[p]});
+  if(negated) heParts.push({t:"לא", c:"connector", k:"lo"});
+  if(auxHe) heParts.push({t:auxHe, c:"helper", k:auxT});
+  heParts.push({t:vHe, k:vT, c:(f.id === "pres" ? "present" : f.id === "past" ? "past"
+                             : f.id === "fut" ? "future" : "infinitive")});
+  if(useComp) heParts.push({t:comp[0], c:"complement", k:comp[2]});
+
   const end = asking ? "?" : ".";
   const esPlain = parts.join(" ") + end;
   const translit = tParts.join(" ") + end;
@@ -2272,7 +2308,7 @@ function assembleHE(st){
   }
 
   return {esHTML:esHTML, esPlain:esPlain, translit:translit, en:en,
-          pieces:pieces, note:note, recipeText:f.recipe};
+          pieces:pieces, parts:heParts, note:note, recipeText:f.recipe};
 }
 
 /* ============================================================
@@ -2343,6 +2379,7 @@ const HE_SOUND = new Map();
     v.comps.forEach(function(c){ put(c[0], c[2]); });
   });
   HE_CHUNKS.forEach(function(c){ put(c[0], c[2]); });
+  put("לא", "lo");
 })();
 HE.clipKey = function(text){ return HE_SOUND.get(text) || text; };
 
@@ -2598,6 +2635,52 @@ function synth(text, langId, isRetry){
   speechSynthesis.speak(u);
 }
 
+// Play a whole sentence as its recorded segments, so the play button stays in
+// the voice you picked instead of handing off to the device. Every segment must
+// exist, otherwise the sentence is synthesised as one piece — a half-recorded
+// sentence switching voices mid-phrase is worse than either option.
+let seqToken = 0;
+function stopSequence(){
+  seqToken++;
+  clipCache.forEach(function(v){ if(v && v.pause) { try { v.pause(); } catch(e){} } });
+}
+function clipFor(path){
+  return new Promise(function(resolve, reject){
+    const cached = clipCache.get(path);
+    if(cached === "missing") return reject();
+    if(cached) return resolve(cached);
+    const a = new Audio(path);
+    a.addEventListener("canplaythrough", function(){ clipCache.set(path, a); resolve(a); }, {once:true});
+    a.addEventListener("error", function(){ clipCache.set(path, "missing"); reject(); }, {once:true});
+    a.load();
+  });
+}
+function sayParts(parts, plain, pack){
+  const P = pack || L, id = P.id;
+  if(!audioOn || !plain) return;
+  if(!parts || !parts.length || !CLIP_PACK[id] || !clipsInstalled[id]){ synth(plain, id); return; }
+  const paths = parts.map(function(pt){
+    const key = pt.k || (P.clipKey ? P.clipKey(pt.t) : pt.t);
+    return AUDIO_DIR + id + "/" + CLIP_PACK[id] + "/" + pt.c + "-" + slugify(key) + ".mp3";
+  });
+  stopSequence();
+  const mine = seqToken;
+  Promise.all(paths.map(clipFor)).then(function(els){
+    if(mine !== seqToken) return;            // a newer play superseded this one
+    let i = 0;
+    const next = function(){
+      if(mine !== seqToken || i >= els.length) return;
+      const a = els[i++];
+      try { a.currentTime = 0; } catch(e){}
+      a.addEventListener("ended", next, {once:true});
+      a.play().catch(next);
+    };
+    next();
+  }).catch(function(){
+    synth(plain, id);                        // some segment is missing; keep it coherent
+  });
+}
+
 // cat omitted (or no clip on disk) => browser voice.
 // pack lets a phrase from the inactive tab still speak in its own language.
 function say(text, cat, pack){
@@ -2816,7 +2899,8 @@ $("playBtn").addEventListener("click", function(){
   const btn = this;
   btn.classList.add("busy");
   setTimeout(function(){ btn.classList.remove("busy"); }, 600);
-  say(L.assemble(state).esPlain);          // no category => always the browser voice
+  const r = L.assemble(state);
+  sayParts(r.parts, r.esPlain);
 });
 $("voiceSel").addEventListener("change", function(){
   const want = this.value;
@@ -2840,6 +2924,7 @@ $("audioBtn").addEventListener("click", function(){
   this.textContent = audioOn ? "On" : "Off";
   document.body.classList.toggle("audio-off", !audioOn);
   if(!audioOn){
+    stopSequence();
     const native = nativeTTS();
     if(native) native.stop().catch(function(){});
     else if(window.speechSynthesis) speechSynthesis.cancel();
@@ -3143,7 +3228,7 @@ buildHeTable($("heTblFut"), HE_VERBS.map(function(v){
 /* ============================================================
    DRILL
    ============================================================ */
-let streak = 0, best = 0, revealed = false;
+let streak = 0, best = 0, revealed = false, drillParts = null;
 
 function newCard(){
   let s;
@@ -3162,6 +3247,7 @@ function newCard(){
     if(!L.clash(L.frames[s.frame].id, s.comp >= 0 ? cs[s.comp] : null)) break;
   }
   const r = L.assemble(s);
+  drillParts = r.parts;
   $("drillEn").textContent = r.en;
   $("drillEs").textContent = r.esPlain;
   $("drillEs").classList.add("hidden");
@@ -3173,11 +3259,11 @@ function reveal(){
   $("drillEs").classList.remove("hidden");
   revealed = true;
   $("revealBtn").textContent = "Shown";
-  say($("drillEs").textContent);
+  sayParts(drillParts, $("drillEs").textContent);
 }
 $("revealBtn").addEventListener("click", reveal);
 // hearing it without seeing it is the harder, better check
-$("hearBtn").addEventListener("click", function(){ say($("drillEs").textContent); });
+$("hearBtn").addEventListener("click", function(){ sayParts(drillParts, $("drillEs").textContent); });
 $("gotItBtn").addEventListener("click", function(){
   streak++;
   if(streak > best) best = streak;

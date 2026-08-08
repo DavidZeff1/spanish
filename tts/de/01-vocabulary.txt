@@ -56,6 +56,7 @@ wohnen
 habe
 hast
 hat
+haben
 habt
 bin
 bist
@@ -199,3 +200,89 @@ Entschuldigung.
 Kein Problem.
 jetzt
 gern
+nicht um neun
+morgen nicht
+meine Mutter nicht
+später nicht
+nicht viel
+nicht von zu Hause
+heute nicht
+nicht früh
+nicht um sieben
+die Rechnung nicht
+nicht mit Karte
+nicht bar
+nicht zu Hause
+nicht hier
+nicht lange
+keine Hilfe
+nicht mehr Zeit
+keine Pause
+nichts
+nicht an dich
+nicht dasselbe
+nicht im Supermarkt
+keine Pizza
+nicht nach Berlin
+nicht mit dem Zug
+meine Schlüssel nicht
+die Adresse nicht
+keine Zeit
+den Kellner nicht
+kein Geschenk
+keine Antwort
+nicht nach Hause
+nicht zur Arbeit
+nicht ins Kino
+keinen Hunger
+kein Problem
+meinem Freund nicht
+nicht beim Essen
+keine Musik
+kein Radio
+kein Essen
+kein Ticket
+nicht aus Berlin
+nicht zur Party
+kein Deutsch
+nicht für die Prüfung
+kein Buch
+die Zeitung nicht
+die Karte nicht
+das Essen nicht
+keinen Sport
+keine Hausaufgaben
+heute Abend nicht
+kein Taxi
+den Bus nicht
+keinen Urlaub
+das Fenster nicht
+die Tür nicht
+nicht nach Deutschland
+die Wahrheit nicht
+nicht gut
+keine acht Stunden
+keine E-Mail
+keine Nachricht
+keinen Film
+meine Freunde nicht
+das Problem nicht
+nicht müde
+nicht fertig
+keinen Fußball
+nicht mit den Kindern
+nicht mit meinem Chef
+nicht langsamer
+keine Arbeit
+ihn nicht
+kein Wasser
+keinen Kaffee
+keinen Wein
+den Termin nicht
+nicht alles
+die Frage nicht
+keinen Moment
+nicht auf den Bus
+die Antwort nicht
+nicht in Berlin
+nicht allein

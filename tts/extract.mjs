@@ -41,7 +41,11 @@ function collect(build) {
     if (!text || text === '—' || text.includes('/')) return;   // "habe / bin" is two clips, not one
     const key = (sound || text).trim();
     if (!key) return;
-    if (!seen.has(text)) seen.set(text, { text, cat, en, file: cat + '-' + slug(key) + '.mp3' });
+    // Dedupe on the filename, not the word. One spelling can be two words with
+    // different sounds (עושה is "ose" and "osa"), and one word can be two
+    // categories (present "gar" vs past "gar") — both need their own file.
+    const file = cat + '-' + slug(key) + '.mp3';
+    if (!seen.has(file)) seen.set(file, { text, cat, en, file });
   };
   build(add);
   return [...seen.values()];
@@ -67,6 +71,8 @@ const LANGS = {
     CHUNKS.forEach(c => add(c[0], 'fixed-phrase', c[1]));
     // frame chips that aren't any verb's complement
     [['ayer', 'yesterday'], ['ahora', 'now']].forEach(([e, n]) => add(e, 'complement', n));
+    // glue words that only appear inside an assembled sentence
+    [['no', 'not'], ['a', 'to']].forEach(([e, n]) => add(e, 'connector', n));
   }),
 
   de: collect(add => {
@@ -82,6 +88,11 @@ const LANGS = {
     DE_VERBS.forEach(v => v.comps.forEach(c => add(c[0], 'complement', c[1])));
     DE_CHUNKS.forEach(c => add(c[0], 'fixed-phrase', c[1]));
     [['jetzt', 'now'], ['gern', 'gladly']].forEach(([e, n]) => add(e, 'complement', n));
+    add('nicht', 'connector', 'not');
+    // separable prefixes stand alone at the end of a clause
+    [...new Set(DE_VERBS.map(v => v.sep).filter(Boolean))].forEach(x => add(x, 'connector', 'prefix'));
+    // negated complements are their own wording (keine Zeit, morgen nicht)
+    DE_VERBS.forEach(v => v.comps.forEach(c => { if (c[2]) add(c[2], 'complement', 'not ' + c[1]); }));
   }),
 
   he: collect(add => {
@@ -98,6 +109,7 @@ const LANGS = {
       v.comps.forEach(c => add(c[0], 'complement', c[1], c[2]));
     });
     HE_CHUNKS.forEach(c => add(c[0], 'fixed-phrase', c[1], c[2]));
+    add('לא', 'connector', 'not', 'lo');
   })
 };
 

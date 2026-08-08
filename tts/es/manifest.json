@@ -708,6 +708,12 @@
   "en": "abrir · we"
  },
  {
+  "file": "preterite-abrimos.mp3",
+  "es": "abrimos",
+  "cat": "preterite",
+  "en": "abrir · we"
+ },
+ {
   "file": "present-abren.mp3",
   "es": "abren",
   "cat": "present",
@@ -771,6 +777,12 @@
   "file": "present-ayudamos.mp3",
   "es": "ayudamos",
   "cat": "present",
+  "en": "ayudar · we"
+ },
+ {
+  "file": "preterite-ayudamos.mp3",
+  "es": "ayudamos",
+  "cat": "preterite",
   "en": "ayudar · we"
  },
  {
@@ -912,6 +924,12 @@
   "en": "buscar · we"
  },
  {
+  "file": "preterite-buscamos.mp3",
+  "es": "buscamos",
+  "cat": "preterite",
+  "en": "buscar · we"
+ },
+ {
   "file": "present-buscan.mp3",
   "es": "buscan",
   "cat": "present",
@@ -975,6 +993,12 @@
   "file": "present-cerramos.mp3",
   "es": "cerramos",
   "cat": "present",
+  "en": "cerrar · we"
+ },
+ {
+  "file": "preterite-cerramos.mp3",
+  "es": "cerramos",
+  "cat": "preterite",
   "en": "cerrar · we"
  },
  {
@@ -1113,6 +1137,12 @@
   "file": "present-compramos.mp3",
   "es": "compramos",
   "cat": "present",
+  "en": "comprar · we"
+ },
+ {
+  "file": "preterite-compramos.mp3",
+  "es": "compramos",
+  "cat": "preterite",
   "en": "comprar · we"
  },
  {
@@ -1398,6 +1428,12 @@
   "en": "dormir · we"
  },
  {
+  "file": "preterite-dormimos.mp3",
+  "es": "dormimos",
+  "cat": "preterite",
+  "en": "dormir · we"
+ },
+ {
   "file": "present-duermen.mp3",
   "es": "duermen",
   "cat": "present",
@@ -1464,6 +1500,12 @@
   "en": "empezar · we"
  },
  {
+  "file": "preterite-empezamos.mp3",
+  "es": "empezamos",
+  "cat": "preterite",
+  "en": "empezar · we"
+ },
+ {
   "file": "present-empiezan.mp3",
   "es": "empiezan",
   "cat": "present",
@@ -1527,6 +1569,12 @@
   "file": "present-encontramos.mp3",
   "es": "encontramos",
   "cat": "present",
+  "en": "encontrar · we"
+ },
+ {
+  "file": "preterite-encontramos.mp3",
+  "es": "encontramos",
+  "cat": "preterite",
   "en": "encontrar · we"
  },
  {
@@ -1668,6 +1716,12 @@
   "en": "escribir · we"
  },
  {
+  "file": "preterite-escribimos.mp3",
+  "es": "escribimos",
+  "cat": "preterite",
+  "en": "escribir · we"
+ },
+ {
   "file": "present-escriben.mp3",
   "es": "escriben",
   "cat": "present",
@@ -1731,6 +1785,12 @@
   "file": "present-escuchamos.mp3",
   "es": "escuchamos",
   "cat": "present",
+  "en": "escuchar · we"
+ },
+ {
+  "file": "preterite-escuchamos.mp3",
+  "es": "escuchamos",
+  "cat": "preterite",
   "en": "escuchar · we"
  },
  {
@@ -1800,6 +1860,12 @@
   "en": "esperar · we"
  },
  {
+  "file": "preterite-esperamos.mp3",
+  "es": "esperamos",
+  "cat": "preterite",
+  "en": "esperar · we"
+ },
+ {
   "file": "present-esperan.mp3",
   "es": "esperan",
   "cat": "present",
@@ -1824,10 +1890,22 @@
   "en": "esperar"
  },
  {
+  "file": "present-estoy.mp3",
+  "es": "estoy",
+  "cat": "present",
+  "en": "estar · I"
+ },
+ {
   "file": "preterite-estuve.mp3",
   "es": "estuve",
   "cat": "preterite",
   "en": "estar · I"
+ },
+ {
+  "file": "present-estas.mp3",
+  "es": "estás",
+  "cat": "present",
+  "en": "estar · you"
  },
  {
   "file": "preterite-estuviste.mp3",
@@ -1836,16 +1914,34 @@
   "en": "estar · you"
  },
  {
+  "file": "present-esta.mp3",
+  "es": "está",
+  "cat": "present",
+  "en": "estar · he"
+ },
+ {
   "file": "preterite-estuvo.mp3",
   "es": "estuvo",
   "cat": "preterite",
   "en": "estar · he"
  },
  {
+  "file": "present-estamos.mp3",
+  "es": "estamos",
+  "cat": "present",
+  "en": "estar · we"
+ },
+ {
   "file": "preterite-estuvimos.mp3",
   "es": "estuvimos",
   "cat": "preterite",
   "en": "estar · we"
+ },
+ {
+  "file": "present-estan.mp3",
+  "es": "están",
+  "cat": "present",
+  "en": "estar · they"
  },
  {
   "file": "preterite-estuvieron.mp3",
@@ -1905,6 +2001,12 @@
   "file": "present-estudiamos.mp3",
   "es": "estudiamos",
   "cat": "present",
+  "en": "estudiar · we"
+ },
+ {
+  "file": "preterite-estudiamos.mp3",
+  "es": "estudiamos",
+  "cat": "preterite",
   "en": "estudiar · we"
  },
  {
@@ -1971,6 +2073,12 @@
   "file": "present-hablamos.mp3",
   "es": "hablamos",
   "cat": "present",
+  "en": "hablar · we"
+ },
+ {
+  "file": "preterite-hablamos.mp3",
+  "es": "hablamos",
+  "cat": "preterite",
   "en": "hablar · we"
  },
  {
@@ -2070,10 +2178,22 @@
   "en": "hacer"
  },
  {
+  "file": "present-voy.mp3",
+  "es": "voy",
+  "cat": "present",
+  "en": "ir · I"
+ },
+ {
   "file": "preterite-fui.mp3",
   "es": "fui",
   "cat": "preterite",
   "en": "ir · I"
+ },
+ {
+  "file": "present-vas.mp3",
+  "es": "vas",
+  "cat": "present",
+  "en": "ir · you"
  },
  {
   "file": "preterite-fuiste.mp3",
@@ -2082,16 +2202,34 @@
   "en": "ir · you"
  },
  {
+  "file": "present-va.mp3",
+  "es": "va",
+  "cat": "present",
+  "en": "ir · he"
+ },
+ {
   "file": "preterite-fue.mp3",
   "es": "fue",
   "cat": "preterite",
   "en": "ir · he"
  },
  {
+  "file": "present-vamos.mp3",
+  "es": "vamos",
+  "cat": "present",
+  "en": "ir · we"
+ },
+ {
   "file": "preterite-fuimos.mp3",
   "es": "fuimos",
   "cat": "preterite",
   "en": "ir · we"
+ },
+ {
+  "file": "present-van.mp3",
+  "es": "van",
+  "cat": "present",
+  "en": "ir · they"
  },
  {
   "file": "preterite-fueron.mp3",
@@ -2151,6 +2289,12 @@
   "file": "present-jugamos.mp3",
   "es": "jugamos",
   "cat": "present",
+  "en": "jugar · we"
+ },
+ {
+  "file": "preterite-jugamos.mp3",
+  "es": "jugamos",
+  "cat": "preterite",
   "en": "jugar · we"
  },
  {
@@ -2292,6 +2436,12 @@
   "en": "llegar · we"
  },
  {
+  "file": "preterite-llegamos.mp3",
+  "es": "llegamos",
+  "cat": "preterite",
+  "en": "llegar · we"
+ },
+ {
   "file": "present-llegan.mp3",
   "es": "llegan",
   "cat": "present",
@@ -2358,6 +2508,12 @@
   "en": "mirar · we"
  },
  {
+  "file": "preterite-miramos.mp3",
+  "es": "miramos",
+  "cat": "preterite",
+  "en": "mirar · we"
+ },
+ {
   "file": "present-miran.mp3",
   "es": "miran",
   "cat": "present",
@@ -2382,10 +2538,22 @@
   "en": "mirar"
  },
  {
+  "file": "present-necesito.mp3",
+  "es": "necesito",
+  "cat": "present",
+  "en": "necesitar · I"
+ },
+ {
   "file": "preterite-necesite.mp3",
   "es": "necesité",
   "cat": "preterite",
   "en": "necesitar · I"
+ },
+ {
+  "file": "present-necesitas.mp3",
+  "es": "necesitas",
+  "cat": "present",
+  "en": "necesitar · you"
  },
  {
   "file": "preterite-necesitaste.mp3",
@@ -2394,10 +2562,34 @@
   "en": "necesitar · you"
  },
  {
+  "file": "present-necesita.mp3",
+  "es": "necesita",
+  "cat": "present",
+  "en": "necesitar · he"
+ },
+ {
   "file": "preterite-necesito.mp3",
   "es": "necesitó",
   "cat": "preterite",
   "en": "necesitar · he"
+ },
+ {
+  "file": "present-necesitamos.mp3",
+  "es": "necesitamos",
+  "cat": "present",
+  "en": "necesitar · we"
+ },
+ {
+  "file": "preterite-necesitamos.mp3",
+  "es": "necesitamos",
+  "cat": "preterite",
+  "en": "necesitar · we"
+ },
+ {
+  "file": "present-necesitan.mp3",
+  "es": "necesitan",
+  "cat": "present",
+  "en": "necesitar · they"
  },
  {
   "file": "preterite-necesitaron.mp3",
@@ -2457,6 +2649,12 @@
   "file": "present-pagamos.mp3",
   "es": "pagamos",
   "cat": "present",
+  "en": "pagar · we"
+ },
+ {
+  "file": "preterite-pagamos.mp3",
+  "es": "pagamos",
+  "cat": "preterite",
   "en": "pagar · we"
  },
  {
@@ -2526,6 +2724,12 @@
   "en": "pedir · we"
  },
  {
+  "file": "preterite-pedimos.mp3",
+  "es": "pedimos",
+  "cat": "preterite",
+  "en": "pedir · we"
+ },
+ {
   "file": "present-piden.mp3",
   "es": "piden",
   "cat": "present",
@@ -2589,6 +2793,12 @@
   "file": "present-pensamos.mp3",
   "es": "pensamos",
   "cat": "present",
+  "en": "pensar · we"
+ },
+ {
+  "file": "preterite-pensamos.mp3",
+  "es": "pensamos",
+  "cat": "preterite",
   "en": "pensar · we"
  },
  {
@@ -2688,10 +2898,22 @@
   "en": "poner"
  },
  {
+  "file": "present-quiero.mp3",
+  "es": "quiero",
+  "cat": "present",
+  "en": "querer · I"
+ },
+ {
   "file": "preterite-quise.mp3",
   "es": "quise",
   "cat": "preterite",
   "en": "querer · I"
+ },
+ {
+  "file": "present-quieres.mp3",
+  "es": "quieres",
+  "cat": "present",
+  "en": "querer · you"
  },
  {
   "file": "preterite-quisiste.mp3",
@@ -2700,16 +2922,34 @@
   "en": "querer · you"
  },
  {
+  "file": "present-quiere.mp3",
+  "es": "quiere",
+  "cat": "present",
+  "en": "querer · he"
+ },
+ {
   "file": "preterite-quiso.mp3",
   "es": "quiso",
   "cat": "preterite",
   "en": "querer · he"
  },
  {
+  "file": "present-queremos.mp3",
+  "es": "queremos",
+  "cat": "present",
+  "en": "querer · we"
+ },
+ {
   "file": "preterite-quisimos.mp3",
   "es": "quisimos",
   "cat": "preterite",
   "en": "querer · we"
+ },
+ {
+  "file": "present-quieren.mp3",
+  "es": "quieren",
+  "cat": "present",
+  "en": "querer · they"
  },
  {
   "file": "preterite-quisieron.mp3",
@@ -2841,6 +3081,12 @@
   "file": "present-salimos.mp3",
   "es": "salimos",
   "cat": "present",
+  "en": "salir · we"
+ },
+ {
+  "file": "preterite-salimos.mp3",
+  "es": "salimos",
+  "cat": "preterite",
   "en": "salir · we"
  },
  {
@@ -3024,6 +3270,12 @@
   "en": "terminar · we"
  },
  {
+  "file": "preterite-terminamos.mp3",
+  "es": "terminamos",
+  "cat": "preterite",
+  "en": "terminar · we"
+ },
+ {
   "file": "present-terminan.mp3",
   "es": "terminan",
   "cat": "present",
@@ -3087,6 +3339,12 @@
   "file": "present-tomamos.mp3",
   "es": "tomamos",
   "cat": "present",
+  "en": "tomar · we"
+ },
+ {
+  "file": "preterite-tomamos.mp3",
+  "es": "tomamos",
+  "cat": "preterite",
   "en": "tomar · we"
  },
  {
@@ -3156,6 +3414,12 @@
   "en": "trabajar · we"
  },
  {
+  "file": "preterite-trabajamos.mp3",
+  "es": "trabajamos",
+  "cat": "preterite",
+  "en": "trabajar · we"
+ },
+ {
   "file": "present-trabajan.mp3",
   "es": "trabajan",
   "cat": "present",
@@ -3219,6 +3483,12 @@
   "file": "present-usamos.mp3",
   "es": "usamos",
   "cat": "present",
+  "en": "usar · we"
+ },
+ {
+  "file": "preterite-usamos.mp3",
+  "es": "usamos",
+  "cat": "preterite",
   "en": "usar · we"
  },
  {
@@ -3432,6 +3702,12 @@
   "en": "viajar · we"
  },
  {
+  "file": "preterite-viajamos.mp3",
+  "es": "viajamos",
+  "cat": "preterite",
+  "en": "viajar · we"
+ },
+ {
   "file": "present-viajan.mp3",
   "es": "viajan",
   "cat": "present",
@@ -3495,6 +3771,12 @@
   "file": "present-vivimos.mp3",
   "es": "vivimos",
   "cat": "present",
+  "en": "vivir · we"
+ },
+ {
+  "file": "preterite-vivimos.mp3",
+  "es": "vivimos",
+  "cat": "preterite",
   "en": "vivir · we"
  },
  {
@@ -3630,6 +3912,12 @@
   "en": "a coffee"
  },
  {
+  "file": "complement-vino.mp3",
+  "es": "vino",
+  "cat": "complement",
+  "en": "wine"
+ },
+ {
   "file": "complement-mis-llaves.mp3",
   "es": "mis llaves",
   "cat": "complement",
@@ -3640,6 +3928,12 @@
   "es": "un taxi",
   "cat": "complement",
   "en": "a taxi"
+ },
+ {
+  "file": "complement-trabajo.mp3",
+  "es": "trabajo",
+  "cat": "complement",
+  "en": "work"
  },
  {
   "file": "complement-algo.mp3",
@@ -3964,6 +4258,12 @@
   "es": "la tele",
   "cat": "complement",
   "en": "TV"
+ },
+ {
+  "file": "complement-ayuda.mp3",
+  "es": "ayuda",
+  "cat": "complement",
+  "en": "help"
  },
  {
   "file": "complement-mas-tiempo.mp3",
@@ -4312,5 +4612,17 @@
   "es": "ayer",
   "cat": "complement",
   "en": "yesterday"
+ },
+ {
+  "file": "connector-no.mp3",
+  "es": "no",
+  "cat": "connector",
+  "en": "not"
+ },
+ {
+  "file": "connector-a.mp3",
+  "es": "a",
+  "cat": "connector",
+  "en": "to"
  }
 ]

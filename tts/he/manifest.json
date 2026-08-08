@@ -108,6 +108,12 @@
   "en": ""
  },
  {
+  "file": "helper-rotza.mp3",
+  "es": "רוצה",
+  "cat": "helper",
+  "en": ""
+ },
+ {
   "file": "helper-rotzim.mp3",
   "es": "רוצים",
   "cat": "helper",
@@ -228,6 +234,12 @@
   "en": "la’asot"
  },
  {
+  "file": "present-osa.mp3",
+  "es": "עושה",
+  "cat": "present",
+  "en": "la’asot"
+ },
+ {
   "file": "present-osim.mp3",
   "es": "עושים",
   "cat": "present",
@@ -247,6 +259,12 @@
  },
  {
   "file": "past-asita.mp3",
+  "es": "עשית",
+  "cat": "past",
+  "en": "la’asot"
+ },
+ {
+  "file": "past-asit.mp3",
   "es": "עשית",
   "cat": "past",
   "en": "la’asot"
@@ -384,6 +402,12 @@
   "en": "la’avod"
  },
  {
+  "file": "past-avadt.mp3",
+  "es": "עבדת",
+  "cat": "past",
+  "en": "la’avod"
+ },
+ {
   "file": "past-avad.mp3",
   "es": "עבד",
   "cat": "past",
@@ -516,6 +540,12 @@
   "en": "la’azor"
  },
  {
+  "file": "past-azart.mp3",
+  "es": "עזרת",
+  "cat": "past",
+  "en": "la’azor"
+ },
+ {
   "file": "past-azar.mp3",
   "es": "עזר",
   "cat": "past",
@@ -642,6 +672,12 @@
   "en": "lada’at"
  },
  {
+  "file": "past-yadat.mp3",
+  "es": "ידעת",
+  "cat": "past",
+  "en": "lada’at"
+ },
+ {
   "file": "past-yada.mp3",
   "es": "ידע",
   "cat": "past",
@@ -690,6 +726,12 @@
   "en": "lada’at"
  },
  {
+  "file": "future-yeda.mp3",
+  "es": "ידע",
+  "cat": "future",
+  "en": "lada’at"
+ },
+ {
   "file": "future-neda.mp3",
   "es": "נדע",
   "cat": "future",
@@ -698,6 +740,12 @@
  {
   "file": "future-ted-u.mp3",
   "es": "תדעו",
+  "cat": "future",
+  "en": "lada’at"
+ },
+ {
+  "file": "future-yed-u.mp3",
+  "es": "ידעו",
   "cat": "future",
   "en": "lada’at"
  },
@@ -752,6 +800,24 @@
  {
   "file": "past-garta.mp3",
   "es": "גרת",
+  "cat": "past",
+  "en": "lagur"
+ },
+ {
+  "file": "past-gart.mp3",
+  "es": "גרת",
+  "cat": "past",
+  "en": "lagur"
+ },
+ {
+  "file": "past-gar.mp3",
+  "es": "גר",
+  "cat": "past",
+  "en": "lagur"
+ },
+ {
+  "file": "past-gara.mp3",
+  "es": "גרה",
   "cat": "past",
   "en": "lagur"
  },
@@ -840,6 +906,30 @@
   "en": "to go"
  },
  {
+  "file": "present-holech.mp3",
+  "es": "הולך",
+  "cat": "present",
+  "en": "lalechet"
+ },
+ {
+  "file": "present-holechet.mp3",
+  "es": "הולכת",
+  "cat": "present",
+  "en": "lalechet"
+ },
+ {
+  "file": "present-holchim.mp3",
+  "es": "הולכים",
+  "cat": "present",
+  "en": "lalechet"
+ },
+ {
+  "file": "present-holchot.mp3",
+  "es": "הולכות",
+  "cat": "present",
+  "en": "lalechet"
+ },
+ {
   "file": "past-halachti.mp3",
   "es": "הלכתי",
   "cat": "past",
@@ -847,6 +937,12 @@
  },
  {
   "file": "past-halachta.mp3",
+  "es": "הלכת",
+  "cat": "past",
+  "en": "lalechet"
+ },
+ {
+  "file": "past-halacht.mp3",
   "es": "הלכת",
   "cat": "past",
   "en": "lalechet"
@@ -984,6 +1080,12 @@
   "en": "latet"
  },
  {
+  "file": "past-natat.mp3",
+  "es": "נתת",
+  "cat": "past",
+  "en": "latet"
+ },
+ {
   "file": "past-natan.mp3",
   "es": "נתן",
   "cat": "past",
@@ -1004,6 +1106,12 @@
  {
   "file": "past-n-tatem.mp3",
   "es": "נתתם",
+  "cat": "past",
+  "en": "latet"
+ },
+ {
+  "file": "past-natnu.mp3",
+  "es": "נתנו",
   "cat": "past",
   "en": "latet"
  },
@@ -1100,6 +1208,24 @@
  {
   "file": "past-bata.mp3",
   "es": "באת",
+  "cat": "past",
+  "en": "lavo"
+ },
+ {
+  "file": "past-bat.mp3",
+  "es": "באת",
+  "cat": "past",
+  "en": "lavo"
+ },
+ {
+  "file": "past-ba.mp3",
+  "es": "בא",
+  "cat": "past",
+  "en": "lavo"
+ },
+ {
+  "file": "past-ba-a.mp3",
+  "es": "באה",
   "cat": "past",
   "en": "lavo"
  },
@@ -1218,6 +1344,12 @@
   "en": "le’echol"
  },
  {
+  "file": "past-achalt.mp3",
+  "es": "אכלת",
+  "cat": "past",
+  "en": "le’echol"
+ },
+ {
   "file": "past-achal.mp3",
   "es": "אכל",
   "cat": "past",
@@ -1245,6 +1377,12 @@
   "file": "past-achlu.mp3",
   "es": "אכלו",
   "cat": "past",
+  "en": "le’echol"
+ },
+ {
+  "file": "future-ochal.mp3",
+  "es": "אוכל",
+  "cat": "future",
   "en": "le’echol"
  },
  {
@@ -1290,6 +1428,12 @@
   "en": "something"
  },
  {
+  "file": "complement-ba-bayit.mp3",
+  "es": "בבית",
+  "cat": "complement",
+  "en": "at home"
+ },
+ {
   "file": "complement-falafel.mp3",
   "es": "פלאפל",
   "cat": "complement",
@@ -1303,6 +1447,12 @@
  },
  {
   "file": "present-mechake.mp3",
+  "es": "מחכה",
+  "cat": "present",
+  "en": "lechakot"
+ },
+ {
+  "file": "present-mechaka.mp3",
   "es": "מחכה",
   "cat": "present",
   "en": "lechakot"
@@ -1327,6 +1477,12 @@
  },
  {
   "file": "past-chikita.mp3",
+  "es": "חיכית",
+  "cat": "past",
+  "en": "lechakot"
+ },
+ {
+  "file": "past-chikit.mp3",
   "es": "חיכית",
   "cat": "past",
   "en": "lechakot"
@@ -1453,6 +1609,12 @@
  },
  {
   "file": "past-dibarta.mp3",
+  "es": "דיברת",
+  "cat": "past",
+  "en": "ledaber"
+ },
+ {
+  "file": "past-dibart.mp3",
   "es": "דיברת",
   "cat": "past",
   "en": "ledaber"
@@ -1590,6 +1752,12 @@
   "en": "lehavin"
  },
  {
+  "file": "past-hevant.mp3",
+  "es": "הבנת",
+  "cat": "past",
+  "en": "lehavin"
+ },
+ {
   "file": "past-hevin.mp3",
   "es": "הבין",
   "cat": "past",
@@ -1710,6 +1878,12 @@
   "en": "lichtov"
  },
  {
+  "file": "past-katavt.mp3",
+  "es": "כתבת",
+  "cat": "past",
+  "en": "lichtov"
+ },
+ {
   "file": "past-katav.mp3",
   "es": "כתב",
   "cat": "past",
@@ -1806,6 +1980,12 @@
   "en": "liknot"
  },
  {
+  "file": "present-kona.mp3",
+  "es": "קונה",
+  "cat": "present",
+  "en": "liknot"
+ },
+ {
   "file": "present-konim.mp3",
   "es": "קונים",
   "cat": "present",
@@ -1825,6 +2005,12 @@
  },
  {
   "file": "past-kanita.mp3",
+  "es": "קנית",
+  "cat": "past",
+  "en": "liknot"
+ },
+ {
+  "file": "past-kanit.mp3",
   "es": "קנית",
   "cat": "past",
   "en": "liknot"
@@ -1902,6 +2088,12 @@
   "en": "liknot"
  },
  {
+  "file": "complement-ochel.mp3",
+  "es": "אוכל",
+  "cat": "complement",
+  "en": "food"
+ },
+ {
   "file": "complement-kartis.mp3",
   "es": "כרטיס",
   "cat": "complement",
@@ -1945,6 +2137,12 @@
  },
  {
   "file": "past-karata.mp3",
+  "es": "קראת",
+  "cat": "past",
+  "en": "likro"
+ },
+ {
+  "file": "past-karat.mp3",
   "es": "קראת",
   "cat": "past",
   "en": "likro"
@@ -2076,6 +2274,12 @@
   "en": "lilmod"
  },
  {
+  "file": "past-lamadt.mp3",
+  "es": "למדת",
+  "cat": "past",
+  "en": "lilmod"
+ },
+ {
   "file": "past-lamad.mp3",
   "es": "למד",
   "cat": "past",
@@ -2166,6 +2370,12 @@
   "en": "lir’ot"
  },
  {
+  "file": "present-ro-a.mp3",
+  "es": "רואה",
+  "cat": "present",
+  "en": "lir’ot"
+ },
+ {
   "file": "present-ro-im.mp3",
   "es": "רואים",
   "cat": "present",
@@ -2185,6 +2395,12 @@
  },
  {
   "file": "past-ra-ita.mp3",
+  "es": "ראית",
+  "cat": "past",
+  "en": "lir’ot"
+ },
+ {
+  "file": "past-ra-it.mp3",
   "es": "ראית",
   "cat": "past",
   "en": "lir’ot"
@@ -2316,6 +2532,24 @@
   "en": "lishon"
  },
  {
+  "file": "past-yashant.mp3",
+  "es": "ישנת",
+  "cat": "past",
+  "en": "lishon"
+ },
+ {
+  "file": "past-yashan.mp3",
+  "es": "ישן",
+  "cat": "past",
+  "en": "lishon"
+ },
+ {
+  "file": "past-yashna.mp3",
+  "es": "ישנה",
+  "cat": "past",
+  "en": "lishon"
+ },
+ {
   "file": "past-yashanu.mp3",
   "es": "ישנו",
   "cat": "past",
@@ -2324,6 +2558,12 @@
  {
   "file": "past-yashantem.mp3",
   "es": "ישנתם",
+  "cat": "past",
+  "en": "lishon"
+ },
+ {
+  "file": "past-yashnu.mp3",
+  "es": "ישנו",
   "cat": "past",
   "en": "lishon"
  },
@@ -2394,6 +2634,12 @@
   "en": "lishtot"
  },
  {
+  "file": "present-shota.mp3",
+  "es": "שותה",
+  "cat": "present",
+  "en": "lishtot"
+ },
+ {
   "file": "present-shotim.mp3",
   "es": "שותים",
   "cat": "present",
@@ -2413,6 +2659,12 @@
  },
  {
   "file": "past-shatita.mp3",
+  "es": "שתית",
+  "cat": "past",
+  "en": "lishtot"
+ },
+ {
+  "file": "past-shatit.mp3",
   "es": "שתית",
   "cat": "past",
   "en": "lishtot"
@@ -2550,6 +2802,12 @@
   "en": "lomar"
  },
  {
+  "file": "past-amart.mp3",
+  "es": "אמרת",
+  "cat": "past",
+  "en": "lomar"
+ },
+ {
   "file": "past-amar.mp3",
   "es": "אמר",
   "cat": "past",
@@ -2577,6 +2835,12 @@
   "file": "past-amru.mp3",
   "es": "אמרו",
   "cat": "past",
+  "en": "lomar"
+ },
+ {
+  "file": "future-omar.mp3",
+  "es": "אומר",
+  "cat": "future",
   "en": "lomar"
  },
  {
@@ -2626,6 +2890,12 @@
   "es": "מה שלומך?",
   "cat": "fixed-phrase",
   "en": "How are you? · to a man"
+ },
+ {
+  "file": "fixed-phrase-ma-shlomech.mp3",
+  "es": "מה שלומך?",
+  "cat": "fixed-phrase",
+  "en": "How are you? · to a woman"
  },
  {
   "file": "fixed-phrase-ma-nishma.mp3",
@@ -2734,5 +3004,11 @@
   "es": "אין בעיה",
   "cat": "fixed-phrase",
   "en": "No problem"
+ },
+ {
+  "file": "connector-lo.mp3",
+  "es": "לא",
+  "cat": "connector",
+  "en": "not"
  }
 ]

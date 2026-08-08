@@ -115,8 +115,10 @@ a mi amigo
 con la cena
 agua
 un café
+vino
 mis llaves
 un taxi
+trabajo
 algo
 en casa
 una ensalada
@@ -171,6 +173,7 @@ el menú
 tarde
 a las ocho
 la tele
+ayuda
 más tiempo
 un descanso
 la cuenta
