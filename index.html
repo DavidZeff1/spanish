@@ -22,10 +22,12 @@
   --ink-faint:#98A2B8;
   --cobalt:#2B4EC7;
   --cobalt-soft:#E4E9FA;
-  --ochre:#B0760C;
+  --ochre:#946209;
   --ochre-soft:#FAEFD8;
   --jade:#2A7361;
   --jade-soft:#DFF0EA;
+  --plum:#7C4D91;
+  --plum-soft:#F1E7F6;
   --rule:#D6DCE7;
   --rule-soft:#E6EAF1;
   --shadow:0 1px 2px rgba(20,32,58,.06), 0 8px 24px -12px rgba(20,32,58,.22);
@@ -59,6 +61,8 @@
     --ochre-soft:#3A2E14;
     --jade:#5FC0A6;
     --jade-soft:#12332C;
+    --plum:#C79AE0;
+    --plum-soft:#2C1E40;
     --rule:#2A3757;
     --rule-soft:#212C48;
     --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.7);
@@ -71,6 +75,7 @@
   --cobalt:#7E9EFF; --cobalt-soft:#1E2A4B;
   --ochre:#E8B455; --ochre-soft:#3A2E14;
   --jade:#5FC0A6; --jade-soft:#12332C;
+  --plum:#C79AE0; --plum-soft:#2C1E40;
   --rule:#2A3757; --rule-soft:#212C48;
   --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.7);
   --shadow-tile:0 1px 0 rgba(255,255,255,.06) inset, 0 2px 3px rgba(0,0,0,.35), 0 18px 40px -22px rgba(0,0,0,.9);
@@ -79,8 +84,9 @@
   --ground:#EEF0F4; --surface:#FFFFFF; --surface-2:#F6F7FA;
   --ink:#14203A; --ink-soft:#5A6785; --ink-faint:#98A2B8;
   --cobalt:#2B4EC7; --cobalt-soft:#E4E9FA;
-  --ochre:#B0760C; --ochre-soft:#FAEFD8;
+  --ochre:#946209; --ochre-soft:#FAEFD8;
   --jade:#2A7361; --jade-soft:#DFF0EA;
+  --plum:#7C4D91; --plum-soft:#F1E7F6;
   --rule:#D6DCE7; --rule-soft:#E6EAF1;
   --shadow:0 1px 2px rgba(20,32,58,.06), 0 8px 24px -12px rgba(20,32,58,.22);
   --shadow-tile:0 1px 0 rgba(255,255,255,.9) inset, 0 2px 3px rgba(20,32,58,.07), 0 18px 40px -22px rgba(20,32,58,.45);
@@ -171,7 +177,7 @@ h2{
 .recipe .piece.who{background:var(--cobalt-soft); color:var(--cobalt);}
 .recipe .piece.aux{background:var(--jade-soft); color:var(--jade);}
 .recipe .piece.verb{background:var(--ochre-soft); color:var(--ochre);}
-.recipe .piece.rest{background:var(--surface-2); color:var(--ink-soft); border:1px solid var(--rule);}
+.recipe .piece.rest{background:var(--plum-soft); color:var(--plum);}
 .recipe .plus{color:var(--ink-faint); font-family:var(--f-mono); font-size:var(--step-xs);}
 
 .note{
@@ -213,7 +219,7 @@ h2{
 .slot[data-hue="who"] .slot-head h3{color:var(--cobalt);}
 .slot[data-hue="when"] .slot-head h3{color:var(--jade);}
 .slot[data-hue="verb"] .slot-head h3{color:var(--ochre);}
-.slot[data-hue="what"] .slot-head h3{color:var(--ink-soft);}
+.slot[data-hue="what"] .slot-head h3{color:var(--plum);}
 .chips{display:flex; flex-direction:column; gap:2px; padding:.5rem; overflow-y:auto; max-height:330px; scrollbar-width:thin;}
 @media (max-width:520px){ .chips{max-height:210px;} }
 .chip{
@@ -228,7 +234,7 @@ h2{
 .slot[data-hue="who"] .chip[aria-pressed="true"]{background:var(--cobalt-soft); color:var(--cobalt); font-weight:600;}
 .slot[data-hue="when"] .chip[aria-pressed="true"]{background:var(--jade-soft); color:var(--jade); font-weight:600;}
 .slot[data-hue="verb"] .chip[aria-pressed="true"]{background:var(--ochre-soft); color:var(--ochre); font-weight:600;}
-.slot[data-hue="what"] .chip[aria-pressed="true"]{background:var(--surface-2); color:var(--ink); font-weight:600; border-color:var(--ink-soft);}
+.slot[data-hue="what"] .chip[aria-pressed="true"]{background:var(--plum-soft); color:var(--plum); font-weight:600;}
 .chip[aria-pressed="true"] .en{color:inherit; opacity:.7;}
 .filter{
   margin:.5rem .5rem 0; padding:.4rem .55rem; border:1px solid var(--rule); border-radius:2px;
@@ -540,6 +546,26 @@ body.sheet-open .settings{display:flex; animation:sheetIn .2s ease both;}
   }
   .slotseg button[aria-selected="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
   .slotseg button[aria-selected="true"] b{color:var(--cobalt);}
+
+  /* one pigment per slot, carried by the pill as well as the chosen chip */
+  .slotseg button[data-slot="who"]  b{color:var(--cobalt);}
+  .slotseg button[data-slot="when"] b{color:var(--jade);}
+  .slotseg button[data-slot="verb"] b{color:var(--ochre);}
+  .slotseg button[data-slot="what"] b{color:var(--plum);}
+  .slotseg button[data-slot="who"][aria-selected="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .slotseg button[data-slot="when"][aria-selected="true"]{border-color:var(--jade); background:var(--jade-soft);}
+  .slotseg button[data-slot="verb"][aria-selected="true"]{border-color:var(--ochre); background:var(--ochre-soft);}
+  .slotseg button[data-slot="what"][aria-selected="true"]{border-color:var(--plum); background:var(--plum-soft);}
+  .slotseg button[aria-selected="true"] em{color:var(--ink);}
+  /* a hairline of the slot's colour along the list it opens */
+  .rack[data-slot="who"]  .slot[data-hue="who"],
+  .rack[data-slot="when"] .slot[data-hue="when"],
+  .rack[data-slot="verb"] .slot[data-hue="verb"],
+  .rack[data-slot="what"] .slot[data-hue="what"]{border-top:2px solid transparent; padding-top:.4rem;}
+  .rack[data-slot="who"]  .slot[data-hue="who"]{border-top-color:var(--cobalt);}
+  .rack[data-slot="when"] .slot[data-hue="when"]{border-top-color:var(--jade);}
+  .rack[data-slot="verb"] .slot[data-hue="verb"]{border-top-color:var(--ochre);}
+  .rack[data-slot="what"] .slot[data-hue="what"]{border-top-color:var(--plum);}
 
   .rack{grid-template-columns:1fr; border-radius:12px;}
   .rack .slot{display:none;}
