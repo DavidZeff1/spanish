@@ -1,0 +1,16 @@
+# signing material — losing it means you can never update the listing,
+# leaking it means someone else can ship as you
+*.keystore
+*.jks
+KEYSTORE-BACKUP-ME.txt
+
+# build output
+armar-debug.apk
+app/node_modules/
+app/www/
+app/android/build/
+app/android/.gradle/
+app/android/app/build/
+app/android/local.properties
+
+.DS_Store

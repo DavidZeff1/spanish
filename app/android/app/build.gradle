@@ -1,5 +1,14 @@
 apply plugin: 'com.android.application'
 
+// Signing comes from Gradle properties, best placed in ~/.gradle/gradle.properties
+// so the credentials never sit inside the repository at all.
+//
+// Deliberately NOT java.util.Properties + FileInputStream: Gradle 8.11's bundled
+// Groovy cannot read Java 25 class files ("unsupported class file major version
+// 69"), and touching JDK classes from a build script trips it. Gradle's own
+// property API avoids that entirely.
+def hasKeystore = project.hasProperty('ARMAR_STORE_FILE')
+
 android {
     namespace "com.davidzeff.armar"
     compileSdk rootProject.ext.compileSdkVersion
@@ -16,8 +25,23 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        release {
+            if (hasKeystore) {
+                storeFile file(ARMAR_STORE_FILE)
+                storePassword ARMAR_STORE_PASSWORD
+                keyAlias ARMAR_KEY_ALIAS
+                keyPassword ARMAR_KEY_PASSWORD
+            }
+        }
+    }
     buildTypes {
         release {
+            if (hasKeystore) {
+                signingConfig signingConfigs.release
+            } else {
+                logger.warn("WARNING: no ARMAR_STORE_FILE property - the release bundle will be UNSIGNED and Play will reject it.")
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

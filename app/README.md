@@ -69,29 +69,42 @@ No need to touch the Java side.
 
 ## Release build
 
+**Already set up.** The keystore exists, Gradle is wired to it, and
+`bundleRelease` produces a signed bundle:
+
 ```sh
-# 1. one-time: create a signing key and NEVER lose it. Losing it means you can
-#    never update this listing again — you would have to publish a new app.
-keytool -genkey -v -keystore armar-release.keystore \
-        -alias armar -keyalg RSA -keysize 2048 -validity 10000
-
-# 2. tell Gradle about it — put this in android/keystore.properties,
-#    which is gitignored. Do not commit it.
-cat > android/keystore.properties <<'EOF'
-storeFile=../armar-release.keystore
-storePassword=YOUR_STORE_PASSWORD
-keyAlias=armar
-keyPassword=YOUR_KEY_PASSWORD
-EOF
-
-# 3. build the bundle Play wants
-npm run build:release
-# -> android/app/build/outputs/bundle/release/app-release.aab
+cd android && ./gradlew bundleRelease
+# -> android/app/build/outputs/bundle/release/app-release.aab   (~36 MB, signed)
 ```
 
-`android/app/build.gradle` needs a `signingConfigs` block reading that file;
-Android Studio's **Build → Generate Signed App Bundle** wizard will write it for
-you, which is less error-prone than doing it by hand.
+Signing values come from Gradle properties in `~/.gradle/gradle.properties`
+(`ARMAR_STORE_FILE`, `ARMAR_STORE_PASSWORD`, `ARMAR_KEY_ALIAS`,
+`ARMAR_KEY_PASSWORD`) — deliberately outside the repository, so the credentials
+cannot be committed. Without them the build still succeeds but prints
+`WARNING: no ARMAR_STORE_FILE property` and produces an **unsigned** bundle that
+Play rejects.
+
+> **Back up `armar-release.keystore` and its password.** They are recorded in
+> `../KEYSTORE-BACKUP-ME.txt` (gitignored). Lose either and you can never update
+> the listing — you would have to publish a new app under a new package name and
+> lose every install and review.
+
+### Why the JDK is pinned
+
+`android/gradle.properties` sets `org.gradle.java.home` to a JDK 21 in
+`~/.jdks/`. This is not optional: Gradle 8.11's bundled Groovy **cannot compile
+build scripts under JDK 25** ("unsupported class file major version 69"), and
+both your system JDK and Android Studio's bundled one are 25. Earlier builds
+only worked because the compiled script was cached — the moment you edit
+`build.gradle`, which every `versionCode` bump requires, it fails.
+
+If you ever move the project to another machine, install a JDK 21 there and
+update that path.
+
+### Every upload needs a higher versionCode
+
+Edit `android/app/build.gradle`, bump `versionCode` (an integer), optionally
+`versionName` (the human-facing string), rebuild.
 
 ## Play Store checklist
 

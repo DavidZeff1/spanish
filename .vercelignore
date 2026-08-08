@@ -9,3 +9,8 @@ tts/
 *.apk
 
 .DS_Store
+
+# NEVER deploy signing material - this file contains the keystore password
+*.keystore
+*.jks
+KEYSTORE-BACKUP-ME.txt
