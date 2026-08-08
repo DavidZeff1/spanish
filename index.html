@@ -2473,7 +2473,7 @@ function renderVoicePicker(){
   const devices = rankVoices(voicesFor(L.id), L.id);
   const packs = CLIPS[L.id] || [];
   sel.textContent = "";
-  const none = (!devices.length && !packs.length) || !!nativeTTS();
+  const none = !devices.length && !packs.length;
   sel.hidden = none; if(lbl) lbl.hidden = none;
   if(none) return;
 
@@ -2488,6 +2488,17 @@ function renderVoicePicker(){
     });
     sel.appendChild(g);
   }
+  if(!devices.length && nativeTTS()){
+    // Android manages its own voices, so there is nothing to enumerate — but the
+    // user still needs a way to switch recordings off
+    const g = document.createElement("optgroup");
+    g.label = "Device";
+    const o = document.createElement("option");
+    o.value = "dev:";
+    o.textContent = "Device voice · Android settings";
+    g.appendChild(o);
+    sel.appendChild(g);
+  }
   if(devices.length){
     const g = document.createElement("optgroup");
     g.label = "Device";
@@ -2499,18 +2510,16 @@ function renderVoicePicker(){
     });
     sel.appendChild(g);
   }
-  sel.value = CLIP_PACK[L.id] ? "clip:" + CLIP_PACK[L.id]
-            : (VOICES[L.id] ? "dev:" + VOICES[L.id].name : sel.options[0].value);
+  const want = CLIP_PACK[L.id] ? "clip:" + CLIP_PACK[L.id]
+             : (VOICES[L.id] ? "dev:" + VOICES[L.id].name : "dev:");
+  sel.value = want;
+  if(!sel.value && sel.options.length) sel.value = sel.options[0].value;
 }
-function pickVoices(){
-  if(!window.speechSynthesis) return;
-  const all = speechSynthesis.getVoices() || [];
-  if(!all.length) return;
-  // the app teaches Latin American Spanish and standard German
-  VOICES.es = bestVoice(all, "es");
-  VOICES.de = bestVoice(all, "de");
-  VOICES.he = bestVoice(all, "he");
-  // a recorded set is the better default where one exists; a saved choice beats both
+// Recorded packs have nothing to do with the speech engine, so this must run
+// unconditionally. Android WebView exposes no speechSynthesis at all, and when
+// this lived inside pickVoices() the packaged app never selected a pack and
+// silently ignored every bundled recording.
+function initVoicePrefs(){
   ["es","de","he"].forEach(function(id){
     if((CLIPS[id] || []).length && !CLIP_PACK[id]) CLIP_PACK[id] = CLIPS[id][0].id;
     let saved = null;
@@ -2520,12 +2529,32 @@ function pickVoices(){
       const want = saved.slice(5);
       if((CLIPS[id] || []).some(function(pk){ return pk.id === want; })) CLIP_PACK[id] = want;
     } else if(saved.indexOf("dev:") === 0){
-      const hit = voicesFor(id).filter(function(v){ return v.name === saved.slice(4); })[0];
-      if(hit){ VOICES[id] = hit; CLIP_PACK[id] = null; }
+      CLIP_PACK[id] = null;                     // an explicit "no recordings" choice
     }
   });
+}
+
+function pickVoices(){
+  if(window.speechSynthesis){
+    const all = speechSynthesis.getVoices() || [];
+    if(all.length){
+      // the app teaches Latin American Spanish and standard German
+      VOICES.es = bestVoice(all, "es");
+      VOICES.de = bestVoice(all, "de");
+      VOICES.he = bestVoice(all, "he");
+      // a saved device voice can only be resolved once the list exists
+      ["es","de","he"].forEach(function(id){
+        let saved = null;
+        try { saved = localStorage.getItem(voiceKey(id)); } catch(e){}
+        if(!saved || saved.indexOf("dev:") !== 0) return;
+        const hit = voicesFor(id).filter(function(v){ return v.name === saved.slice(4); })[0];
+        if(hit) VOICES[id] = hit;
+      });
+    }
+  }
   renderVoicePicker();
 }
+initVoicePrefs();
 if(window.speechSynthesis){
   pickVoices();
   speechSynthesis.addEventListener("voiceschanged", pickVoices);
@@ -2795,10 +2824,12 @@ $("voiceSel").addEventListener("change", function(){
     CLIP_PACK[L.id] = want.slice(5);
     clipsInstalled[L.id] = true; clipMisses[L.id] = 0;   // a new pack deserves a fresh try
   } else {
-    const picked = voicesFor(L.id).filter(function(v){ return v.name === want.slice(4); })[0];
-    if(!picked) return;
-    VOICES[L.id] = picked;
     CLIP_PACK[L.id] = null;                              // a device voice means no recordings
+    const name = want.slice(4);
+    if(name){
+      const picked = voicesFor(L.id).filter(function(v){ return v.name === name; })[0];
+      if(picked) VOICES[L.id] = picked;
+    }
   }
   try { localStorage.setItem(voiceKey(L.id), want); } catch(e){}
   say(L.verbs[state.verb].inf, "infinitive");            // one word, so the change is audible
