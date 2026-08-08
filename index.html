@@ -360,6 +360,8 @@ summary::after{content:"+"; color:var(--cobalt); font-size:var(--step-2); line-h
 details[open] summary::after{content:"−";}
 details[open] summary{border-bottom:1px solid var(--rule-soft);}
 .tablewrap{overflow-x:auto; padding:0 0 .4rem;}
+.sum-text{display:flex; flex-direction:column; gap:.1rem; min-width:0;}
+.sum-text small{color:var(--ink-faint); font-size:.86em; font-weight:400;}
 table{border-collapse:collapse; width:100%; min-width:560px; font-size:var(--step-sm);}
 th,td{text-align:left; padding:.5rem .8rem; border-bottom:1px solid var(--rule-soft); white-space:nowrap;}
 thead th{
@@ -615,6 +617,41 @@ body.sheet-open .settings{display:flex; animation:sheetIn .2s ease both;}
   .chip[aria-pressed="true"]{border-width:1.5px;}
   .filter{margin:0 0 5px; width:100%; padding:.65rem .75rem; border-radius:10px; font-size:.8rem;}
   .shuffle{width:100%; margin-top:.7rem; padding:.75rem; border-radius:11px;}
+
+  /* ---------- Forms: rows become cards, nothing scrolls sideways ----------
+     A 560px-wide table inside a phone means a horizontal scroll nested in a
+     vertical one, with the row label sliding out of view. Each row becomes a
+     self-contained card instead, every value carrying its own column name. */
+  #tables .tablewrap{overflow:visible; padding:0;}
+  #tables table{min-width:0; width:100%; border-collapse:separate; border-spacing:0;}
+  #tables thead{display:none;}
+  #tables tbody, #tables tbody tr, #tables tbody th, #tables tbody td{display:block;}
+  #tables tbody tr{
+    background:var(--surface); border:1px solid var(--rule);
+    border-radius:11px; padding:.6rem .7rem; margin-bottom:6px;
+  }
+  #tables tbody tr:last-child{margin-bottom:0;}
+  #tables tbody th{
+    border:0; padding:0 0 .4rem; font-size:var(--step-0);
+    display:flex; align-items:baseline; justify-content:space-between; gap:.7rem;
+  }
+  #tables tbody th small{display:inline; font-size:.62rem; text-align:right;}
+  #tables tbody td{
+    border:0; display:inline-block; white-space:nowrap;
+    padding:0 .85rem .2rem 0; font-size:.86rem; vertical-align:top;
+  }
+  #tables tbody td::before{
+    content:attr(data-label); margin-right:.28rem;
+    font-family:var(--f-mono); font-size:.56rem; letter-spacing:.04em;
+    color:var(--ink-faint); text-transform:lowercase;
+  }
+  #tables tbody td.irr::before{color:var(--ink-faint);}
+  #tables .he-cell .h{font-size:var(--step-0);}
+  #tables .he-cell .t{font-size:.56rem;}
+  #tables details{border-radius:11px; margin-bottom:.5rem;}
+  #tables summary{padding:.75rem .85rem; min-height:52px; font-size:.8rem; align-items:center;}
+  #tables .sum-text small{font-size:.68rem; line-height:1.35;}
+  #tables details[open] > .tablewrap{padding:.6rem .55rem .55rem;}
 
   /* ---------- settings become a bottom sheet ---------- */
   .settings{
@@ -3161,6 +3198,7 @@ function buildTable(el, rows, caption, cat, heads){
     tr.appendChild(head);
     r.forms.forEach(function(f, i){
       const td = document.createElement("td");
+      td.dataset.label = heads[i] || "";
       if(cat){
         const bt = document.createElement("button");
         bt.type = "button";
@@ -3267,6 +3305,7 @@ function buildPerfTable(el, verbs){
     tr.appendChild(h);
     const form = DE_AUX[v.aux][2] + " " + v.pp;
     const td = document.createElement("td");
+    td.dataset.label = "er/sie";
     const bt = document.createElement("button");
     bt.type = "button"; bt.className = "cell-btn"; bt.textContent = form;
     bt.title = "Hear \u201c" + form + "\u201d";
@@ -3275,6 +3314,7 @@ function buildPerfTable(el, verbs){
     if(v.aux === "sein") td.className = "irr";   // the ones worth memorising
     tr.appendChild(td);
     const m = document.createElement("td");
+    m.dataset.label = "meaning";
     m.textContent = "to " + v.en[0];
     tr.appendChild(m);
     tbody.appendChild(tr);
@@ -3309,6 +3349,7 @@ function buildHeTable(el, rows, caption, heads, cat){
     tr.appendChild(head);
     r.he.forEach(function(form, i){
       const td = document.createElement("td");
+      td.dataset.label = heads[i] || "";
       const b = document.createElement("button");
       b.type = "button";
       b.className = "he-cell";
@@ -3631,6 +3672,25 @@ document.addEventListener("keydown", function(e){
 window.addEventListener("resize", closePop);
 
 // static copy is annotated once; the live note is re-annotated after every render
+// split "Title — explanation" into a heading and a muted gloss, before the
+// glossary pass runs over them
+document.querySelectorAll("#tables summary").forEach(function(el){
+  const raw = el.textContent.trim();
+  const i = raw.indexOf(" — ");
+  const wrap = document.createElement("span");
+  wrap.className = "sum-text";
+  const head = document.createElement("b");
+  head.textContent = i < 0 ? raw : raw.slice(0, i);
+  wrap.appendChild(head);
+  if(i > -1){
+    const tail = document.createElement("small");
+    tail.textContent = raw.slice(i + 3);
+    wrap.appendChild(tail);
+  }
+  el.textContent = "";
+  el.appendChild(wrap);
+});
+
 document.querySelectorAll(".deck, .lede, .pat h3, .pat p, summary, footer p")
   .forEach(function(el){ annotate(el); });
 
