@@ -405,6 +405,33 @@ tbody tr:last-child th, tbody tr:last-child td{border-bottom:0;}
 .score{margin-left:auto; font-family:var(--f-mono); font-size:var(--step-xs); color:var(--ink-faint); font-variant-numeric:tabular-nums;}
 .score b{color:var(--jade); font-size:var(--step-1);}
 
+/* ---------- drill exercises ---------- */
+.drillmodes{margin-bottom:1rem; flex-wrap:wrap;}
+#sayBar, #autoBar{display:contents;}
+.drill-target{
+  font-family:var(--f-display); font-size:clamp(1.1rem,3vw,1.5rem); line-height:1.3;
+  margin:0 0 .8rem; color:var(--ink);
+}
+.drill-target.rtl{direction:rtl; text-align:right;}
+.drill-target .blank{
+  display:inline-block; min-width:3.4em; height:1em;
+  border-bottom:2.5px solid var(--ochre); margin:0 .15em; vertical-align:-.1em;
+}
+.drill-options{display:flex; flex-direction:column; gap:.45rem; margin:0 0 1rem;}
+.opt{
+  text-align:left; font:inherit; font-size:var(--step-0); color:var(--ink);
+  background:var(--surface-2); border:1px solid var(--rule); border-radius:9px;
+  padding:.7rem .85rem; cursor:pointer; min-height:46px;
+  transition:border-color .12s, background .12s;
+}
+.opt:hover:not(:disabled){border-color:var(--cobalt);}
+.opt:disabled{cursor:default;}
+.opt.rtl{direction:rtl; text-align:right;}
+.opt.right{border-color:var(--jade); background:var(--jade-soft); color:var(--jade); font-weight:600;}
+.opt.wrong{border-color:#B3261E; background:rgba(179,38,30,.12); color:#E4756E;}
+.opt .tick{float:right; font-family:var(--f-mono); font-size:var(--step-xs); opacity:.85;}
+.opt.rtl .tick{float:left;}
+
 /* ---------- chunks ---------- */
 .chunks{display:grid; gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:3px; overflow:hidden;
         grid-template-columns:repeat(auto-fill,minmax(268px,1fr));}
@@ -1281,18 +1308,34 @@ button, .chip, a{touch-action:manipulation;}
 <section id="drill">
   <div class="wrap">
     <p class="eyebrow">Practice</p>
-    <h2>Say it before you look</h2>
-    <p class="lede">Same engine, run backwards, in whichever language the tab is set to. Say your answer out loud first — recall you never voiced doesn't transfer to conversation.</p>
+    <h2>Four ways to practise</h2>
+    <p class="lede">The same engine run backwards, in whichever language the tab is set to. Each exercise trains something different — producing, conjugating, hearing, recognising.</p>
+
+    <div class="seg drillmodes" id="drillModes" role="group" aria-label="Exercise type">
+      <button type="button" data-dm="say"    aria-pressed="true">Say it</button>
+      <button type="button" data-dm="form"   aria-pressed="false">The form</button>
+      <button type="button" data-dm="listen" aria-pressed="false">Listen</button>
+      <button type="button" data-dm="choose" aria-pressed="false">Which one</button>
+    </div>
+
     <div class="drill">
-      <p class="drill-prompt">Say this in Spanish</p>
+      <p class="drill-prompt" id="drillPrompt">Say this in Spanish</p>
       <p class="drill-en" id="drillEn">—</p>
+      <p class="drill-target" id="drillTarget" hidden></p>
       <p class="drill-answer hidden" id="drillEs">—</p>
+      <div class="drill-options" id="drillOptions" hidden></div>
       <p class="drill-why" id="drillWhy"></p>
       <div class="drill-bar">
-        <button class="btn primary" id="revealBtn" type="button">Reveal</button>
-        <button class="btn" id="hearBtn" type="button">Hear it</button>
-        <button class="btn" id="gotItBtn" type="button">Got it →</button>
-        <button class="btn" id="missedBtn" type="button">Missed it →</button>
+        <span id="sayBar">
+          <button class="btn primary" id="revealBtn" type="button">Reveal</button>
+          <button class="btn" id="hearBtn" type="button">Hear it</button>
+          <button class="btn" id="gotItBtn" type="button">Got it →</button>
+          <button class="btn" id="missedBtn" type="button">Missed it →</button>
+        </span>
+        <span id="autoBar" hidden>
+          <button class="btn" id="replayBtn" type="button">Play again</button>
+          <button class="btn primary" id="nextBtn" type="button">Next →</button>
+        </span>
         <span class="score">Streak <b id="streak">0</b> · best <span id="best">0</span></span>
       </div>
     </div>
@@ -3415,35 +3458,211 @@ buildHeTable($("heTblFut"), HE_VERBS.map(function(v){
 }), "Future", HE_HEADS_CONJ, "future");
 
 /* ============================================================
-   DRILL
+   DRILL — four exercises over the same engine
+   Produce, conjugate, hear, recognise. The graded ones build their
+   wrong answers out of the SAME paradigm, so every distractor is a
+   form the learner might plausibly have reached for — never noise.
    ============================================================ */
 let streak = 0, best = 0, revealed = false, drillParts = null;
+let drillMode = "say", drillPlain = "", drillAnswered = false;
 
-function newCard(){
+const VERBAL_CATS = ["present","preterite","past","future","helper","gerund","participle"];
+function range(n){ const a = []; for(let i = 0; i < n; i++) a.push(i); return a; }
+function shuffled(a){
+  const x = a.slice();
+  for(let i = x.length - 1; i > 0; i--){ const j = rnd(i + 1); const t = x[i]; x[i] = x[j]; x[j] = t; }
+  return x;
+}
+function randomState(){
   let s;
   for(let guard = 0; guard < 30; guard++){
-    s = {
-      person: rnd(L.persons.length),
-      frame:  rnd(L.frames.length),
-      verb:   rnd(L.verbs.length),
-      comp:   0,
-      mode:   ["stmt","stmt","stmt","neg","q"][rnd(5)],
-      qword:  0
-    };
+    s = { person: rnd(L.persons.length), frame: rnd(L.frames.length), verb: rnd(L.verbs.length),
+          comp: 0, mode: ["stmt","stmt","stmt","neg","q"][rnd(5)], qword: 0 };
     const cs = L.verbs[s.verb].comps;
     s.comp = cs.length ? rnd(cs.length) : -1;
     if(s.mode === "q" && Math.random() < 0.4) s.qword = 1 + rnd(L.qwords.length - 1);
     if(!L.clash(L.frames[s.frame].id, s.comp >= 0 ? cs[s.comp] : null)) break;
   }
-  const r = L.assemble(s);
-  drillParts = r.parts;
+  return s;
+}
+function withState(st, over){ return Object.assign({}, st, over); }
+function verbalPart(parts){
+  for(let i = 0; i < parts.length; i++)
+    if(VERBAL_CATS.indexOf(parts[i].c) > -1) return parts[i];
+  return null;
+}
+function scoreAnswer(ok){
+  if(ok){ streak++; if(streak > best) best = streak; }
+  else streak = 0;
+  $("streak").textContent = streak;
+  $("best").textContent = best;
+}
+
+function clearCard(){
+  drillAnswered = false; revealed = false;
+  $("drillTarget").hidden = true;
+  $("drillOptions").hidden = true;
+  $("drillOptions").textContent = "";
+  $("drillEs").classList.add("hidden");
+  $("drillWhy").textContent = "";
+  $("revealBtn").textContent = "Reveal";
+  const auto = drillMode !== "say";
+  // .hidden only makes the answer's text transparent — it still occupies a grey
+  // slab, which looked like a fifth, empty option in the graded modes
+  $("drillEs").hidden = auto;
+  $("sayBar").hidden = auto;
+  $("autoBar").hidden = !auto;
+  $("replayBtn").hidden = drillMode !== "listen";
+  $("nextBtn").disabled = auto;                 // earn the next card by answering
+}
+
+function renderOptions(items, correct, rtl){
+  const host = $("drillOptions");
+  host.hidden = false;
+  host.textContent = "";
+  shuffled(items).forEach(function(txt){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt" + (rtl ? " rtl" : "");
+    b.dataset.val = txt;
+    b.textContent = txt;
+    b.addEventListener("click", function(){
+      if(drillAnswered) return;
+      drillAnswered = true;
+      const ok = txt === correct;
+      Array.prototype.forEach.call(host.children, function(x){
+        x.disabled = true;
+        const tick = document.createElement("span");
+        tick.className = "tick";
+        if(x.dataset.val === correct){ x.classList.add("right"); tick.textContent = "correct"; x.appendChild(tick); }
+        else if(x === b){ x.classList.add("wrong"); tick.textContent = "you"; x.appendChild(tick); }
+      });
+      scoreAnswer(ok);
+      $("nextBtn").disabled = false;
+      if(drillMode !== "listen") sayParts(drillParts, drillPlain);
+    });
+    host.appendChild(b);
+  });
+}
+
+/* ---- 1. produce it from the English, self-graded ---- */
+function cardSay(){
+  const st = randomState(), r = L.assemble(st);
+  drillParts = r.parts; drillPlain = r.esPlain;
+  $("drillPrompt").textContent = "Say this in " + L.nav;
   $("drillEn").textContent = r.en;
   $("drillEs").textContent = r.esPlain;
-  $("drillEs").classList.add("hidden");
-  $("drillWhy").textContent = L.frames[s.frame].recipe;
-  revealed = false;
-  $("revealBtn").textContent = "Reveal";
+  $("drillWhy").textContent = L.frames[st.frame].recipe;
 }
+
+/* ---- 2. which conjugated form fits the blank ---- */
+// Locate the form as a whole word, case-insensitively: a fronted verb in a
+// question is capitalised ("¿Comes…?" vs the part "comes"), and a naive
+// indexOf would also match inside a longer word ("es" inside "estamos").
+function blankOut(sentence, form){
+  const lit = form.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp("(^|[\\s¿])(" + lit + ")(?=[\\s.?!]|$)", "i");
+  const m = re.exec(sentence);
+  if(!m) return null;
+  const at = m.index + m[1].length;
+  return esc(sentence.slice(0, at)) + '<span class="blank"></span>' +
+         esc(sentence.slice(at + m[2].length));
+}
+
+function cardForm(){
+  let st, r, target = null, blanked = null;
+  for(let g = 0; g < 25 && !blanked; g++){
+    st = randomState(); r = L.assemble(st); target = verbalPart(r.parts);
+    if(target) blanked = blankOut(r.esPlain, target.t);
+  }
+  if(!blanked){ cardSay(); return; }
+  drillParts = r.parts; drillPlain = r.esPlain;
+  const correct = target.t;
+  const seen = {}; seen[correct] = 1;
+  const wrong = [];
+  // other persons of the same paradigm — the confusion learners actually make
+  shuffled(range(L.persons.length)).forEach(function(p){
+    if(wrong.length >= 3 || p === st.person) return;
+    const alt = verbalPart(L.assemble(withState(st, {person:p})).parts);
+    if(alt && !seen[alt.t]){ seen[alt.t] = 1; wrong.push(alt.t); }
+  });
+  // Hebrew's present has only four forms, so widen to other tenses when short
+  shuffled(range(L.frames.length)).forEach(function(f){
+    if(wrong.length >= 3 || f === st.frame) return;
+    const alt = verbalPart(L.assemble(withState(st, {frame:f})).parts);
+    if(alt && !seen[alt.t]){ seen[alt.t] = 1; wrong.push(alt.t); }
+  });
+  if(wrong.length < 3){ cardSay(); return; }
+
+  $("drillPrompt").textContent = "Which form fits?";
+  $("drillEn").textContent = r.en;
+  const t = $("drillTarget");
+  t.hidden = false; t.innerHTML = blanked;
+  t.classList.toggle("rtl", !!L.rtl);
+  $("drillWhy").textContent = L.frames[st.frame].recipe;
+  renderOptions([correct].concat(wrong), correct, false);
+}
+
+/* ---- 3. hear it, choose the meaning ---- */
+function cardListen(){
+  const st = randomState(), r = L.assemble(st);
+  drillParts = r.parts; drillPlain = r.esPlain;
+  const seen = {}; seen[r.en] = 1;
+  const wrong = [];
+  // vary who, then which verb: same shape, one thing changed
+  shuffled(range(L.persons.length)).forEach(function(p){
+    if(wrong.length >= 2 || p === st.person) return;
+    const alt = L.assemble(withState(st, {person:p}));
+    if(!seen[alt.en]){ seen[alt.en] = 1; wrong.push(alt.en); }
+  });
+  shuffled(range(L.verbs.length)).forEach(function(v){
+    if(wrong.length >= 3 || v === st.verb) return;
+    const cs = L.verbs[v].comps;
+    const alt = L.assemble(withState(st, {verb:v, comp: cs.length ? 0 : -1}));
+    if(!seen[alt.en]){ seen[alt.en] = 1; wrong.push(alt.en); }
+  });
+  if(wrong.length < 3){ cardSay(); return; }
+  $("drillPrompt").textContent = "What did you hear?";
+  $("drillEn").textContent = "🔊";
+  $("drillWhy").textContent = "";
+  renderOptions([r.en].concat(wrong), r.en, false);
+  sayParts(r.parts, r.esPlain);
+}
+
+/* ---- 4. read the English, recognise the right sentence ---- */
+function cardChoose(){
+  const st = randomState(), r = L.assemble(st);
+  drillParts = r.parts; drillPlain = r.esPlain;
+  const seen = {}; seen[r.esPlain] = 1;
+  const wrong = [];
+  // one slot changed at a time, so every wrong answer is nearly right
+  shuffled(range(L.persons.length)).forEach(function(p){
+    if(wrong.length >= 2 || p === st.person) return;
+    const alt = L.assemble(withState(st, {person:p}));
+    if(!seen[alt.esPlain]){ seen[alt.esPlain] = 1; wrong.push(alt.esPlain); }
+  });
+  shuffled(range(L.frames.length)).forEach(function(f){
+    if(wrong.length >= 3 || f === st.frame) return;
+    const cs = L.verbs[st.verb].comps;
+    if(L.clash(L.frames[f].id, st.comp >= 0 ? cs[st.comp] : null)) return;
+    const alt = L.assemble(withState(st, {frame:f}));
+    if(!seen[alt.esPlain]){ seen[alt.esPlain] = 1; wrong.push(alt.esPlain); }
+  });
+  if(wrong.length < 3){ cardSay(); return; }
+  $("drillPrompt").textContent = "Which one says this?";
+  $("drillEn").textContent = r.en;
+  $("drillWhy").textContent = "";
+  renderOptions([r.esPlain].concat(wrong), r.esPlain, !!L.rtl);
+}
+
+function newCard(){
+  clearCard();
+  if(drillMode === "form") cardForm();
+  else if(drillMode === "listen") cardListen();
+  else if(drillMode === "choose") cardChoose();
+  else cardSay();
+}
+
 function reveal(){
   $("drillEs").classList.remove("hidden");
   revealed = true;
@@ -3452,18 +3671,22 @@ function reveal(){
 }
 $("revealBtn").addEventListener("click", reveal);
 // hearing it without seeing it is the harder, better check
-$("hearBtn").addEventListener("click", function(){ sayParts(drillParts, $("drillEs").textContent); });
-$("gotItBtn").addEventListener("click", function(){
-  streak++;
-  if(streak > best) best = streak;
-  $("streak").textContent = streak;
-  $("best").textContent = best;
-  newCard();
-});
+$("hearBtn").addEventListener("click", function(){ sayParts(drillParts, drillPlain); });
+$("replayBtn").addEventListener("click", function(){ sayParts(drillParts, drillPlain); });
+$("nextBtn").addEventListener("click", newCard);
+$("gotItBtn").addEventListener("click", function(){ scoreAnswer(true); newCard(); });
 $("missedBtn").addEventListener("click", function(){
   if(!revealed){ reveal(); return; }
-  streak = 0;
-  $("streak").textContent = streak;
+  scoreAnswer(false);
+  newCard();
+});
+$("drillModes").addEventListener("click", function(e){
+  const b = e.target.closest("button[data-dm]");
+  if(!b) return;
+  drillMode = b.dataset.dm;
+  Array.prototype.forEach.call(this.children, function(x){
+    x.setAttribute("aria-pressed", x === b ? "true" : "false");
+  });
   newCard();
 });
 
