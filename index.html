@@ -266,9 +266,14 @@ h2{
 .shuffle:hover{border-color:var(--cobalt); color:var(--cobalt);}
 
 /* ---------- audio ---------- */
-.sentence{padding-right:3.2rem;}
-.play{
+.sentence{padding-right:4.7rem;}
+/* the card's two controls travel together, so the text only has to clear one gutter */
+.tile-tools{
   position:absolute; top:clamp(1.1rem,3.2vw,1.8rem); right:clamp(1rem,3.2vw,1.8rem);
+  display:flex; align-items:center; gap:.55rem; z-index:2;
+}
+.tile-tools .info{margin:0;}
+.play{
   width:2.5rem; height:2.5rem; border-radius:50%; display:grid; place-items:center;
   border:1px solid var(--cobalt); background:var(--surface); color:var(--cobalt);
   cursor:pointer; transition:background .15s, color .15s;
@@ -350,6 +355,15 @@ body[data-active="he"] [data-lang="es"], body[data-active="he"] [data-lang="de"]
 h2 .info, h3 .info, .sheet-title .info, .ctl-label .info, .drill-prompt .info{
   vertical-align:.05em; margin-left:.3rem;
 }
+/* inside a segmented button or an action button the mark rides with the label */
+.seg button .info, .btn .info, .shuffle .info, .langtabs button .info{
+  width:.95rem; height:.95rem; font-size:.52rem; margin-left:.4rem; vertical-align:.04em;
+}
+.seg button[aria-pressed="true"] .info, .langtabs button[aria-selected="true"] .info{
+  color:#fff; opacity:.75;
+}
+.btn.primary .info{color:#fff; opacity:.75;}
+.score .info{margin-left:.4rem; width:.95rem; height:.95rem; font-size:.52rem;}
 
 .tip{
   position:absolute; top:0; left:0; z-index:90;
@@ -360,10 +374,6 @@ h2 .info, h3 .info, .sheet-title .info, .ctl-label .info, .drill-prompt .info{
   transition:opacity .15s ease, transform .15s ease;
 }
 .tip[data-show="1"]{opacity:1; transform:none; pointer-events:auto;}
-/* A tip that merely followed the cursor must not become an obstacle: it opens
-   over the rows below the one you are pointing at, and you have to be able to
-   click straight through it. Pin it with the ⓘ to interact with it. */
-.tip[data-mode="hover"]{pointer-events:none;}
 .tip::after{                       /* the accent rail, in the hue of what you asked about */
   content:""; position:absolute; inset:0 auto 0 0; width:3px;
   background:var(--tip-hue,var(--cobalt)); border-radius:12px 0 0 12px;
@@ -783,6 +793,7 @@ body.sheet-open .settings{display:flex; animation:sheetIn .2s ease both;}
   /* --- everything tappable gets a real target --- */
   .btn, .seg button, .voicesel{min-height:42px;}
   .play{width:2.7rem; height:2.7rem;}
+  .seg button .info, .btn .info{width:1.05rem; height:1.05rem; font-size:.58rem;}
   .patterns, .chunks{grid-template-columns:1fr; border-radius:12px;}
   button.chunk{padding:.85rem .9rem; min-height:56px;}
   .drill{border-radius:12px; padding:1.1rem;}
@@ -808,12 +819,13 @@ body.sheet-open .settings{display:flex; animation:sheetIn .2s ease both;}
 
   .stage{position:static; padding:0; margin:0 0 .5rem; background:none;}
   .tile{padding:.8rem .85rem .75rem; border-radius:14px; cursor:pointer;}
-  .sentence{font-size:clamp(1.25rem,5.8vw,1.8rem); padding-right:2.6rem;}
-  .sentence.rtl{padding-right:2.6rem;}
+  .sentence{font-size:clamp(1.25rem,5.8vw,1.8rem); padding-right:4rem;}
+  .sentence.rtl{padding-right:4rem;}
   .gloss{margin-top:.45rem; padding-top:.45rem; font-size:.74rem;}
   .translit{margin-top:.35rem; font-size:.74rem;}
   .recipe{display:none;}                 /* the slot rail already names the parts */
-  .play{width:2.2rem; height:2.2rem; top:.7rem; right:.7rem; pointer-events:none;}
+  .tile-tools{top:.6rem; right:.6rem; gap:.4rem;}
+  .play{width:2.2rem; height:2.2rem; pointer-events:none;}   /* the whole card plays */
 
   /* mode is a primary control; it gets the full width */
   .controls{margin:0 0 .5rem; gap:.35rem;}
@@ -924,18 +936,18 @@ button, .chip, a{touch-action:manipulation;}
       <div class="brand" data-lang="he">Livnot <span>· לבנות משפטים</span></div>
       <div class="topbar-right">
         <div class="langtabs" role="tablist" aria-label="Language">
-          <button type="button" role="tab" data-lang-btn="es" aria-selected="true" data-tip="lang-es">Español</button>
-          <button type="button" role="tab" data-lang-btn="de" aria-selected="false" data-tip="lang-de">Deutsch</button>
-          <button type="button" role="tab" data-lang-btn="he" aria-selected="false" data-tip="lang-he">עברית</button>
+          <button type="button" role="tab" data-lang-btn="es" aria-selected="true" data-tip="lang-es">Español<span class="info" aria-hidden="true"></span></button>
+          <button type="button" role="tab" data-lang-btn="de" aria-selected="false" data-tip="lang-de">Deutsch<span class="info" aria-hidden="true"></span></button>
+          <button type="button" role="tab" data-lang-btn="he" aria-selected="false" data-tip="lang-he">עברית<span class="info" aria-hidden="true"></span></button>
         </div>
         <button class="gear" id="gearBtn" type="button" aria-label="Settings" data-tip="settings">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9.4 4a7.6 7.6 0 0 0-.14-1.4l2.05-1.6-2-3.46-2.42 1a7.6 7.6 0 0 0-2.42-1.4L16.1 2h-4l-.37 2.6a7.6 7.6 0 0 0-2.42 1.4l-2.42-1-2 3.46 2.05 1.6a7.7 7.7 0 0 0 0 2.8L2.89 14.4l2 3.46 2.42-1a7.6 7.6 0 0 0 2.42 1.4l.37 2.6h4l.37-2.6a7.6 7.6 0 0 0 2.42-1.4l2.42 1 2-3.46-2.05-1.6c.09-.46.14-.93.14-1.4z"/></svg>
         </button>
       </div>
     </div>
-    <h1 data-lang="es">Five slots, <span class="num" id="comboEs" data-tip="combo">48,600</span> sentences.</h1>
-    <h1 data-lang="de">Five slots, <span class="num" id="comboDe" data-tip="combo">42,840</span> sentences.</h1>
-    <h1 data-lang="he">Five slots, <span class="num" id="comboHe" data-tip="combo">20,000</span> sentences.</h1>
+    <h1 data-lang="es">Five slots, <span class="num" id="comboEs" data-tip="combo" data-tip-open="click">48,600</span> sentences.</h1>
+    <h1 data-lang="de">Five slots, <span class="num" id="comboDe" data-tip="combo" data-tip-open="click">42,840</span> sentences.</h1>
+    <h1 data-lang="he">Five slots, <span class="num" id="comboHe" data-tip="combo" data-tip-open="click">20,000</span> sentences.</h1>
     <p class="deck" data-lang="es">Everyday Spanish is a small machine with enormous output. Pick a piece from each column — <strong>who</strong>, <strong>when</strong>, <strong>which verb</strong>, <strong>what</strong> — and it assembles, correctly conjugated, every time.</p>
     <p class="deck" data-lang="he">Hebrew reshapes the machine twice over. The verb agrees with <strong>your own gender</strong>, so the WHO column carries it — and the present tense collapses to just <strong>four forms</strong> that ignore person entirely. Written right to left and without vowels, so every piece here shows its sound underneath.</p>
     <p class="deck" data-lang="de">German runs the same machine with one extra rule bolted on: the conjugated verb is welded to <strong>position two</strong>, and every non-finite part — infinitive, participle, separable prefix — waits at the <strong>very end</strong>. Both halves of that bracket are marked in the output.</p>
@@ -962,9 +974,12 @@ button, .chip, a{touch-action:manipulation;}
 
     <div class="stage">
       <div class="tile">
-        <button class="play" id="playBtn" type="button" aria-label="Hear this sentence" data-tip="play">
-          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-        </button>
+        <div class="tile-tools">
+          <button class="info" type="button" data-tip="card" aria-expanded="false" aria-label="About this card"></button>
+          <button class="play" id="playBtn" type="button" aria-label="Hear this sentence" data-tip="play">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          </button>
+        </div>
         <p class="sentence" id="out" data-tip="card">—</p>
         <p class="translit" id="translitOut" data-tip="translit" hidden></p>
         <p class="gloss" id="glossOut" data-tip="gloss">—</p>
@@ -975,9 +990,9 @@ button, .chip, a{touch-action:manipulation;}
     <div class="controls">
       <span class="ctl-label">Mode<button class="info" type="button" data-tip="mode" aria-expanded="false" aria-label="About sentence modes"></button></span>
       <div class="seg" id="modeSeg" role="group" aria-label="Sentence mode">
-        <button type="button" data-mode="stmt" aria-pressed="true"  data-tip="mode-stmt">Statement</button>
-        <button type="button" data-mode="neg"  aria-pressed="false" data-tip="mode-neg">Negative</button>
-        <button type="button" data-mode="q"    aria-pressed="false" data-tip="mode-q">Question</button>
+        <button type="button" data-mode="stmt" aria-pressed="true"  data-tip="mode-stmt">Statement<span class="info" aria-hidden="true"></span></button>
+        <button type="button" data-mode="neg"  aria-pressed="false" data-tip="mode-neg">Negative<span class="info" aria-hidden="true"></span></button>
+        <button type="button" data-mode="q"    aria-pressed="false" data-tip="mode-q">Question<span class="info" aria-hidden="true"></span></button>
       </div>
       <span class="ctl-label" id="qwLabel" hidden>Ask<button class="info" type="button" data-tip="qwords" aria-expanded="false" aria-label="About question words"></button></span>
       <div class="seg" id="qwSeg" role="group" aria-label="Question word" hidden></div>
@@ -988,9 +1003,9 @@ button, .chip, a{touch-action:manipulation;}
          now in the explainers, where it is available on demand rather than
          standing between the reader and the tool. -->
     <p class="lede audiohelp" style="margin:.9rem 0 1.4rem; font-size:var(--step-sm);">
-      Click any word to hear it, or ▶ for the whole sentence. Hover anything on this
-      page — or click an <span class="info-inline" aria-hidden="true">i</span> — for an
-      explanation of what it does, with examples.
+      Click any word to hear it, or ▶ for the whole sentence. Every control carries a
+      small <span class="info-inline" aria-hidden="true">i</span> — click it for a full
+      explanation of what that control does, with examples.
     </p>
 
     <div class="slotseg" id="slotSeg" role="tablist" aria-label="Which slot to edit">
@@ -1001,7 +1016,7 @@ button, .chip, a{touch-action:manipulation;}
     </div>
 
     <div class="builder-scroll" id="builderScroll">
-    <div class="note" id="noteOut" data-tip="note"></div>
+    <div class="note" id="noteOut" data-tip="note" data-tip-open="click"></div>
 
     <div class="rack" id="rack" data-slot="who">
       <div class="slot" data-hue="who">
@@ -1023,7 +1038,7 @@ button, .chip, a{touch-action:manipulation;}
       </div>
     </div>
 
-    <button class="shuffle" id="shuffleBtn" type="button" data-tip="shuffle">↻ Shuffle everything</button>
+    <button class="shuffle" id="shuffleBtn" type="button" data-tip="shuffle">↻ Shuffle everything<span class="info" aria-hidden="true"></span></button>
     </div>
   </div>
 </section>
@@ -1484,10 +1499,10 @@ button, .chip, a{touch-action:manipulation;}
     <p class="lede">The same engine run backwards, in whichever language the tab is set to. Each exercise trains something different — producing, conjugating, hearing, recognising.</p>
 
     <div class="seg drillmodes" id="drillModes" role="group" aria-label="Exercise type">
-      <button type="button" data-dm="say"    aria-pressed="true"  data-tip="dm-say">Say it</button>
-      <button type="button" data-dm="form"   aria-pressed="false" data-tip="dm-form">The form</button>
-      <button type="button" data-dm="listen" aria-pressed="false" data-tip="dm-listen">Listen</button>
-      <button type="button" data-dm="choose" aria-pressed="false" data-tip="dm-choose">Which one</button>
+      <button type="button" data-dm="say"    aria-pressed="true"  data-tip="dm-say">Say it<span class="info" aria-hidden="true"></span></button>
+      <button type="button" data-dm="form"   aria-pressed="false" data-tip="dm-form">The form<span class="info" aria-hidden="true"></span></button>
+      <button type="button" data-dm="listen" aria-pressed="false" data-tip="dm-listen">Listen<span class="info" aria-hidden="true"></span></button>
+      <button type="button" data-dm="choose" aria-pressed="false" data-tip="dm-choose">Which one<span class="info" aria-hidden="true"></span></button>
     </div>
 
     <div class="drill">
@@ -1499,16 +1514,16 @@ button, .chip, a{touch-action:manipulation;}
       <p class="drill-why" id="drillWhy"></p>
       <div class="drill-bar">
         <span id="sayBar">
-          <button class="btn primary" id="revealBtn" type="button" data-tip="drill-reveal">Reveal</button>
-          <button class="btn" id="hearBtn"   type="button" data-tip="drill-hear">Hear it</button>
-          <button class="btn" id="gotItBtn"  type="button" data-tip="drill-got">Got it →</button>
-          <button class="btn" id="missedBtn" type="button" data-tip="drill-missed">Missed it →</button>
+          <button class="btn primary" id="revealBtn" type="button" data-tip="drill-reveal"><span class="lbl">Reveal</span><span class="info" aria-hidden="true"></span></button>
+          <button class="btn" id="hearBtn"   type="button" data-tip="drill-hear">Hear it<span class="info" aria-hidden="true"></span></button>
+          <button class="btn" id="gotItBtn"  type="button" data-tip="drill-got">Got it →<span class="info" aria-hidden="true"></span></button>
+          <button class="btn" id="missedBtn" type="button" data-tip="drill-missed">Missed it →<span class="info" aria-hidden="true"></span></button>
         </span>
         <span id="autoBar" hidden>
-          <button class="btn" id="replayBtn" type="button" data-tip="drill-hear">Play again</button>
-          <button class="btn primary" id="nextBtn" type="button" data-tip="drill-got">Next →</button>
+          <button class="btn" id="replayBtn" type="button" data-tip="drill-hear">Play again<span class="info" aria-hidden="true"></span></button>
+          <button class="btn primary" id="nextBtn" type="button" data-tip="drill-got">Next →<span class="info" aria-hidden="true"></span></button>
         </span>
-        <span class="score" data-tip="drill-score">Streak <b id="streak">0</b> · best <span id="best">0</span></span>
+        <span class="score" data-tip="drill-score">Streak <b id="streak">0</b> · best <span id="best">0</span><button class="info" type="button" data-tip="drill-score" aria-expanded="false" aria-label="About the streak"></button></span>
       </div>
     </div>
   </div>
@@ -1548,7 +1563,7 @@ button, .chip, a{touch-action:manipulation;}
 
 <div class="settings" id="settings">
       <div class="sheet-grip" aria-hidden="true"></div>
-      <h3 class="sheet-title">Audio</h3>
+      <h3 class="sheet-title">Audio<button class="info" type="button" data-tip="settings" aria-expanded="false" aria-label="About settings"></button></h3>
       <div class="setting-row">
         <span class="ctl-label">Sound<button class="info" type="button" data-tip="sound" aria-expanded="false" aria-label="About the sound switch"></button></span>
         <button class="btn" id="audioBtn" type="button" aria-pressed="true" data-tip="sound">On</button>
@@ -3161,12 +3176,7 @@ function chip(label, sub, pressed, onClick, tipKey){
     b.dataset.tip = tipKey;              // hover or focus anywhere on the row explains it
     b.appendChild(infoDot());            // ...and on a touch screen, the dot does
   }
-  b.addEventListener("click", function(e){
-    // the dot explains, the rest of the row selects — and the dot's click must
-    // not reach the document, whose job there is to dismiss the explainer
-    if(tipKey && e.target.closest(".info")){ e.stopPropagation(); Tip.toggle(b, tipKey); return; }
-    onClick(e);
-  });
+  b.addEventListener("click", onClick);   // a click on the ⓘ never reaches here
   return b;
 }
 
@@ -3251,6 +3261,7 @@ function renderQWords(){
     b.textContent = q.id ? q.es.replace(/[\u00bf\u2026?]/g, "") : L.yesNo;
     b.setAttribute("aria-pressed", state.qword === i ? "true" : "false");
     b.dataset.tip = "qword:" + i;
+    b.appendChild(infoDot());
     b.addEventListener("click", function(){ state.qword = i; render(); });
     seg.appendChild(b);
   });
@@ -3422,10 +3433,7 @@ function setSlot(name){
   });
 }
 Array.prototype.forEach.call(document.getElementById("slotSeg").children, function(b){
-  b.addEventListener("click", function(e){
-    if(e.target.closest(".info")){ e.stopPropagation(); Tip.toggle(b, b.dataset.tip); return; }
-    setSlot(b.dataset.slot);
-  });
+  b.addEventListener("click", function(){ setSlot(b.dataset.slot); });
 });
 
 // the segmented control doubles as a read-out of what is currently chosen
@@ -3734,7 +3742,7 @@ function clearCard(){
   $("drillOptions").textContent = "";
   $("drillEs").classList.add("hidden");
   $("drillWhy").textContent = "";
-  $("revealBtn").textContent = "Reveal";
+  $("revealBtn").querySelector(".lbl").textContent = "Reveal";
   const auto = drillMode !== "say";
   // .hidden only makes the answer's text transparent — it still occupies a grey
   // slab, which looked like a fifth, empty option in the graded modes
@@ -3895,7 +3903,7 @@ function newCard(){
 function reveal(){
   $("drillEs").classList.remove("hidden");
   revealed = true;
-  $("revealBtn").textContent = "Shown";
+  $("revealBtn").querySelector(".lbl").textContent = "Shown";
   sayParts(drillParts, $("drillEs").textContent);
 }
 $("revealBtn").addEventListener("click", reveal);
@@ -3934,10 +3942,7 @@ $("drillModes").addEventListener("click", function(e){
     en.textContent = c[2] ? c[2] + " · " + c[1] : c[1];
     d.appendChild(es); d.appendChild(en);
     d.appendChild(infoDot());
-    d.addEventListener("click", function(e){
-      if(e.target.closest(".info")){ e.stopPropagation(); Tip.toggle(d, d.dataset.tip); return; }
-      say(c[0], "fixed-phrase", pack);
-    });
+    d.addEventListener("click", function(){ say(c[0], "fixed-phrase", pack); });
     grid.appendChild(d);
   });
 });
@@ -4130,9 +4135,8 @@ const Tip = (function(){
     what: ["var(--plum)",   "var(--plum-soft)"]
   };
 
-  let anchor = null, source = "", hoverT = 0, closeT = 0;
-  const phone   = function(){ return window.matchMedia("(max-width:760px)").matches; };
-  const pointer = function(){ return window.matchMedia("(hover:hover) and (pointer:fine)").matches; };
+  let anchor = null, source = "";
+  const phone = function(){ return window.matchMedia("(max-width:760px)").matches; };
 
   function paras(x){
     if(!x) return "";
@@ -4199,7 +4203,6 @@ const Tip = (function(){
   function open(node, key, how){
     const spec = resolveTip(key);
     if(!spec) return;
-    clearTimeout(closeT); clearTimeout(hoverT);
     if(anchor && anchor !== node) anchor.setAttribute("aria-expanded", "false");
     anchor = node; source = how || "click";
     el.dataset.mode = source;
@@ -4227,28 +4230,6 @@ const Tip = (function(){
   function toggle(node, key){
     if(anchor === node){ close(); return; }
     open(node, key, "click");
-  }
-
-  /* ---- hover, on a real pointer only ---- */
-  document.addEventListener("mouseover", function(e){
-    if(!pointer()) return;
-    if(el.contains(e.target)){ clearTimeout(closeT); return; }
-    const a = e.target.closest("[data-tip]");
-    if(!a){ if(source === "hover") scheduleClose(); return; }
-    if(a === anchor){ clearTimeout(closeT); return; }
-    clearTimeout(hoverT);
-    hoverT = setTimeout(function(){ open(a, a.dataset.tip, "hover"); }, 340);
-  });
-  document.addEventListener("mouseout", function(e){
-    if(!pointer()) return;
-    clearTimeout(hoverT);
-    const to = e.relatedTarget;
-    if(to && (el.contains(to) || (anchor && anchor.contains(to)))) return;
-    if(source === "hover") scheduleClose();
-  });
-  function scheduleClose(){
-    clearTimeout(closeT);
-    closeT = setTimeout(close, 220);
   }
 
   /* ---- keyboard: tabbing to a control explains it, clicking it does not ---- */
@@ -4294,15 +4275,26 @@ const Tip = (function(){
     e.stopPropagation();
   }, true);
 
-  /* ---- click: only the dedicated affordances toggle ---- */
+  /* ---- click: the ⓘ, and nothing else, opens an explanation ----
+     Captured at the document, so it runs before the control the mark sits
+     inside and can stop that control from firing. One handler covers every
+     ⓘ on the page — chips, pills, segmented buttons, headings alike. */
   document.addEventListener("click", function(e){
-    const t = e.target.closest(".info, .gterm");
-    if(t){
-      e.preventDefault();                 // inside <summary>, this stops the fold toggling
-      // a dot inside a chip carries no key of its own — the row it sits in does,
-      // and that row's own handler has already dealt with the click
-      const key = t.dataset.tip || (t.closest("[data-tip]") || {dataset:{}}).dataset.tip;
-      if(key) toggle(t.dataset.tip ? t : t.closest("[data-tip]"), key);
+    const dot = e.target.closest(".info");
+    if(!dot) return;
+    e.preventDefault();                   // inside <summary>, this stops the fold toggling
+    e.stopPropagation();                  // and the button it sits in must not act
+    // a mark inside a control carries no key of its own; the control does
+    const host = dot.dataset.tip ? dot : dot.closest("[data-tip]");
+    if(host && host.dataset.tip) toggle(host, host.dataset.tip);
+  }, true);
+
+  document.addEventListener("click", function(e){
+    // a glossary term, or anything whose click has no other job, explains itself
+    const t = e.target.closest(".gterm, [data-tip-open='click']");
+    if(t && t.dataset.tip){
+      e.preventDefault();
+      toggle(t, t.dataset.tip);
       return;
     }
     if(!el.contains(e.target)) close();
@@ -4691,7 +4683,7 @@ const UI_TIPS = {
         ["אני אוכל · אתה אוכל · הוא אוכל", "ani / ata / hu ochel — same verb, different pronoun"]]}),
   rtl: L.id === "he",
   live: tipPreview({}, "Your sentence right now"),
-  foot:"Tap a row to choose it and hear it. The list stays put — nothing jumps you forward." }; },
+  foot:"Tap a row to choose it and hear it; tap its ⓘ to read about it instead. The list stays put — nothing jumps you forward." }; },
 
 "slot-when": function(){ return {hue:"when", kicker:"Slot 2 of 4", title:"When / How", sub:"the frame",
   body: byLang({
@@ -4753,7 +4745,7 @@ const UI_TIPS = {
   body:["One list at a time on a phone. Each pill names its slot and shows what you currently have in it, so the row doubles as a running summary of the sentence.",
         "Choosing a piece deliberately does <em>not</em> move you on — you are usually comparing options, and being thrown forward after every tap makes that impossible. The next pill glows for a moment instead."],
   ex:[["Who → When → Action → What", "the order the sentence is assembled in"],
-      ["Tap a pill to switch slots", "hold an option to explain it without choosing it"]],
+      ["Tap a pill to switch slots", "tap the ⓘ on one to read about it instead"]],
   live: tipPreview({}, "Your sentence so far") }; },
 
 "mode": function(){ return {hue:"when", kicker:"Control", title:"Mode",
@@ -4826,8 +4818,12 @@ const UI_TIPS = {
 "card": function(){ return {hue:"who", kicker:"Output", title:"The sentence",
   body:["Everything on this screen feeds this card. It is assembled by the same rules the Patterns section describes, not looked up from a list — which is why the count in the headline runs to tens of thousands.",
         "Every combination is grammatically correct. Not every one is something a person would actually say."],
+  rows:[["the big line", "the sentence itself"],
+        ["EN", "the English, generated from the same pieces"],
+        ["HE", "the sound, where the spelling omits the vowels"],
+        ["the strip", "the parts, tinted by the slot each came from"]],
   live: tipPreview({}, "On the card right now"),
-  foot:"Tap the card to hear it."}; },
+  foot:"Tap anywhere on the card to hear it. Single words can play a recorded native speaker; a whole sentence always uses a device voice, because intonation runs across the phrase and cannot be spliced together from separate clips."}; },
 
 "gloss": function(){ return {hue:"who", kicker:"Output", title:"The English line",
   body:["Generated from the same pieces rather than translated, so it tracks the grammar exactly — tense, negation and question shape all follow along.",
@@ -5018,7 +5014,7 @@ const UI_TIPS = {
   foot:"Currently " + comboCount(L).toLocaleString("en-US") + " for " + L.nav + "." }; },
 "chunks":{kicker:"Section", title:"Fixed phrases",
   body:["These resist the builder on purpose. The grammar inside them is either irregular or beside the point, so taking them apart teaches you nothing and slows you down.",
-        "Memorise them as single units. Every one of them has its own explanation — click the ⓘ, or hold the card down."],
+        "Memorise them as single units. Every one of them has its own explanation — click the ⓘ on its card."],
   ex:[["Me llamo…", "literally “I call myself” — a reflexive you cannot drop"],
       ["Ya está.", "“that's it / done” — nothing in it generalises"]]},
 
@@ -5264,7 +5260,9 @@ document.querySelectorAll("#tables summary").forEach(function(el){
 });
 
 // every formula is written in the same notation, so one explanation covers them all
-document.querySelectorAll(".formula").forEach(function(el){ el.dataset.tip = "formula"; });
+document.querySelectorAll(".formula").forEach(function(el){
+  el.dataset.tip = "formula"; el.dataset.tipOpen = "click";
+});
 
 document.querySelectorAll(".deck, .lede, .pat h3, .pat p, summary, footer p")
   .forEach(function(el){ annotate(el); });
