@@ -161,7 +161,13 @@ h2{
 .sentence .qm{color:var(--ochre); display:inline-block;}
 .sentence .qm.spin{animation:flipin .45s cubic-bezier(.34,1.4,.5,1) both;}
 @keyframes flipin{from{transform:rotate(-180deg) scale(.5); opacity:0;} to{transform:none; opacity:1;}}
-@media (prefers-reduced-motion:reduce){ .sentence .qm.spin{animation:none;} }
+/* the sentence is the output of every control on the page; a short settle
+   makes clear which of your taps caused which change */
+.sentence.fresh, .gloss.fresh, .translit.fresh{animation:settle .26s ease both;}
+@keyframes settle{from{opacity:0; transform:translateY(3px);} to{opacity:1; transform:none;}}
+@media (prefers-reduced-motion:reduce){
+  .sentence .qm.spin, .sentence.fresh, .gloss.fresh, .translit.fresh{animation:none;}
+}
 
 .gloss{
   font-family:var(--f-mono); font-size:var(--step-sm); line-height:1.5;
@@ -220,14 +226,25 @@ h2{
 .slot[data-hue="when"] .slot-head h3{color:var(--jade);}
 .slot[data-hue="verb"] .slot-head h3{color:var(--ochre);}
 .slot[data-hue="what"] .slot-head h3{color:var(--plum);}
-.chips{display:flex; flex-direction:column; gap:2px; padding:.5rem; overflow-y:auto; max-height:330px; scrollbar-width:thin;}
+.chips{display:flex; flex-direction:column; gap:2px; padding:.5rem; overflow-y:auto; max-height:330px; scrollbar-width:thin; scrollbar-color:var(--rule) transparent;}
+.chips::-webkit-scrollbar{width:9px;}
+.chips::-webkit-scrollbar-thumb{background:var(--rule); border-radius:9px; border:3px solid var(--surface);}
+.chips::-webkit-scrollbar-thumb:hover{background:var(--ink-faint);}
 @media (max-width:520px){ .chips{max-height:210px;} }
 .chip{
-  display:flex; align-items:baseline; gap:.5rem; width:100%; text-align:left;
-  border:1px solid transparent; background:transparent; border-radius:2px;
-  padding:.4rem .55rem; cursor:pointer; color:var(--ink); font-family:inherit; font-size:var(--step-0);
-  line-height:1.35; transition:background .12s, border-color .12s;
+  position:relative; display:flex; align-items:baseline; gap:.5rem; width:100%; text-align:left;
+  border:1px solid transparent; background:transparent; border-radius:6px;
+  padding:.4rem .55rem .4rem .7rem; cursor:pointer; color:var(--ink); font-family:inherit; font-size:var(--step-0);
+  line-height:1.35; transition:background .12s, border-color .12s, color .12s;
 }
+/* the chosen row carries a rail in its slot's pigment — legible even to
+   someone who cannot separate the four background tints */
+.chip::before{
+  content:""; position:absolute; left:0; top:50%; transform:translateY(-50%) scaleY(0);
+  width:3px; height:calc(100% - 12px); border-radius:0 3px 3px 0;
+  background:currentColor; transition:transform .16s cubic-bezier(.34,1.3,.5,1);
+}
+.chip[aria-pressed="true"]::before{transform:translateY(-50%) scaleY(1);}
 .chip:hover{background:var(--surface-2); border-color:var(--rule);}
 .chip .en{font-family:var(--f-mono); font-size:var(--step-xs); color:var(--ink-faint); margin-left:auto; text-align:right; flex-shrink:0;}
 .chip[aria-pressed="true"]{border-color:currentColor;}
@@ -294,23 +311,159 @@ body[data-active="he"] [data-lang="es"], body[data-active="he"] [data-lang="de"]
 .gterm:hover, .gterm[aria-expanded="true"]{
   color:var(--cobalt); border-bottom-color:var(--cobalt); border-bottom-style:solid;
 }
-.gpop{
-  position:absolute; z-index:60;
-  background:var(--surface); border:1px solid var(--rule); border-top:3px solid var(--cobalt);
-  border-radius:3px; box-shadow:var(--shadow-tile); padding:.9rem 1rem;
+
+/* ============================================================
+   EXPLAINERS
+   One popover serves every explanation in the app — glossary terms,
+   slot headings, and each individual chip. It floats beside its anchor
+   on a pointer device and rises as a sheet on a phone, where there is
+   no room to float anything beside anything.
+   ============================================================ */
+.info{
+  --info-hue:var(--ink-faint);
+  flex:0 0 auto; display:inline-grid; place-items:center; margin-left:.15rem;
+  width:1.15rem; height:1.15rem; padding:0; border-radius:50%;
+  border:1px solid currentColor; background:transparent;
+  color:var(--ink-faint); opacity:.5; cursor:help;
+  font-family:var(--f-mono); font-size:.6rem; font-weight:700; line-height:1;
+  transition:opacity .14s, color .14s, background .14s, transform .14s;
 }
-.gpop h4{
-  margin:0 0 .4rem; font-family:var(--f-mono); font-size:var(--step-xs);
-  letter-spacing:.12em; text-transform:uppercase; color:var(--cobalt); font-weight:600;
+.info::before{content:"i";}
+.info:hover, .info[aria-expanded="true"]{
+  opacity:1; color:var(--info-hue); background:var(--surface); transform:scale(1.12);
 }
-.gpop p{margin:0; font-size:var(--step-sm); line-height:1.55; color:var(--ink);}
-.gpop .gex{margin-top:.65rem; padding-top:.65rem; border-top:1px dashed var(--rule);}
-.gpop .gex span{font-family:var(--f-display); font-size:var(--step-1); line-height:1.3; color:var(--ink); display:block;}
-.gpop .gex em{
-  font-family:var(--f-mono); font-style:normal; font-size:var(--step-xs);
-  color:var(--ink-faint); display:block; margin-top:.2rem;
+.chip .info{margin-left:.45rem;}
+/* the same mark, set inline in prose so the sentence can point at it */
+.info-inline{
+  display:inline-grid; place-items:center; width:1.1rem; height:1.1rem;
+  border:1px solid currentColor; border-radius:50%; color:var(--cobalt);
+  font-family:var(--f-mono); font-size:.6rem; font-weight:700; vertical-align:.02em;
 }
-.gpop .gex b{font-weight:400; color:var(--ochre); border-bottom:1.5px solid var(--ochre);}
+.chip:hover .info, .chip[aria-pressed="true"] .info{opacity:.85;}
+.chip[aria-pressed="true"] .info{color:currentColor;}
+.slot[data-hue="who"]  .info{--info-hue:var(--cobalt);}
+.slot[data-hue="when"] .info{--info-hue:var(--jade);}
+.slot[data-hue="verb"] .info{--info-hue:var(--ochre);}
+.slot[data-hue="what"] .info{--info-hue:var(--plum);}
+.slot-head .info{margin-left:.35rem; opacity:.65;}
+/* a heading's explainer sits on the baseline of the text it belongs to */
+h2 .info, h3 .info, .sheet-title .info, .ctl-label .info, .drill-prompt .info{
+  vertical-align:.05em; margin-left:.3rem;
+}
+
+.tip{
+  position:absolute; top:0; left:0; z-index:90;
+  width:min(390px, calc(100vw - 24px));
+  background:var(--surface); border:1px solid var(--rule);
+  border-radius:12px; box-shadow:var(--shadow-tile);
+  opacity:0; transform:translateY(-5px); pointer-events:none;
+  transition:opacity .15s ease, transform .15s ease;
+}
+.tip[data-show="1"]{opacity:1; transform:none; pointer-events:auto;}
+/* A tip that merely followed the cursor must not become an obstacle: it opens
+   over the rows below the one you are pointing at, and you have to be able to
+   click straight through it. Pin it with the ⓘ to interact with it. */
+.tip[data-mode="hover"]{pointer-events:none;}
+.tip::after{                       /* the accent rail, in the hue of what you asked about */
+  content:""; position:absolute; inset:0 auto 0 0; width:3px;
+  background:var(--tip-hue,var(--cobalt)); border-radius:12px 0 0 12px;
+}
+.tip-caret{
+  position:absolute; width:11px; height:11px; background:var(--surface);
+  border:1px solid var(--rule); transform:rotate(45deg);
+}
+.tip[data-side="below"] .tip-caret{top:-6.5px; border-width:1px 0 0 1px;}
+.tip[data-side="above"] .tip-caret{bottom:-6.5px; border-width:0 1px 1px 0;}
+.tip-inner{padding:.85rem 1rem .95rem 1.1rem; max-height:min(70vh,520px); overflow-y:auto; overscroll-behavior:contain;}
+.tip-kicker{
+  margin:0 0 .18rem; font-family:var(--f-mono); font-size:.6rem; font-weight:600;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--tip-hue,var(--cobalt));
+}
+.tip-title{
+  margin:0 0 .5rem; font-family:var(--f-display); font-weight:400;
+  font-size:var(--step-2); line-height:1.15; letter-spacing:-.01em; color:var(--ink);
+}
+.tip-title.rtl{direction:rtl; text-align:right;}
+.tip-title small{
+  display:block; margin-top:.12rem; font-family:var(--f-mono); font-size:.66rem;
+  letter-spacing:.04em; color:var(--ink-faint); direction:ltr; text-align:left;
+}
+.tip-prose{font-size:var(--step-sm); line-height:1.6; color:var(--ink-soft);}
+.tip-prose p{margin:0 0 .5rem;}
+.tip-prose p:last-child{margin-bottom:0;}
+.tip-prose b, .tip-prose strong{color:var(--ink); font-weight:650;}
+.tip-prose em{color:var(--ink); font-style:italic;}
+.tip-prose code{font-family:var(--f-mono); font-size:.9em; color:var(--ochre);}
+
+/* a small paradigm, when the answer is really a table */
+.tip-rows{
+  margin:.7rem 0 0; padding:.5rem .6rem; border-radius:7px; background:var(--surface-2);
+  display:grid; grid-template-columns:auto 1fr; gap:.18rem .7rem; align-items:baseline;
+}
+.tip-rows dt{
+  font-family:var(--f-mono); font-size:.62rem; letter-spacing:.05em;
+  color:var(--ink-faint); white-space:nowrap;
+}
+.tip-rows dd{margin:0; font-size:var(--step-sm); color:var(--ink); line-height:1.4;}
+.tip-rows dd.rtl{direction:rtl; text-align:right;}
+.tip-rows dd b{font-weight:600; color:var(--ochre);}   /* irregular */
+.tip-rows dd i{font-style:normal; color:var(--ink-faint); font-family:var(--f-mono); font-size:.64rem;}
+
+.tip-ex{list-style:none; margin:.7rem 0 0; padding:.7rem 0 0; border-top:1px dashed var(--rule); display:flex; flex-direction:column; gap:.5rem;}
+.tip-ex li{display:flex; flex-direction:column; gap:.1rem;}
+.tip-ex .f{font-family:var(--f-display); font-size:var(--step-1); line-height:1.3; color:var(--ink);}
+.tip-ex .f.rtl{direction:rtl; text-align:right;}
+.tip-ex .f b{font-weight:400; color:var(--ochre); border-bottom:1.5px solid var(--ochre);}
+.tip-ex .e{font-family:var(--f-mono); font-size:.66rem; line-height:1.45; color:var(--ink-faint);}
+
+/* what the sentence would actually become — the example that is never generic */
+.tip-live{
+  margin:.75rem 0 0; padding:.55rem .7rem; border-radius:8px;
+  background:var(--tip-soft,var(--cobalt-soft));
+}
+.tip-live .lbl{
+  display:block; font-family:var(--f-mono); font-size:.56rem; font-weight:600;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--tip-hue,var(--cobalt)); margin-bottom:.2rem;
+}
+.tip-live .f{font-family:var(--f-display); font-size:var(--step-1); line-height:1.25; color:var(--ink); display:block;}
+.tip-live .f.rtl{direction:rtl; text-align:right;}
+.tip-live .e{font-family:var(--f-mono); font-size:.66rem; color:var(--ink-soft); display:block; margin-top:.15rem;}
+.tip-foot{
+  margin:.7rem 0 0; padding-top:.55rem; border-top:1px dashed var(--rule);
+  font-family:var(--f-mono); font-size:.63rem; line-height:1.5; color:var(--ink-faint);
+}
+.tip-close{display:none;}
+.tip-grip{display:none;}
+
+@media (max-width:760px){
+  /* nothing floats on a phone — it comes up from the bottom, over a scrim */
+  .tip{
+    position:fixed; inset:auto 0 0 0; width:auto; max-width:none;
+    border:0; border-top:1px solid var(--rule); border-radius:16px 16px 0 0;
+    box-shadow:0 -14px 44px -18px rgba(0,0,0,.7);
+    transform:translateY(14px); padding-bottom:env(safe-area-inset-bottom);
+  }
+  .tip::after{inset:0 0 auto 0; width:auto; height:3px; border-radius:16px 16px 0 0;}
+  .tip-caret{display:none;}
+  .tip-grip{
+    display:block; width:36px; height:4px; border-radius:2px;
+    background:var(--rule); margin:.45rem auto .1rem;
+  }
+  .tip-inner{padding:.5rem 1.05rem .3rem; max-height:min(64vh,520px);}
+  .tip-close{
+    display:block; width:calc(100% - 2.1rem); margin:.7rem 1.05rem calc(.9rem + env(safe-area-inset-bottom));
+    font-family:var(--f-mono); font-size:var(--step-xs); letter-spacing:.08em; text-transform:uppercase;
+    padding:.7rem; border-radius:11px; border:1px solid var(--rule);
+    background:var(--surface-2); color:var(--ink); cursor:pointer;
+  }
+  .tip-scrim{position:fixed; inset:0; z-index:85; background:rgba(4,8,18,.45);}
+  .info{width:1.5rem; height:1.5rem; font-size:.68rem; opacity:.6;}
+  .chip .info{margin-left:.4rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  .tip{transition:opacity .01s;}
+  .tip[data-show="1"]{transform:none;}
+}
 
 /* ---------- Hebrew: right-to-left, and sound spelled out ---------- */
 .he-cell{background:none; border:0; padding:0; margin:0; cursor:pointer; text-align:left; font:inherit; color:inherit;}
@@ -435,7 +588,11 @@ tbody tr:last-child th, tbody tr:last-child td{border-bottom:0;}
 /* ---------- chunks ---------- */
 .chunks{display:grid; gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:3px; overflow:hidden;
         grid-template-columns:repeat(auto-fill,minmax(268px,1fr));}
-.chunk{background:var(--surface); padding:.8rem .95rem;}
+.chunk{background:var(--surface); padding:.8rem 2.2rem .8rem .95rem; position:relative;}
+.chunk .info{position:absolute; top:.72rem; right:.8rem; margin:0;}
+.chunk:hover .info{opacity:.85;}
+/* the verb filter can match nothing; say so rather than showing a blank column */
+.slot-empty{margin:.6rem .55rem; font-family:var(--f-mono); font-size:var(--step-xs); color:var(--ink-faint);}
 .chunk .es{font-family:var(--f-display); font-size:var(--step-1); line-height:1.3; display:block;}
 .chunk .en{font-family:var(--f-mono); font-size:var(--step-xs); color:var(--ink-faint); display:block; margin-top:.15rem;}
 
@@ -558,11 +715,18 @@ body.sheet-open .settings{display:flex; animation:sheetIn .2s ease both;}
     display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin-bottom:.6rem;
   }
   .slotseg button{
+    position:relative;
     display:flex; flex-direction:column; gap:1px; align-items:flex-start;
-    padding:.45rem .5rem; min-height:50px; overflow:hidden;
+    padding:.45rem 1.3rem .45rem .5rem; min-height:50px; overflow:hidden;
     border:1px solid var(--rule); border-radius:9px; background:var(--surface);
     font-family:var(--f-body); cursor:pointer; text-align:left;
   }
+  /* the slot headings are hidden on a phone, so the pill carries the explainer */
+  .slotseg .info{position:absolute; top:3px; right:3px; margin:0; width:1.35rem; height:1.35rem; font-size:.62rem;}
+  .slotseg button[data-slot="who"]  .info{--info-hue:var(--cobalt);}
+  .slotseg button[data-slot="when"] .info{--info-hue:var(--jade);}
+  .slotseg button[data-slot="verb"] .info{--info-hue:var(--ochre);}
+  .slotseg button[data-slot="what"] .info{--info-hue:var(--plum);}
   .slotseg b{
     font-family:var(--f-mono); font-size:.58rem; font-weight:600;
     letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint);
@@ -584,6 +748,15 @@ body.sheet-open .settings{display:flex; animation:sheetIn .2s ease both;}
   .slotseg button[data-slot="verb"][aria-selected="true"]{border-color:var(--ochre); background:var(--ochre-soft);}
   .slotseg button[data-slot="what"][aria-selected="true"]{border-color:var(--plum); background:var(--plum-soft);}
   .slotseg button[aria-selected="true"] em{color:var(--ink);}
+  /* Choosing a piece no longer moves you on — you stay put in case you want to
+     hear the alternatives. So the slot you'd sensibly visit next glows briefly
+     instead, which suggests the route without taking it for you. */
+  .slotseg button.next-hint{animation:nexthint 1.5s ease 1;}
+  @keyframes nexthint{
+    0%,100%{box-shadow:none;}
+    25%,55%{box-shadow:0 0 0 2px var(--rule), 0 0 0 4px var(--surface);}
+  }
+  @media (prefers-reduced-motion:reduce){ .slotseg button.next-hint{animation:none;} }
   /* a hairline of the slot's colour along the list it opens */
   .rack[data-slot="who"]  .slot[data-hue="who"],
   .rack[data-slot="when"] .slot[data-hue="when"],
@@ -751,27 +924,27 @@ button, .chip, a{touch-action:manipulation;}
       <div class="brand" data-lang="he">Livnot <span>· לבנות משפטים</span></div>
       <div class="topbar-right">
         <div class="langtabs" role="tablist" aria-label="Language">
-          <button type="button" role="tab" data-lang-btn="es" aria-selected="true">Español</button>
-          <button type="button" role="tab" data-lang-btn="de" aria-selected="false">Deutsch</button>
-          <button type="button" role="tab" data-lang-btn="he" aria-selected="false">עברית</button>
+          <button type="button" role="tab" data-lang-btn="es" aria-selected="true" data-tip="lang-es">Español</button>
+          <button type="button" role="tab" data-lang-btn="de" aria-selected="false" data-tip="lang-de">Deutsch</button>
+          <button type="button" role="tab" data-lang-btn="he" aria-selected="false" data-tip="lang-he">עברית</button>
         </div>
-        <button class="gear" id="gearBtn" type="button" aria-label="Settings">
+        <button class="gear" id="gearBtn" type="button" aria-label="Settings" data-tip="settings">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9.4 4a7.6 7.6 0 0 0-.14-1.4l2.05-1.6-2-3.46-2.42 1a7.6 7.6 0 0 0-2.42-1.4L16.1 2h-4l-.37 2.6a7.6 7.6 0 0 0-2.42 1.4l-2.42-1-2 3.46 2.05 1.6a7.7 7.7 0 0 0 0 2.8L2.89 14.4l2 3.46 2.42-1a7.6 7.6 0 0 0 2.42 1.4l.37 2.6h4l.37-2.6a7.6 7.6 0 0 0 2.42-1.4l2.42 1 2-3.46-2.05-1.6c.09-.46.14-.93.14-1.4z"/></svg>
         </button>
       </div>
     </div>
-    <h1 data-lang="es">Five slots, <span class="num" id="comboEs">48,600</span> sentences.</h1>
-    <h1 data-lang="de">Five slots, <span class="num" id="comboDe">42,840</span> sentences.</h1>
-    <h1 data-lang="he">Five slots, <span class="num" id="comboHe">20,000</span> sentences.</h1>
+    <h1 data-lang="es">Five slots, <span class="num" id="comboEs" data-tip="combo">48,600</span> sentences.</h1>
+    <h1 data-lang="de">Five slots, <span class="num" id="comboDe" data-tip="combo">42,840</span> sentences.</h1>
+    <h1 data-lang="he">Five slots, <span class="num" id="comboHe" data-tip="combo">20,000</span> sentences.</h1>
     <p class="deck" data-lang="es">Everyday Spanish is a small machine with enormous output. Pick a piece from each column — <strong>who</strong>, <strong>when</strong>, <strong>which verb</strong>, <strong>what</strong> — and it assembles, correctly conjugated, every time.</p>
     <p class="deck" data-lang="he">Hebrew reshapes the machine twice over. The verb agrees with <strong>your own gender</strong>, so the WHO column carries it — and the present tense collapses to just <strong>four forms</strong> that ignore person entirely. Written right to left and without vowels, so every piece here shows its sound underneath.</p>
     <p class="deck" data-lang="de">German runs the same machine with one extra rule bolted on: the conjugated verb is welded to <strong>position two</strong>, and every non-finite part — infinitive, participle, separable prefix — waits at the <strong>very end</strong>. Both halves of that bracket are marked in the output.</p>
     <nav class="jump">
-      <a href="#builder">Builder</a>
-      <a href="#patterns">12 patterns</a>
-      <a href="#tables">Conjugations</a>
-      <a href="#drill">Drill</a>
-      <a href="#chunks">Fixed phrases</a>
+      <a href="#builder"  data-tip="nav-builder">Builder</a>
+      <a href="#patterns" data-tip="nav-patterns">12 patterns</a>
+      <a href="#tables"   data-tip="nav-tables">Conjugations</a>
+      <a href="#drill"    data-tip="nav-drill">Drill</a>
+      <a href="#chunks"   data-tip="nav-chunks">Fixed phrases</a>
     </nav>
   </div>
 </header>
@@ -782,76 +955,75 @@ button, .chip, a{touch-action:manipulation;}
 <section id="builder">
   <div class="wrap">
     <p class="eyebrow">The machine</p>
-    <h2>Build a sentence</h2>
+    <h2>Build a sentence<button class="info" type="button" data-tip="nav-builder" aria-expanded="false" aria-label="About this screen"></button></h2>
     <p class="lede" data-lang="es">The ghosted pronoun is the one Spanish normally drops — the verb ending already says who. Everything else is live.</p>
     <p class="lede" data-lang="he">Hebrew keeps the pronoun, because in the present tense the verb alone cannot tell you who — only their gender. Swap between the two <em>ani</em> rows and watch the verb change.</p>
     <p class="lede" data-lang="de">German never drops the subject, so nothing is ghosted here. Watch the two ochre-underlined words instead — they're the bracket, and everything else is packed into the Mittelfeld between them.</p>
 
     <div class="stage">
       <div class="tile">
-        <button class="play" id="playBtn" type="button" aria-label="Hear this sentence">
+        <button class="play" id="playBtn" type="button" aria-label="Hear this sentence" data-tip="play">
           <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
         </button>
-        <p class="sentence" id="out">—</p>
-        <p class="translit" id="translitOut" hidden></p>
-        <p class="gloss" id="glossOut">—</p>
-        <div class="recipe" id="recipeOut"></div>
+        <p class="sentence" id="out" data-tip="card">—</p>
+        <p class="translit" id="translitOut" data-tip="translit" hidden></p>
+        <p class="gloss" id="glossOut" data-tip="gloss">—</p>
+        <div class="recipe" id="recipeOut" data-tip="recipe"></div>
       </div>
     </div>
 
     <div class="controls">
-      <span class="ctl-label">Mode</span>
+      <span class="ctl-label">Mode<button class="info" type="button" data-tip="mode" aria-expanded="false" aria-label="About sentence modes"></button></span>
       <div class="seg" id="modeSeg" role="group" aria-label="Sentence mode">
-        <button type="button" data-mode="stmt" aria-pressed="true">Statement</button>
-        <button type="button" data-mode="neg" aria-pressed="false">Negative</button>
-        <button type="button" data-mode="q" aria-pressed="false">Question</button>
+        <button type="button" data-mode="stmt" aria-pressed="true"  data-tip="mode-stmt">Statement</button>
+        <button type="button" data-mode="neg"  aria-pressed="false" data-tip="mode-neg">Negative</button>
+        <button type="button" data-mode="q"    aria-pressed="false" data-tip="mode-q">Question</button>
       </div>
-      <span class="ctl-label" id="qwLabel" hidden>Ask</span>
+      <span class="ctl-label" id="qwLabel" hidden>Ask<button class="info" type="button" data-tip="qwords" aria-expanded="false" aria-label="About question words"></button></span>
       <div class="seg" id="qwSeg" role="group" aria-label="Question word" hidden></div>
     </div>
 
 
+    <!-- The long version of this used to live here as six lines of prose. It is
+         now in the explainers, where it is available on demand rather than
+         standing between the reader and the tool. -->
     <p class="lede audiohelp" style="margin:.9rem 0 1.4rem; font-size:var(--step-sm);">
-      Click any word to hear it, or the ▶ to hear the whole sentence. The <b>Voice</b> menu
-      offers recorded native speakers for each language and your device's own voices; picking a
-      recorded one plays real recordings for every word, picking a device voice synthesises
-      everything. Sentences always use a device voice either way, because a concatenative
-      splice of separate word clips loses the intonation that has to run across the whole
-      phrase — a word recorded alone is in citation form, right for a single word and wrong
-      inside a sentence.
+      Click any word to hear it, or ▶ for the whole sentence. Hover anything on this
+      page — or click an <span class="info-inline" aria-hidden="true">i</span> — for an
+      explanation of what it does, with examples.
     </p>
 
     <div class="slotseg" id="slotSeg" role="tablist" aria-label="Which slot to edit">
-      <button type="button" role="tab" data-slot="who"  aria-selected="true"><b>Who</b><em id="segWho">—</em></button>
-      <button type="button" role="tab" data-slot="when" aria-selected="false"><b>When</b><em id="segWhen">—</em></button>
-      <button type="button" role="tab" data-slot="verb" aria-selected="false"><b>Action</b><em id="segVerb">—</em></button>
-      <button type="button" role="tab" data-slot="what" aria-selected="false"><b>What</b><em id="segWhat">—</em></button>
+      <button type="button" role="tab" data-slot="who"  aria-selected="true"  data-tip="slot-who"><b>Who</b><em id="segWho">—</em><span class="info" aria-hidden="true"></span></button>
+      <button type="button" role="tab" data-slot="when" aria-selected="false" data-tip="slot-when"><b>When</b><em id="segWhen">—</em><span class="info" aria-hidden="true"></span></button>
+      <button type="button" role="tab" data-slot="verb" aria-selected="false" data-tip="slot-verb"><b>Action</b><em id="segVerb">—</em><span class="info" aria-hidden="true"></span></button>
+      <button type="button" role="tab" data-slot="what" aria-selected="false" data-tip="slot-what"><b>What</b><em id="segWhat">—</em><span class="info" aria-hidden="true"></span></button>
     </div>
 
     <div class="builder-scroll" id="builderScroll">
-    <div class="note" id="noteOut"></div>
+    <div class="note" id="noteOut" data-tip="note"></div>
 
     <div class="rack" id="rack" data-slot="who">
       <div class="slot" data-hue="who">
-        <div class="slot-head"><h3 id="lblWho">Who</h3><span class="hint" id="lblWhoSub">sujeto</span></div>
+        <div class="slot-head"><h3><span id="lblWho">Who</span><button class="info" type="button" data-tip="slot-who" aria-expanded="false" aria-label="About the Who slot"></button></h3><span class="hint" id="lblWhoSub">sujeto</span></div>
         <div class="chips" id="slotWho"></div>
       </div>
       <div class="slot" data-hue="when">
-        <div class="slot-head"><h3 id="lblWhen">When / How</h3><span class="hint" id="lblWhenSub">marco</span></div>
+        <div class="slot-head"><h3><span id="lblWhen">When / How</span><button class="info" type="button" data-tip="slot-when" aria-expanded="false" aria-label="About the When slot"></button></h3><span class="hint" id="lblWhenSub">marco</span></div>
         <div class="chips" id="slotWhen"></div>
       </div>
       <div class="slot" data-hue="verb">
-        <div class="slot-head"><h3 id="lblVerb">Action</h3><span class="hint" id="lblVerbSub">verbo</span></div>
-        <input class="filter" id="verbFilter" type="search" placeholder="filter verbs…" aria-label="Filter verbs">
+        <div class="slot-head"><h3><span id="lblVerb">Action</span><button class="info" type="button" data-tip="slot-verb" aria-expanded="false" aria-label="About the Action slot"></button></h3><span class="hint" id="lblVerbSub">verbo</span></div>
+        <input class="filter" id="verbFilter" type="search" placeholder="filter verbs…" aria-label="Filter verbs" data-tip="filter">
         <div class="chips" id="slotVerb"></div>
       </div>
       <div class="slot" data-hue="what">
-        <div class="slot-head"><h3 id="lblWhat">What</h3><span class="hint" id="lblWhatSub">complemento</span></div>
+        <div class="slot-head"><h3><span id="lblWhat">What</span><button class="info" type="button" data-tip="slot-what" aria-expanded="false" aria-label="About the What slot"></button></h3><span class="hint" id="lblWhatSub">complemento</span></div>
         <div class="chips" id="slotWhat"></div>
       </div>
     </div>
 
-    <button class="shuffle" id="shuffleBtn" type="button">↻ Shuffle everything</button>
+    <button class="shuffle" id="shuffleBtn" type="button" data-tip="shuffle">↻ Shuffle everything</button>
     </div>
   </div>
 </section>
@@ -860,9 +1032,9 @@ button, .chip, a{touch-action:manipulation;}
 <section id="patterns">
   <div class="wrap">
     <p class="eyebrow">Structure</p>
-    <h2 data-lang="es">Twelve patterns that cover almost everything</h2>
-    <h2 data-lang="de">Twelve patterns that cover almost everything</h2>
-    <h2 data-lang="he">Twelve patterns that cover almost everything</h2>
+    <h2 data-lang="es">Twelve patterns that cover almost everything<button class="info" type="button" data-tip="patterns" aria-expanded="false" aria-label="About the patterns"></button></h2>
+    <h2 data-lang="de">Twelve patterns that cover almost everything<button class="info" type="button" data-tip="patterns" aria-expanded="false" aria-label="About the patterns"></button></h2>
+    <h2 data-lang="he">Twelve patterns that cover almost everything<button class="info" type="button" data-tip="patterns" aria-expanded="false" aria-label="About the patterns"></button></h2>
     <p class="lede" data-lang="es">These are the rules the builder is applying. Learn the pattern once and every verb inherits it.</p>
     <p class="lede" data-lang="he">Hebrew asks you to unlearn a few things English and Spanish both take for granted — starting with the verb <em>to be</em>, which simply is not there.</p>
     <p class="lede" data-lang="de">Word order carries more weight in German than endings do. These are the rules the builder is applying — get them and the vocabulary slots straight in.</p>
@@ -1240,64 +1412,64 @@ button, .chip, a{touch-action:manipulation;}
 <section id="tables">
   <div class="wrap">
     <p class="eyebrow">Reference</p>
-    <h2>The forms worth memorizing</h2>
+    <h2>The forms worth memorizing<button class="info" type="button" data-tip="tables" aria-expanded="false" aria-label="About the tables"></button></h2>
     <p class="lede" data-lang="es">Ochre marks a form that breaks the regular pattern. Start with the helpers — those ten rows carry more weight than every other table combined.</p>
     <p class="lede" data-lang="he">Every cell shows the Hebrew above its sound. The present table is deliberately short — four columns is the whole tense.</p>
     <p class="lede" data-lang="de">Ochre marks a form that breaks the regular pattern. Start with the helpers: nine rows that put every other verb at the end of the sentence, untouched.</p>
 
     <div data-lang="es">
       <details open>
-        <summary>The ten helpers — conjugate these and every other verb rides along</summary>
+        <summary data-tip="tbl-es-aux">The ten helpers — conjugate these and every other verb rides along</summary>
         <div class="tablewrap"><table id="tblAux"></table></div>
       </details>
       <details>
-        <summary>Present tense — the irregular verbs you'll hit daily</summary>
+        <summary data-tip="tbl-es-pres">Present tense — the irregular verbs you'll hit daily</summary>
         <div class="tablewrap"><table id="tblPres"></table></div>
       </details>
       <details>
-        <summary>Past tense (preterite) — completed actions</summary>
+        <summary data-tip="tbl-es-pret">Past tense (preterite) — completed actions</summary>
         <div class="tablewrap"><table id="tblPret"></table></div>
       </details>
       <details>
-        <summary>Regular endings — the default pattern</summary>
+        <summary data-tip="tbl-es-reg">Regular endings — the default pattern</summary>
         <div class="tablewrap"><table id="tblReg"></table></div>
       </details>
     </div>
 
     <div data-lang="he">
       <details open>
-        <summary>Present — the entire tense, in four columns</summary>
+        <summary data-tip="tbl-he-pres">Present — the entire tense, in four columns</summary>
         <div class="tablewrap"><table id="heTblPres"></table></div>
       </details>
       <details>
-        <summary>The five helpers — each also just four forms</summary>
+        <summary data-tip="tbl-he-aux">The five helpers — each also just four forms</summary>
         <div class="tablewrap"><table id="heTblAux"></table></div>
       </details>
       <details>
-        <summary>Past — person marked with endings</summary>
+        <summary data-tip="tbl-he-past">Past — person marked with endings</summary>
         <div class="tablewrap"><table id="heTblPast"></table></div>
       </details>
       <details>
-        <summary>Future — person marked with prefixes</summary>
+        <summary data-tip="tbl-he-fut">Future — person marked with prefixes</summary>
         <div class="tablewrap"><table id="heTblFut"></table></div>
       </details>
     </div>
 
     <div data-lang="de">
       <details open>
-        <summary>The nine helpers — modals and auxiliaries, the ones that open the bracket</summary>
+        <summary data-tip="tbl-de-aux">The nine helpers — modals and auxiliaries, the ones that open the bracket</summary>
         <div class="tablewrap"><table id="deTblAux"></table></div>
       </details>
       <details>
-        <summary>Perfekt — which auxiliary, and what participle (ochre = takes sein)</summary>
+        <summary data-tip="tbl-de-perf">Perfekt — which auxiliary, and what participle (ochre = takes sein)</summary>
         <div class="tablewrap"><table id="deTblPerf"></table></div>
       </details>
       <details>
-        <summary>Präsens — the stem-changing verbs, where du and er/sie shift the vowel, usually to an umlaut</summary>
+        <summary data-tip="tbl-de-pres">Präsens — the stem-changing verbs, where du and er/sie shift the vowel, usually to an umlaut</summary>
         <div class="tablewrap"><table id="deTblPres"></table></div>
       </details>
       <details>
-        <summary>Regular endings — the default pattern, plus a linking -e- after t/d and the sibilant rule</summary>
+        <summary data-tip="tbl-de-reg">Regular endings — the default pattern, plus a linking -e- after t/d and the sibilant rule</summary>
         <div class="tablewrap"><table id="deTblReg"></table></div>
       </details>
     </div>
@@ -1308,14 +1480,14 @@ button, .chip, a{touch-action:manipulation;}
 <section id="drill">
   <div class="wrap">
     <p class="eyebrow">Practice</p>
-    <h2>Four ways to practise</h2>
+    <h2>Four ways to practise<button class="info" type="button" data-tip="drill" aria-expanded="false" aria-label="About the exercises"></button></h2>
     <p class="lede">The same engine run backwards, in whichever language the tab is set to. Each exercise trains something different — producing, conjugating, hearing, recognising.</p>
 
     <div class="seg drillmodes" id="drillModes" role="group" aria-label="Exercise type">
-      <button type="button" data-dm="say"    aria-pressed="true">Say it</button>
-      <button type="button" data-dm="form"   aria-pressed="false">The form</button>
-      <button type="button" data-dm="listen" aria-pressed="false">Listen</button>
-      <button type="button" data-dm="choose" aria-pressed="false">Which one</button>
+      <button type="button" data-dm="say"    aria-pressed="true"  data-tip="dm-say">Say it</button>
+      <button type="button" data-dm="form"   aria-pressed="false" data-tip="dm-form">The form</button>
+      <button type="button" data-dm="listen" aria-pressed="false" data-tip="dm-listen">Listen</button>
+      <button type="button" data-dm="choose" aria-pressed="false" data-tip="dm-choose">Which one</button>
     </div>
 
     <div class="drill">
@@ -1327,16 +1499,16 @@ button, .chip, a{touch-action:manipulation;}
       <p class="drill-why" id="drillWhy"></p>
       <div class="drill-bar">
         <span id="sayBar">
-          <button class="btn primary" id="revealBtn" type="button">Reveal</button>
-          <button class="btn" id="hearBtn" type="button">Hear it</button>
-          <button class="btn" id="gotItBtn" type="button">Got it →</button>
-          <button class="btn" id="missedBtn" type="button">Missed it →</button>
+          <button class="btn primary" id="revealBtn" type="button" data-tip="drill-reveal">Reveal</button>
+          <button class="btn" id="hearBtn"   type="button" data-tip="drill-hear">Hear it</button>
+          <button class="btn" id="gotItBtn"  type="button" data-tip="drill-got">Got it →</button>
+          <button class="btn" id="missedBtn" type="button" data-tip="drill-missed">Missed it →</button>
         </span>
         <span id="autoBar" hidden>
-          <button class="btn" id="replayBtn" type="button">Play again</button>
-          <button class="btn primary" id="nextBtn" type="button">Next →</button>
+          <button class="btn" id="replayBtn" type="button" data-tip="drill-hear">Play again</button>
+          <button class="btn primary" id="nextBtn" type="button" data-tip="drill-got">Next →</button>
         </span>
-        <span class="score">Streak <b id="streak">0</b> · best <span id="best">0</span></span>
+        <span class="score" data-tip="drill-score">Streak <b id="streak">0</b> · best <span id="best">0</span></span>
       </div>
     </div>
   </div>
@@ -1346,7 +1518,7 @@ button, .chip, a{touch-action:manipulation;}
 <section id="chunks">
   <div class="wrap">
     <p class="eyebrow">Don't decompose these</p>
-    <h2>Twenty phrases to swallow whole</h2>
+    <h2>Twenty phrases to swallow whole<button class="info" type="button" data-tip="chunks" aria-expanded="false" aria-label="About the fixed phrases"></button></h2>
     <p class="lede">These resist the slot machine — the grammar inside them is either irregular or beside the point. Memorize them as single units and deploy them intact. Click any one to hear it.</p>
     <div class="chunks" id="chunkGridEs" data-lang="es"></div>
     <div class="chunks" id="chunkGridDe" data-lang="de"></div>
@@ -1357,19 +1529,19 @@ button, .chip, a{touch-action:manipulation;}
 </main>
 
 <nav class="bottomnav" id="bottomNav" aria-label="Sections">
-  <button type="button" data-screen="builder" aria-current="page">
+  <button type="button" data-screen="builder" data-tip="nav-builder" aria-current="page">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="12" height="3.2" rx="1.2"/><rect x="3" y="10.4" width="18" height="3.2" rx="1.2"/><rect x="3" y="15.8" width="9" height="3.2" rx="1.2"/></svg>
     <span>Build</span></button>
-  <button type="button" data-screen="patterns">
+  <button type="button" data-screen="patterns" data-tip="nav-patterns">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
     <span>Patterns</span></button>
-  <button type="button" data-screen="tables">
+  <button type="button" data-screen="tables" data-tip="nav-tables">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v3H3zM3 9h5v11H3zM10 9h11v3H10zM10 14h11v3H10zM10 19h11v1.5H10z"/></svg>
     <span>Forms</span></button>
-  <button type="button" data-screen="drill">
+  <button type="button" data-screen="drill" data-tip="nav-drill">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="2.8"/></svg>
     <span>Drill</span></button>
-  <button type="button" data-screen="chunks">
+  <button type="button" data-screen="chunks" data-tip="nav-chunks">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2z"/></svg>
     <span>Phrases</span></button>
 </nav>
@@ -1378,16 +1550,16 @@ button, .chip, a{touch-action:manipulation;}
       <div class="sheet-grip" aria-hidden="true"></div>
       <h3 class="sheet-title">Audio</h3>
       <div class="setting-row">
-        <span class="ctl-label">Sound</span>
-        <button class="btn" id="audioBtn" type="button" aria-pressed="true">On</button>
+        <span class="ctl-label">Sound<button class="info" type="button" data-tip="sound" aria-expanded="false" aria-label="About the sound switch"></button></span>
+        <button class="btn" id="audioBtn" type="button" aria-pressed="true" data-tip="sound">On</button>
       </div>
       <div class="setting-row">
-        <span class="ctl-label" id="voiceLbl">Voice</span>
-        <select class="voicesel" id="voiceSel" aria-label="Speech voice"></select>
+        <span class="ctl-label" id="voiceLbl">Voice<button class="info" type="button" data-tip="voice" aria-expanded="false" aria-label="About voices"></button></span>
+        <select class="voicesel" id="voiceSel" aria-label="Speech voice" data-tip="voice"></select>
       </div>
       <div class="setting-row theme-row">
-        <span class="ctl-label">Theme</span>
-        <button class="btn" id="themeBtn2" type="button">Switch</button>
+        <span class="ctl-label">Theme<button class="info" type="button" data-tip="theme" aria-expanded="false" aria-label="About the theme switch"></button></span>
+        <button class="btn" id="themeBtn2" type="button" data-tip="theme">Switch</button>
       </div>
       <button class="btn sheet-done" id="sheetDone" type="button">Done</button>
     </div>
@@ -2962,7 +3134,16 @@ let state = STATES.es;
 const $ = function(id){ return document.getElementById(id); };
 let prevMode = state.mode;
 
-function chip(label, sub, pressed, onClick){
+// The dot is a span, not a nested button — a button inside a button is invalid
+// and the parser would tear it out. Its click is separated by target instead.
+function infoDot(){
+  const d = document.createElement("span");
+  d.className = "info";
+  d.setAttribute("aria-hidden", "true");
+  return d;
+}
+
+function chip(label, sub, pressed, onClick, tipKey){
   const b = document.createElement("button");
   b.type = "button";
   b.className = "chip";
@@ -2976,7 +3157,16 @@ function chip(label, sub, pressed, onClick){
     s.textContent = sub;
     b.appendChild(s);
   }
-  b.addEventListener("click", onClick);
+  if(tipKey){
+    b.dataset.tip = tipKey;              // hover or focus anywhere on the row explains it
+    b.appendChild(infoDot());            // ...and on a touch screen, the dot does
+  }
+  b.addEventListener("click", function(e){
+    // the dot explains, the rest of the row selects — and the dot's click must
+    // not reach the document, whose job there is to dismiss the explainer
+    if(tipKey && e.target.closest(".info")){ e.stopPropagation(); Tip.toggle(b, tipKey); return; }
+    onClick(e);
+  });
   return b;
 }
 
@@ -2993,8 +3183,8 @@ function renderWho(){
   host.textContent = "";
   L.persons.forEach(function(p, i){
     host.appendChild(chip(p.es, p.sub || p.en, state.person === i, function(){
-      state.person = i; render(); say(p.es, "pronoun"); advanceSlot("who");
-    }));
+      state.person = i; render(); say(p.es, "pronoun"); hintNextSlot("who");
+    }, "person:" + i));
   });
 }
 
@@ -3005,9 +3195,9 @@ function renderWhen(){
     const label = L.frameLabel(f, state.person);
     const cat = L.frameCat(f);
     host.appendChild(chip(label, L.frameSub ? L.frameSub(f) : f.en, state.frame === i, function(){
-      state.frame = i; render(); advanceSlot("when");
+      state.frame = i; render(); hintNextSlot("when");
       if(label.indexOf("/") < 0) say(label, cat);   // "habe / bin" is two words, not one clip
-    }));
+    }, "frame:" + i));
   });
 }
 
@@ -3015,15 +3205,23 @@ function renderVerb(){
   const host = $("slotVerb");
   const q = $("verbFilter").value.trim().toLowerCase();
   host.textContent = "";
+  let shown = 0;
   L.verbs.forEach(function(v, i){
     if(q && v.inf.toLowerCase().indexOf(q) < 0 && v.en[0].indexOf(q) < 0) return;
+    shown++;
     const vsub = L.verbSub ? L.verbSub(v) : "to " + v.en[0];
     host.appendChild(chip(v.inf, vsub, state.verb === i, function(){
       state.verb = i;
       state.comp = L.verbs[i].comps.length ? 0 : -1;
-      render(); say(v.inf, "infinitive"); advanceSlot("verb");
-    }));
+      render(); say(v.inf, "infinitive"); hintNextSlot("verb");
+    }, "verb:" + i));
   });
+  if(!shown){
+    const empty = document.createElement("p");
+    empty.className = "slot-empty";
+    empty.textContent = "No verb matches \u201c" + $("verbFilter").value.trim() + "\u201d.";
+    host.appendChild(empty);
+  }
 }
 
 function renderWhat(){
@@ -3032,11 +3230,11 @@ function renderWhat(){
   const v = L.verbs[state.verb];
   host.appendChild(chip("\u2014 nothing \u2014", "", state.comp === -1, function(){
     state.comp = -1; render();
-  }));
+  }, "comp:none"));
   v.comps.forEach(function(c, i){
     host.appendChild(chip(c[0], L.compSub ? L.compSub(c) : c[1], state.comp === i, function(){
       state.comp = i; render(); say(c[0], "complement");
-    }));
+    }, "comp:" + i));
   });
 }
 
@@ -3052,11 +3250,13 @@ function renderQWords(){
     b.type = "button";
     b.textContent = q.id ? q.es.replace(/[\u00bf\u2026?]/g, "") : L.yesNo;
     b.setAttribute("aria-pressed", state.qword === i ? "true" : "false");
+    b.dataset.tip = "qword:" + i;
     b.addEventListener("click", function(){ state.qword = i; render(); });
     seg.appendChild(b);
   });
 }
 
+let lastOut = "";
 function renderOutput(){
   const r = L.assemble(state);
   $("out").innerHTML = r.esHTML;
@@ -3067,6 +3267,18 @@ function renderOutput(){
   $("glossOut").textContent = r.en;
   $("noteOut").innerHTML = r.note;
   annotate($("noteOut"));
+
+  // a short settle, but only when the words actually changed — re-rendering
+  // for an unrelated reason should not make the card twitch
+  if(r.esPlain !== lastOut){
+    lastOut = r.esPlain;
+    ["out", "glossOut", "translitOut"].forEach(function(id){
+      const el = $(id);
+      el.classList.remove("fresh");
+      void el.offsetWidth;
+      el.classList.add("fresh");
+    });
+  }
 
   const rec = $("recipeOut");
   rec.textContent = "";
@@ -3100,16 +3312,30 @@ function render(){
   renderWhat();
   renderQWords();
   renderOutput();
+  // the chips were all just replaced; an open explainer may be pointing at a
+  // node that no longer exists
+  Tip.reconcile();
 }
 
 function rnd(n){ return Math.floor(Math.random() * n); }
 
-// on a phone the slots are a sequence, so choosing one moves you to the next
+// Choosing a piece deliberately does NOT move you to the next slot. You are
+// usually comparing options — tapping through several persons to hear how the
+// verb ending shifts — and being thrown into the next list after every tap
+// makes that impossible. The next slot glows for a moment instead.
 const SLOT_ORDER = ["who", "when", "verb", "what"];
-function advanceSlot(from){
+let hintTimer = 0;
+function hintNextSlot(from){
   if(!window.matchMedia || !window.matchMedia("(max-width:760px)").matches) return;
   const i = SLOT_ORDER.indexOf(from);
-  if(i > -1 && i < SLOT_ORDER.length - 1) setSlot(SLOT_ORDER[i + 1]);
+  if(i < 0 || i >= SLOT_ORDER.length - 1) return;
+  const btn = $("slotSeg").querySelector('[data-slot="' + SLOT_ORDER[i + 1] + '"]');
+  if(!btn) return;
+  clearTimeout(hintTimer);
+  btn.classList.remove("next-hint");
+  void btn.offsetWidth;                       // restart the animation on a repeat tap
+  btn.classList.add("next-hint");
+  hintTimer = setTimeout(function(){ btn.classList.remove("next-hint"); }, 1600);
 }
 
 $("modeSeg").addEventListener("click", function(e){
@@ -3196,7 +3422,10 @@ function setSlot(name){
   });
 }
 Array.prototype.forEach.call(document.getElementById("slotSeg").children, function(b){
-  b.addEventListener("click", function(){ setSlot(b.dataset.slot); });
+  b.addEventListener("click", function(e){
+    if(e.target.closest(".info")){ e.stopPropagation(); Tip.toggle(b, b.dataset.tip); return; }
+    setSlot(b.dataset.slot);
+  });
 });
 
 // the segmented control doubles as a read-out of what is currently chosen
@@ -3695,16 +3924,20 @@ $("drillModes").addEventListener("click", function(e){
    ============================================================ */
 [[$("chunkGridEs"), ES], [$("chunkGridDe"), DE], [$("chunkGridHe"), HE]].forEach(function(pair){
   const grid = pair[0], pack = pair[1];
-  pack.chunks.forEach(function(c){
+  pack.chunks.forEach(function(c, i){
     const d = document.createElement("button");
     d.type = "button";
     d.className = "chunk";
-    d.title = "Hear it";
+    d.dataset.tip = "chunk:" + pack.id + ":" + i;
     const es = document.createElement("span"); es.className = "es"; es.textContent = c[0];
     const en = document.createElement("span"); en.className = "en";
     en.textContent = c[2] ? c[2] + " · " + c[1] : c[1];
     d.appendChild(es); d.appendChild(en);
-    d.addEventListener("click", function(){ say(c[0], "fixed-phrase", pack); });
+    d.appendChild(infoDot());
+    d.addEventListener("click", function(e){
+      if(e.target.closest(".info")){ e.stopPropagation(); Tip.toggle(d, d.dataset.tip); return; }
+      say(c[0], "fixed-phrase", pack);
+    });
     grid.appendChild(d);
   });
 });
@@ -3808,7 +4041,7 @@ const GLOSSARY = {
     ex:["¿Tienes tiempo? ↗","the rise is what makes it a question"]},
   hochdeutsch:{term:"Hochdeutsch", match:/\bHochdeutsch\b/,
     def:"Standard German, as opposed to regional dialect. What you hear on the news and what these tables give you.",
-    ex:["",""]},
+    ex:["Ich <b>habe</b> · Bavarian <em>i hob</em>","the standard form, and one of many local ones"]},
   vosotros:{term:"vosotros", match:/\bvosotros\b/i,
     def:"Spain's informal “you plural”, with its own endings. Latin America uses ustedes instead, which reuses the third-person-plural form — so this app leaves vosotros out.",
     ex:["<b>coméis</b> (Spain) · <b>comen</b> (Latin America)","you all eat"]},
@@ -3818,7 +4051,7 @@ const GLOSSARY = {
 };
 
 const G_SKIP = ".sentence, .gloss, .formula, .ex, .chip, .piece, .cell-btn, .recipe, " +
-               "table, code, .gterm, .gpop, .jump, .brand, .langtabs, .seg, .chunk, .slot-head";
+               "table, code, .gterm, .tip, .info, .jump, .brand, .langtabs, .seg, .chunk, .slot-head";
 
 function annotate(root){
   const used = new Set();
@@ -3853,6 +4086,7 @@ function annotate(root){
       b.type = "button";
       b.className = "gterm";
       b.dataset.g = key;
+      b.dataset.tip = "gloss:" + key;
       b.setAttribute("aria-expanded", "false");
       b.textContent = m[0];
       rest.parentNode.insertBefore(b, rest);
@@ -3861,64 +4095,1143 @@ function annotate(root){
   }
 }
 
-/* ---- the popover ---- */
-const gpop = document.createElement("div");
-gpop.className = "gpop";
-gpop.id = "gpop";
-gpop.hidden = true;
-gpop.setAttribute("role", "dialog");
-document.body.appendChild(gpop);
-let gOpen = null;
+/* ============================================================
+   EXPLAINERS — the engine
+   One popover, every explanation. It floats beside its anchor where
+   there is a pointer and rises as a sheet where there isn't. Opened by
+   hover, by keyboard focus, by clicking an ⓘ, or by holding a control
+   down on a touch screen — the last of those matters, because a chip's
+   tap already means "choose me" and cannot also mean "explain".
+   ============================================================ */
+const Tip = (function(){
+  const el = document.createElement("div");
+  el.className = "tip";
+  el.id = "tipPop";
+  el.setAttribute("role", "tooltip");
+  el.hidden = true;
+  el.innerHTML =
+    '<span class="tip-caret" aria-hidden="true"></span>' +
+    '<div class="tip-grip" aria-hidden="true"></div>' +
+    '<div class="tip-inner"></div>' +
+    '<button class="tip-close" type="button">Close</button>';
+  const inner = el.querySelector(".tip-inner");
+  const caret = el.querySelector(".tip-caret");
+  document.body.appendChild(el);
 
-function closePop(){
-  if(!gOpen) return;
-  gOpen.setAttribute("aria-expanded", "false");
-  gOpen = null;
-  gpop.hidden = true;
-}
-function openPop(btn){
-  const g = GLOSSARY[btn.dataset.g];
-  if(!g) return;
-  let html = '<h4>' + g.term + '</h4><p>' + g.def + '</p>';
-  if(g.ex && (g.ex[0] || g.ex[1])){
-    html += '<p class="gex">' + (g.ex[0] ? '<span>' + g.ex[0] + '</span>' : '') +
-            (g.ex[1] ? '<em>' + g.ex[1] + '</em>' : '') + '</p>';
+  const scrim = document.createElement("div");
+  scrim.className = "tip-scrim";
+  scrim.hidden = true;
+  document.body.appendChild(scrim);
+
+  const HUES = {
+    who:  ["var(--cobalt)", "var(--cobalt-soft)"],
+    when: ["var(--jade)",   "var(--jade-soft)"],
+    verb: ["var(--ochre)",  "var(--ochre-soft)"],
+    what: ["var(--plum)",   "var(--plum-soft)"]
+  };
+
+  let anchor = null, source = "", hoverT = 0, closeT = 0;
+  const phone   = function(){ return window.matchMedia("(max-width:760px)").matches; };
+  const pointer = function(){ return window.matchMedia("(hover:hover) and (pointer:fine)").matches; };
+
+  function paras(x){
+    if(!x) return "";
+    const list = Array.isArray(x) ? x : [x];
+    return list.map(function(p){ return "<p>" + p + "</p>"; }).join("");
   }
-  gpop.innerHTML = html;
-  gpop.hidden = false;
-  btn.setAttribute("aria-expanded", "true");
-  gOpen = btn;
 
-  const r = btn.getBoundingClientRect();
-  const w = Math.min(360, window.innerWidth - 24);
-  gpop.style.width = w + "px";
-  let left = r.left + window.scrollX + r.width / 2 - w / 2;
-  left = Math.max(window.scrollX + 12, Math.min(left, window.scrollX + window.innerWidth - w - 12));
-  gpop.style.left = left + "px";
-  // below when there is room, above when there isn't
-  const h = gpop.offsetHeight;
-  const below = r.bottom + 10 + h < window.innerHeight;
-  gpop.style.top = (below ? r.bottom + window.scrollY + 10
-                          : r.top + window.scrollY - h - 10) + "px";
+  function draw(spec){
+    const hue = HUES[spec.hue] || HUES.who;
+    el.style.setProperty("--tip-hue", hue[0]);
+    el.style.setProperty("--tip-soft", hue[1]);
+    let h = "";
+    if(spec.kicker) h += '<p class="tip-kicker">' + spec.kicker + "</p>";
+    if(spec.title){
+      h += '<h4 class="tip-title' + (spec.rtl ? " rtl" : "") + '">' + spec.title +
+           (spec.sub ? "<small>" + spec.sub + "</small>" : "") + "</h4>";
+    }
+    if(spec.body) h += '<div class="tip-prose">' + paras(spec.body) + "</div>";
+    if(spec.rows && spec.rows.length){
+      h += '<dl class="tip-rows">' + spec.rows.map(function(r){
+        return "<dt>" + r[0] + "</dt><dd" + (spec.rtl ? ' class="rtl"' : "") + ">" +
+               (r[2] ? "<b>" + r[1] + "</b>" : r[1]) +
+               (r[3] ? " <i>" + r[3] + "</i>" : "") + "</dd>";
+      }).join("") + "</dl>";
+    }
+    if(spec.ex && spec.ex.length){
+      h += '<ul class="tip-ex">' + spec.ex.map(function(x){
+        return '<li><span class="f' + (spec.rtl ? " rtl" : "") + '">' + x[0] + "</span>" +
+               (x[1] ? '<span class="e">' + x[1] + "</span>" : "") + "</li>";
+      }).join("") + "</ul>";
+    }
+    if(spec.live){
+      h += '<div class="tip-live"><span class="lbl">' + (spec.live.lbl || "Gives you") + "</span>" +
+           '<span class="f' + (spec.live.rtl ? " rtl" : "") + '">' + spec.live.html + "</span>" +
+           (spec.live.translit ? '<span class="e">' + esc(spec.live.translit) + "</span>" : "") +
+           '<span class="e">' + esc(spec.live.en) + "</span></div>";
+    }
+    if(spec.foot) h += '<p class="tip-foot">' + spec.foot + "</p>";
+    inner.innerHTML = h;
+    inner.scrollTop = 0;
+  }
+
+  function place(){
+    if(phone()){
+      el.style.left = ""; el.style.top = "";
+      el.dataset.side = "sheet";
+      return;
+    }
+    const r = anchor.getBoundingClientRect();
+    const w = el.offsetWidth;
+    let left = r.left + window.scrollX + r.width / 2 - w / 2;
+    left = Math.max(window.scrollX + 12,
+                    Math.min(left, window.scrollX + document.documentElement.clientWidth - w - 12));
+    el.style.left = left + "px";
+    const h = el.offsetHeight;
+    const below = r.bottom + 14 + h < window.innerHeight || r.top < h + 14;
+    el.style.top = (below ? r.bottom + window.scrollY + 12
+                          : r.top + window.scrollY - h - 12) + "px";
+    el.dataset.side = below ? "below" : "above";
+    const cx = r.left + window.scrollX + r.width / 2 - left - 5.5;
+    caret.style.left = Math.max(14, Math.min(cx, w - 25)) + "px";
+  }
+
+  function open(node, key, how){
+    const spec = resolveTip(key);
+    if(!spec) return;
+    clearTimeout(closeT); clearTimeout(hoverT);
+    if(anchor && anchor !== node) anchor.setAttribute("aria-expanded", "false");
+    anchor = node; source = how || "click";
+    el.dataset.mode = source;
+    if(node.hasAttribute("aria-expanded")) node.setAttribute("aria-expanded", "true");
+    node.setAttribute("aria-describedby", "tipPop");   // a screen reader reads it with the control
+    draw(spec);
+    el.hidden = false;
+    el.dataset.show = "0";
+    place();                       // reads offsetWidth/Height, so the hidden
+    void el.offsetHeight;          // state is already flushed — the transition
+    el.dataset.show = "1";         // still runs, without waiting on a frame
+    scrim.hidden = !phone();
+  }
+
+  function close(){
+    if(!anchor) return;
+    if(anchor.hasAttribute("aria-expanded")) anchor.setAttribute("aria-expanded", "false");
+    anchor.removeAttribute("aria-describedby");
+    anchor = null; source = "";
+    el.dataset.show = "0";
+    el.hidden = true;
+    scrim.hidden = true;
+  }
+
+  function toggle(node, key){
+    if(anchor === node){ close(); return; }
+    open(node, key, "click");
+  }
+
+  /* ---- hover, on a real pointer only ---- */
+  document.addEventListener("mouseover", function(e){
+    if(!pointer()) return;
+    if(el.contains(e.target)){ clearTimeout(closeT); return; }
+    const a = e.target.closest("[data-tip]");
+    if(!a){ if(source === "hover") scheduleClose(); return; }
+    if(a === anchor){ clearTimeout(closeT); return; }
+    clearTimeout(hoverT);
+    hoverT = setTimeout(function(){ open(a, a.dataset.tip, "hover"); }, 340);
+  });
+  document.addEventListener("mouseout", function(e){
+    if(!pointer()) return;
+    clearTimeout(hoverT);
+    const to = e.relatedTarget;
+    if(to && (el.contains(to) || (anchor && anchor.contains(to)))) return;
+    if(source === "hover") scheduleClose();
+  });
+  function scheduleClose(){
+    clearTimeout(closeT);
+    closeT = setTimeout(close, 220);
+  }
+
+  /* ---- keyboard: tabbing to a control explains it, clicking it does not ---- */
+  document.addEventListener("focusin", function(e){
+    const a = e.target.closest("[data-tip]");
+    if(a){
+      let viaKey = true;
+      try { viaKey = a.matches(":focus-visible"); } catch(err){}
+      if(viaKey) open(a, a.dataset.tip, "focus");
+      return;
+    }
+    if(source === "focus" && !el.contains(e.target)) close();
+  });
+
+  /* ---- hold to explain, where there is no hover to lean on ---- */
+  let holdT = 0, holdAt = null, swallow = false;
+  document.addEventListener("pointerdown", function(e){
+    if(e.pointerType === "mouse") return;
+    const a = e.target.closest("[data-tip]");
+    if(!a) return;
+    holdAt = {x:e.clientX, y:e.clientY};
+    clearTimeout(holdT);
+    holdT = setTimeout(function(){
+      swallow = true;
+      open(a, a.dataset.tip, "press");
+      if(navigator.vibrate){ try { navigator.vibrate(8); } catch(err){} }
+    }, 500);
+  }, {passive:true});
+  document.addEventListener("pointermove", function(e){
+    if(!holdAt) return;
+    if(Math.abs(e.clientX - holdAt.x) > 9 || Math.abs(e.clientY - holdAt.y) > 9){
+      clearTimeout(holdT); holdAt = null;
+    }
+  }, {passive:true});
+  ["pointerup", "pointercancel"].forEach(function(ev){
+    document.addEventListener(ev, function(){ clearTimeout(holdT); holdAt = null; }, {passive:true});
+  });
+  // a hold must not also fire the control it was held on
+  document.addEventListener("click", function(e){
+    if(!swallow) return;
+    swallow = false;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+
+  /* ---- click: only the dedicated affordances toggle ---- */
+  document.addEventListener("click", function(e){
+    const t = e.target.closest(".info, .gterm");
+    if(t){
+      e.preventDefault();                 // inside <summary>, this stops the fold toggling
+      // a dot inside a chip carries no key of its own — the row it sits in does,
+      // and that row's own handler has already dealt with the click
+      const key = t.dataset.tip || (t.closest("[data-tip]") || {dataset:{}}).dataset.tip;
+      if(key) toggle(t.dataset.tip ? t : t.closest("[data-tip]"), key);
+      return;
+    }
+    if(!el.contains(e.target)) close();
+  });
+  el.querySelector(".tip-close").addEventListener("click", close);
+  scrim.addEventListener("click", close);
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") close(); });
+  window.addEventListener("resize", close);
+  // Not closed on scroll: the popover is positioned in document coordinates, so
+  // it travels with its anchor. Dismissing on scroll would snatch the
+  // explanation away the moment you nudged the page to read the rest of it.
+
+  return {
+    open:open, close:close, toggle:toggle,
+    // every render replaces the chips, so an open tip can end up anchored to a
+    // node that is no longer in the document
+    reconcile:function(){ if(anchor && !document.contains(anchor)) close(); }
+  };
+})();
+
+/* ============================================================
+   EXPLAINERS — content
+   Written per language, because the same slot answers a different
+   question in each. Anything that can be derived from the data —
+   a paradigm, the sentence a choice would produce — is derived, so
+   the examples are never generic and never go stale.
+   ============================================================ */
+
+/* ---- what the sentence would become, given one changed slot ---- */
+function tipPreview(over, lbl){
+  const st = Object.assign({}, state, over);
+  const v = L.verbs[st.verb];
+  if(st.comp >= v.comps.length) st.comp = v.comps.length ? 0 : -1;
+  const r = L.assemble(st);
+  return {lbl:lbl || "Picking this gives", html:r.esHTML, en:r.en, translit:r.translit, rtl:!!L.rtl};
 }
 
-document.addEventListener("click", function(e){
-  const btn = e.target.closest(".gterm");
-  if(btn){
-    if(gOpen === btn){ closePop(); return; }
-    closePop();
-    openPop(btn);
-    return;
+/* ---- a verb's present paradigm, with the irregular cells flagged ---- */
+function presRows(v){
+  if(L.id === "he"){
+    return ["m. sg", "f. sg", "m. pl", "f. pl"].map(function(h, i){
+      return [h, v.pres[i], false, v.tPres[i]];
+    });
   }
-  if(!e.target.closest(".gpop")) closePop();
-});
-document.addEventListener("keydown", function(e){
-  if(e.key === "Escape") closePop();
-});
-// Not closed on scroll: the popover is positioned in document coordinates, so it
-// travels with its term. Dismissing on scroll would just snatch the definition
-// away the moment you nudge the page.
-window.addEventListener("resize", closePop);
+  if(L.id === "de"){
+    const irr = deIrregularIdx(v);
+    return DE_PERSONS.map(function(p, i){ return [p.es, dePres(v, i), irr.indexOf(i) > -1]; });
+  }
+  const irr = v.pres ? irregularIdx(v, "pres") : [];
+  return PERSONS.map(function(p, i){
+    return [p.es, conjugate(v, "pres", i), irr.indexOf(i) > -1];
+  });
+}
+
+/* ---- the paradigm behind a frame: the helper, or the verb in that tense ---- */
+function frameRows(f){
+  const v = L.verbs[state.verb];
+  if(L.id === "he"){
+    const heads4 = ["m. sg", "f. sg", "m. pl", "f. pl"];
+    if(f.aux){
+      return heads4.map(function(h, i){ return [h, HE_AUX[f.aux].he[i], false, HE_AUX[f.aux].t[i]]; });
+    }
+    if(f.id === "pres") return heads4.map(function(h, i){ return [h, v.pres[i], false, v.tPres[i]]; });
+    const key = f.id === "past" ? "past" : "fut", tkey = f.id === "past" ? "tPast" : "tFut";
+    return HE_HEADS_CONJ.map(function(h, i){ return [h, v[key][i], false, v[tkey][i]]; });
+  }
+  if(L.id === "de"){
+    if(f.aux === "perf"){
+      return DE_PERSONS.map(function(p, i){
+        return [p.es, DE_AUX.haben[i] + " / " + DE_AUX.sein[i]];
+      });
+    }
+    if(f.aux) return DE_PERSONS.map(function(p, i){ return [p.es, DE_AUX[f.aux][i]]; });
+    const irr = deIrregularIdx(v);
+    return DE_PERSONS.map(function(p, i){ return [p.es, dePres(v, i), irr.indexOf(i) > -1]; });
+  }
+  if(f.aux) return PERSONS.map(function(p, i){ return [p.es, AUX[f.aux][i]]; });
+  const tense = f.id === "pret" ? "pret" : "pres";
+  const irr = v[tense] ? irregularIdx(v, tense) : [];
+  return PERSONS.map(function(p, i){
+    return [p.es, conjugate(v, tense, i), irr.indexOf(i) > -1];
+  });
+}
+
+/* ---- the people ---- */
+const TIP_PERSON = {
+es:[
+ {b:["First person singular — and the word Spanish speakers leave out most often. The <code>-o</code> ending already says <em>I</em>, so <em>yo</em> is held back for contrast or emphasis. That is why the card above ghosts it: grammatically present, usually unspoken.",
+     "Saying <em>yo</em> in every sentence is the single loudest beginner tell."],
+  x:[["Hablo español.", "I speak Spanish — no <em>yo</em> anywhere"],
+     ["<b>Yo</b> pago, tú no.", "<em>I'll</em> pay, not you — contrast earns the pronoun"]]},
+ {b:["Singular <em>you</em>, informal: friends, family, children, anyone roughly your own age. Its ending is <code>-s</code> in every tense, which makes it the easiest person to recognise by ear.",
+     "The formal counterpart is <em>usted</em>, and the trap is that <em>usted</em> takes the <em>él</em> endings rather than these."],
+  x:[["¿Qué quieres tomar?", "What do you want to drink?"],
+     ["¿Y tú? ¿Qué piensas <b>tú</b>?", "And you? What do <em>you</em> think?"]]},
+ {b:["One set of endings covering three meanings: <em>he</em>, <em>she</em>, and the formal <em>you</em>. <em>Usted</em> is grammatically third person — you address the person indirectly, much as English once said <em>your honour</em>.",
+     "So it is <em>usted tiene</em>, never <em>usted tienes</em>. Getting this wrong is the commonest politeness error there is."],
+  x:[["Ella no viene hoy.", "She isn't coming today."],
+     ["¿<b>Usted</b> tiene una reserva?", "Do you have a reservation? — formal, and third person"]]},
+ {b:["<em>We</em>. Use <em>nosotras</em> if the group is entirely female.",
+     "Its present ending — <code>-amos / -emos / -imos</code> — is the one form that almost never breaks: even violently irregular verbs behave here. It doubles as <em>let's</em>, so <em>vamos</em> is both <em>we go</em> and <em>let's go</em>."],
+  x:[["Vivimos en Madrid.", "We live in Madrid."],
+     ["<b>Vamos</b> a comer algo.", "Let's go eat something. / We're going to eat something."]]},
+ {b:["<em>They</em> — and, across Latin America, <em>you all</em>. <em>Ustedes</em> borrows this same third-person-plural row, so one set of endings serves both.",
+     "Spain keeps a separate <em>vosotros</em> set (<code>-áis / -éis / -ís</code>) which this app leaves out. If you're heading to Spain, that is the one row to add."],
+  x:[["Ellos trabajan mucho.", "They work a lot."],
+     ["¿<b>Ustedes</b> quieren café?", "Do you all want coffee? — Latin America"]]}
+],
+de:[
+ {b:["First person singular. German never drops it — a bare verb would be ungrammatical — which is why nothing is ghosted in the card above.",
+     "The ending is <code>-e</code>, and the modals are the exception worth knowing: <em>ich kann</em>, <em>ich muss</em>, <em>ich will</em> take no ending at all."],
+  x:[["Ich arbeite viel.", "I work a lot."],
+     ["Ich <b>kann</b> nicht kommen.", "I can't come — a modal takes no -e"]]},
+ {b:["Singular <em>you</em>, informal. The ending is <code>-st</code>, and this is where a stem-changing verb shows its shift: <em>fahren → du fährst</em>.",
+     "Choosing <em>du</em> over <em>Sie</em> is a social decision rather than a grammatical one. With strangers, officials and shop staff, use <em>Sie</em> until invited otherwise."],
+  x:[["Was <b>machst</b> du heute?", "What are you doing today?"],
+     ["Du <b>fährst</b> zu schnell.", "You're driving too fast — a becomes ä"]]},
+ {b:["Third person singular, covering all three genders. The ending is <code>-t</code>.",
+     "German gender is grammatical, not natural, so it does not track meaning: <em>das Mädchen</em> — the girl — is neuter, because the <em>-chen</em> ending makes every word neuter. Learn each noun with its article stuck to it."],
+  x:[["Er <b>kommt</b> um acht.", "He's coming at eight."],
+     ["<b>Das</b> Mädchen ist müde.", "The girl is tired — neuter, despite the meaning"]]},
+ {b:["<em>We</em>. Its form is identical to the infinitive for very nearly every verb — <em>wir machen</em>, <em>wir gehen</em>, <em>wir können</em> — so knowing the dictionary form means you already know this one for free."],
+  x:[["Wir <b>gehen</b> ins Kino.", "We're going to the movies."],
+     ["Wir <b>müssen</b> los.", "We have to get going."]]},
+ {b:["Plural <em>you</em>, informal — a group you'd each call <em>du</em> individually. The ending is <code>-t</code>, exactly like <em>er</em>, so it is the pronoun that keeps them apart.",
+     "Learners reflexively reach for <em>Sie</em> here. Addressing a table of friends as <em>Sie</em> sounds oddly formal."],
+  x:[["<b>Habt</b> ihr Zeit?", "Do you all have time?"],
+     ["Ihr <b>kommt</b> zu spät.", "You lot are late."]]},
+ {b:["Two words sharing one row. Lower-case <em>sie</em> is <em>they</em>; capital <em>Sie</em> is the formal <em>you</em>, singular or plural alike.",
+     "Both take the same endings as <em>wir</em> — the infinitive form again. In writing the capital tells them apart; in speech only context does."],
+  x:[["Sie <b>wohnen</b> in Berlin.", "They live in Berlin."],
+     ["<b>Können</b> Sie mir helfen?", "Can you help me? — formal"]]}
+],
+he:[
+ {b:["<em>ani</em> — I, spoken by a man. Hebrew has no genderless verb, so the pronoun is the same for either speaker but the verb is not: this row selects the masculine present.",
+     "Choosing the row below changes the verb, not the pronoun — which is exactly why <em>ani</em> appears twice in this list."],
+  x:[["אני אוכל", "ani ochel — I eat (male speaker)"],
+     ["אני לא מבין", "ani lo mevin — I don't understand (male speaker)"]]},
+ {b:["<em>ani</em> — I, spoken by a woman. Same pronoun, feminine verb.",
+     "The marker is usually a <em>-et</em> or <em>-a</em> at the end: <em>ochel → ochelet</em>, <em>mevin → mevina</em>. There is no neutral form to retreat to, so you commit to a gender every time you open your mouth."],
+  x:[["אני אוכלת", "ani ochelet — I eat (female speaker)"],
+     ["אני לא מבינה", "ani lo mevina — I don't understand (female speaker)"]]},
+ {b:["<em>ata</em> — you, addressing a man. Hebrew marks the gender of the person spoken to as well as the speaker, so there is no neutral <em>you</em>: you choose before the sentence starts."],
+  x:[["אתה רוצה קפה?", "ata rotze kafe? — do you want coffee? (to a man)"],
+     ["מה אתה עושה?", "ma ata ose? — what are you doing?"]]},
+ {b:["<em>at</em> — you, addressing a woman.",
+     "Watch the spelling: את is the same two letters as <em>et</em>, the definite-object marker. Only context separates them, which is a fair sample of what reading unvocalised Hebrew is like."],
+  x:[["את רוצה קפה?", "at rotza kafe? — do you want coffee? (to a woman)"],
+     ["מה את עושה?", "ma at osa? — what are you doing?"]]},
+ {b:["<em>hu</em> — he. In the present tense this takes precisely the same verb form as <em>ani</em> (male) and <em>ata</em>: one word, three people.",
+     "Only the pronoun tells them apart — which is why Hebrew cannot drop it the way Spanish does. The pronoun is carrying information the verb simply doesn't hold."],
+  x:[["הוא אוכל", "hu ochel — he eats"],
+     ["אני אוכל · אתה אוכל · הוא אוכל", "ani / ata / hu ochel — one verb form, three subjects"]]},
+ {b:["<em>hi</em> — she. Takes the feminine singular, shared with <em>ani</em> (female) and <em>at</em>. The same three-people-one-form logic as the row above."],
+  x:[["היא אוכלת", "hi ochelet — she eats"],
+     ["היא לא באה מחר", "hi lo ba'a machar — she isn't coming tomorrow"]]},
+ {b:["<em>anachnu</em> — we. The masculine plural covers any mixed group; the feminine plural is reserved for a group that is entirely female."],
+  x:[["אנחנו אוכלים", "anachnu ochlim — we eat"],
+     ["אנחנו לומדים עברית", "anachnu lomdim ivrit — we're learning Hebrew"]]},
+ {b:["<em>atem</em> — you all. Masculine plural, and the default for a mixed group. <em>aten</em> is the feminine plural, though everyday speech often uses <em>atem</em> regardless."],
+  x:[["אתם רוצים לאכול?", "atem rotzim le'echol? — do you all want to eat?"]]},
+ {b:["<em>hem</em> — they, masculine; <em>hen</em> is the feminine counterpart.",
+     "It shares its present form with <em>anachnu</em> and <em>atem</em>, so the entire plural of the present tense is really just two words."],
+  x:[["הם באים מחר", "hem ba'im machar — they're coming tomorrow"]]}
+]};
+
+/* ---- the question words ---- */
+const TIP_QWORD = {
+es:[
+ {b:["No question word at all. The sentence keeps the exact word order of the statement; a rising melody carries the question, and the opening <code>¿</code> exists to warn a reader to start that melody in time.",
+     "This is the largest free gift Spanish gives an English speaker: no <em>do</em>, no inversion, nothing to rearrange."],
+  x:[["Tienes tiempo. → ¿Tienes tiempo?", "You have time. → Do you have time?"]]},
+ {b:["<em>What</em>. It takes first place and everything after it stays in statement order.",
+     "Mind the accent: <em>qué</em> with one is the question word, <em>que</em> without one means <em>that</em>. The accent is the only difference and it is not optional."],
+  x:[["¿Qué quieres comer?", "What do you want to eat?"],
+     ["Sé que quieres comer.", "I know that you want to eat — no accent, not a question"]]},
+ {b:["<em>Where</em>. Pairs with <em>estar</em>, because location is the clearest case of <em>estar</em> there is.",
+     "<em>¿De dónde?</em> asks origin and <em>¿A dónde?</em> destination — the preposition rides at the front with the question word."],
+  x:[["¿Dónde está el baño?", "Where's the bathroom?"],
+     ["¿De dónde eres?", "Where are you from?"]]},
+ {b:["<em>When</em>. Note what comes back: Spanish will happily answer with a present tense plus a time word, so the reply often contains no future tense at all."],
+  x:[["¿Cuándo llegas?", "When do you arrive?"],
+     ["Llego mañana.", "I arrive tomorrow — present tense, future meaning"]]},
+ {b:["<em>Why</em> — two words, with an accent. The answer is <em>porque</em>: one word, no accent.",
+     "Four spellings of this exist in Spanish. These two are the only ones worth worrying about early."],
+  x:[["¿Por qué no vienes?", "Why aren't you coming?"],
+     ["Porque no tengo tiempo.", "Because I don't have time."]]},
+ {b:["<em>How</em> — and, in a handful of fixed questions, <em>what</em>. On its own, <em>¿Cómo?</em> is the polite “sorry, what was that?”."],
+  x:[["¿Cómo se dice “fork”?", "How do you say “fork”?"],
+     ["¿Cómo te llamas?", "What's your name? — literally “how do you call yourself”"]]},
+ {b:["<em>Who with</em>. Spanish keeps the preposition welded to the question word at the front and never strands it at the end, the way English does."],
+  x:[["¿Con quién vas?", "Who are you going with?"],
+     ["¿De quién es esto?", "Whose is this?"]]}
+],
+de:[
+ {b:["No question word, so the conjugated verb itself takes first place and the subject drops in behind it.",
+     "German has no <em>do</em>-support to hide behind — there is no helper to front, so the real verb moves."],
+  x:[["Du isst Pizza. → <b>Isst</b> du Pizza?", "You eat pizza. → Do you eat pizza?"]]},
+ {b:["<em>What</em>. It occupies first position, which keeps the conjugated verb second. The V2 rule never actually breaks; it just gets handed a different first element."],
+  x:[["Was <b>willst</b> du essen?", "What do you want to eat?"],
+     ["Was <b>ist</b> das?", "What is that?"]]},
+ {b:["<em>Where</em>, meaning position. German splits into three what English packs into one: <em>wo</em> for where, <em>wohin</em> for where-to, <em>woher</em> for where-from."],
+  x:[["Wo bist du?", "Where are you?"],
+     ["Wohin gehst du?", "Where are you going?"]]},
+ {b:["<em>When</em>. As in Spanish, the everyday answer is a present tense plus a time word rather than a real future."],
+  x:[["Wann kommst du?", "When are you coming?"],
+     ["Ich komme morgen.", "I'm coming tomorrow."]]},
+ {b:["<em>Why</em>. The answer is the classic trap: <em>weil</em> sends the conjugated verb all the way to the end of its own clause."],
+  x:[["Warum kommst du nicht?", "Why aren't you coming?"],
+     ["Weil ich keine Zeit <b>habe</b>.", "Because I don't have time — verb at the end"]]},
+ {b:["<em>How</em>. Also the opening half of a great many everyday questions: <em>wie viel</em>, <em>wie lange</em>, <em>wie geht's</em>, <em>wie heißt du</em>."],
+  x:[["Wie sagt man das?", "How do you say that?"],
+     ["Wie viel kostet das?", "How much does that cost?"]]},
+ {b:["<em>Who with</em>. <em>mit</em> takes the dative, which turns <em>wer</em> into <em>wem</em> — and the pair travels to the front together, preposition included."],
+  x:[["Mit wem gehst du?", "Who are you going with?"],
+     ["Wem gehört das?", "Who does this belong to?"]]}
+],
+he:[
+ {b:["No question word, and no change of any kind. The statement <em>is</em> the question, carried by intonation alone.",
+     "Hebrew asks for less rearrangement here than either English or German — the written sentence is literally identical apart from its final mark."],
+  x:[["אתה מבין?", "ata mevin? — do you understand?"],
+     ["אתה מבין.", "ata mevin. — you understand. (the same words)"]]},
+ {b:["<em>ma</em> — what. It goes first and nothing else moves."],
+  x:[["מה אתה רוצה?", "ma ata rotze? — what do you want?"],
+     ["מה זה?", "ma ze? — what is that?"]]},
+ {b:["<em>eifo</em> — where. Remember there is no verb <em>to be</em> in the present, so “where is the bathroom” contains no <em>is</em> at all — just <em>where</em> and <em>the bathroom</em>."],
+  x:[["איפה השירותים?", "eifo hasherutim? — where's the bathroom?"]]},
+ {b:["<em>matai</em> — when. Pairs naturally with the future, the one tense where Hebrew marks person with prefixes rather than endings."],
+  x:[["מתי אתה בא?", "matai ata ba? — when are you coming?"],
+     ["מתי הוא יבוא?", "matai hu yavo? — when will he come?"]]},
+ {b:["<em>lama</em> — why. The answer opens with <em>ki</em>, and unlike German nothing moves afterwards."],
+  x:[["למה אתה לא בא?", "lama ata lo ba? — why aren't you coming?"],
+     ["כי אין לי זמן", "ki ein li zman — because I have no time"]]},
+ {b:["<em>eich</em> — how. Also the standard frame for asking about words themselves."],
+  x:[["איך אומרים…?", "eich omrim…? — how do you say…?"],
+     ["איך קוראים לך?", "eich kor'im lecha? — what's your name?"]]},
+ {b:["<em>im mi</em> — who with. The preposition stays glued to <em>mi</em> at the front, exactly as Spanish keeps <em>con</em> with <em>quién</em>."],
+  x:[["עם מי אתה הולך?", "im mi ata holech? — who are you going with?"]]}
+]};
+
+/* ---- the fixed phrases: why each one resists being taken apart ---- */
+const CHUNK_NOTES = {
+es:["The lightest greeting there is — a stranger, a shopkeeper, a friend, all fine. Literally “what such”, which decomposes into nothing useful.",
+ "Uses <em>estar</em>, not <em>ser</em>, because it asks after a passing state rather than an identity. Formally: <em>¿Cómo está usted?</em>",
+ "Literally “I call myself”. A reflexive verb, which is why the <em>me</em> is not optional and cannot be dropped.",
+ "Literally “much pleasure”, with no verb at all. The full <em>mucho gusto en conocerte</em> is almost never said.",
+ "<em>Cuesta</em> for one thing, <em>cuestan</em> for several — the price agrees with the goods. <em>¿Cuánto es?</em> works for a total.",
+ "<em>Cuenta</em> is the restaurant bill; <em>factura</em> is an invoice. A bare noun plus <em>por favor</em> is normal here, not curt.",
+ "Formal, addressing <em>usted</em>; informally <em>¿Me puedes ayudar?</em> The <em>me</em> attaches ahead of the conjugated verb, not behind the infinitive.",
+ "<em>Entender</em> is stem-changing: e → ie in every form but <em>nosotros</em>. <em>No comprendo</em> is a shade more formal and equally correct.",
+ "Arguably the most useful sentence on this list, and gentler than asking someone to slow down.",
+ "<em>Despacio</em> is the adverb; <em>lento</em> is the adjective. Native speakers say this one to each other too.",
+ "The impersonal <em>se</em> — “how does one say”. The same construction gives you <em>¿Cómo se llama?</em> and <em>se habla español</em>.",
+ "Asks about meaning, where the phrase above asks about wording. <em>¿Qué quiere decir…?</em> is the more colloquial version.",
+ "<em>Está</em>, because this is location — the clearest everyday case of <em>estar</em> there is. <em>Baño</em> in Latin America, <em>servicios</em> in Spain.",
+ "Regret, not attention-getting. To squeeze past someone you want <em>con permiso</em>; to interrupt, <em>perdón</em>.",
+ "Literally “of nothing”. <em>No hay de qué</em> is the slightly warmer alternative.",
+ "“It's fine”, and also “agreed”. With <em>ser</em> instead — <em>es bueno</em> — it would claim the thing is good by nature, which is a different statement.",
+ "<em>Ya</em> is the workhorse adverb for already / now / that's enough. This phrase closes a transaction.",
+ "Add <em>por favor</em> and it will hold a phone line, a queue or a conversation.",
+ "Said <em>before</em> you inconvenience someone — passing in front of them, leaving a table mid-meal.",
+ "Getting attention, or apologising for something small already done. This is the one to use on a waiter across the room."],
+de:["A contraction of <em>wie geht es dir</em>. Informal, and the everyday default.",
+ "The formal version, with capital <em>Ihnen</em>. Use it with anyone you would address as <em>Sie</em>.",
+ "Literally “I am called”. <em>Mein Name ist…</em> is stiffer but not wrong.",
+ "Short for <em>es freut mich, Sie kennenzulernen</em>. The <em>mich</em> is doing the work — literally “it pleases me”.",
+ "Two words: <em>wie viel</em>. For several items it becomes <em>kosten</em>.",
+ "<em>Zahlen, bitte</em> is the shorter and very common alternative — literally just “pay, please”.",
+ "<em>helfen</em> takes the dative, which is why it is <em>mir</em> and not <em>mich</em>. A short list of verbs does this; collect them as you meet them.",
+ "<em>nicht</em> sits at the end here because there is no object for it to precede.",
+ "Modal at position two, infinitive at the very end — the bracket, inside a sentence you will say constantly.",
+ "The comparative of <em>langsam</em>. Adding <em>-er</em> is how German builds almost every comparative, with no <em>more</em> equivalent.",
+ "<em>man</em> is the impersonal “one”, and German uses it far more freely than English uses “one”.",
+ "Asks about meaning. <em>Was heißt…?</em> is the more colloquial version.",
+ "<em>Wo</em>, not <em>wohin</em> — you are asking about position, not direction.",
+ "Literally “it does me sorrow”. This is regret; for getting someone's attention use <em>Entschuldigung</em>.",
+ "<em>Bitte</em> covers please, you're welcome, here you go and pardon? Intonation and context separate them.",
+ "Often shortened to <em>passt schon</em> in speech.",
+ "A contraction of <em>das war es</em>. It ends an order at a counter.",
+ "Accusative <em>einen</em>, because the phrase is a shortened “give me one moment”.",
+ "Getting attention or apologising. As a verb it becomes <em>entschuldigen Sie</em>.",
+ "<em>kein</em> rather than <em>nicht</em>, because what is being negated is a noun."],
+he:["Literally “what is your peace?”. Identical in writing to the next row — only the vowels differ, and unvocalised Hebrew does not write them.",
+ "The same letters on the page as the row above; <em>shlomech</em> rather than <em>shlomcha</em> in the mouth. The vowel problem in miniature.",
+ "Literally “what is heard?”. The most casual of the greetings.",
+ "Literally “they call me”. Hebrew reaches for an impersonal plural where English would use a passive.",
+ "Literally “very pleasant”, with no verb — none is needed, because the present tense of <em>to be</em> does not exist.",
+ "<em>ze</em> is “this”. Literally “how much this rises”.",
+ "Just the noun and “please”. Adding a verb would sound stilted.",
+ "Addressed to a man; to a woman it becomes <em>at yechola</em>. The helper agrees with whoever you are speaking to.",
+ "Male speaker. The verb carries the gender — the pronoun is identical either way.",
+ "Female speaker: <em>mevina</em> against <em>mevin</em>. The sentence is otherwise the same.",
+ "Literally “slowly more”. Hebrew builds comparatives with <em>yoter</em> rather than an ending.",
+ "The impersonal plural again — “how do they say”.",
+ "Literally “what does this say”. <em>omer</em> is the same verb as “says”.",
+ "A plural noun with <em>ha-</em> prefixed for “the”. Note there is no <em>is</em> anywhere in the sentence.",
+ "Excuse me, sorry, and pardon? — one word doing all three jobs.",
+ "Please, you're welcome, and here you go. Like Spanish <em>de nada</em>, far broader than its dictionary entry.",
+ "<em>raba</em> is the feminine form of “much”, agreeing with <em>toda</em>, which is a feminine noun.",
+ "Literally “there is nothing for what”. Take it whole; the parts will not help you.",
+ "Literally “moment one” — the noun first and the number after, the reverse of the English order.",
+ "<em>ein</em> is the negative of <em>yesh</em>, “there is”. Hebrew negates existence with a separate word rather than a particle."]};
+
+/* what usually comes back at you — the half of a fixed phrase nobody teaches */
+const CHUNK_REPLIES = {
+es:[["Bien, ¿y tú?","Good, and you?"],
+ ["Bien, gracias.","Fine, thanks."],
+ ["Me llamo Ana. ¿Y tú?","My name's Ana. And you?"],
+ ["Igualmente.","Likewise — the standard reply"],
+ ["Doce euros.","Twelve euros."],
+ ["Ahora mismo.","Right away."],
+ ["Claro, dime.","Of course, go ahead."],
+ ["¿Quiere que se lo repita?","Would you like me to repeat it?"],
+ ["Sí, claro.","Yes, of course."],
+ ["Perdona. ¿Así mejor?","Sorry. Better like this?"],
+ ["Se dice “tenedor”.","You say “tenedor”."],
+ ["Significa “fork”.","It means “fork”."],
+ ["Al fondo a la derecha.","At the back on the right."],
+ ["No pasa nada.","It's nothing, don't worry."],
+ ["Gracias. — De nada.","Thanks. — You're welcome."],
+ ["¿Te parece bien? — Está bien.","Does that work? — It's fine."],
+ ["¿Algo más? — No, ya está.","Anything else? — No, that's it."],
+ ["Un momento, por favor.","One moment, please."],
+ ["Adelante.","Go ahead."],
+ ["Dígame.","Yes? / How can I help?"]],
+de:[["Gut, und dir?","Good, and you?"],
+ ["Danke, gut. Und Ihnen?","Fine, thanks. And you?"],
+ ["Ich heiße Anna. Und du?","My name's Anna. And you?"],
+ ["Freut mich auch.","Likewise."],
+ ["Zwölf Euro.","Twelve euros."],
+ ["Zusammen oder getrennt?","Together or separately?"],
+ ["Ja, gerne.","Yes, gladly."],
+ ["Soll ich es wiederholen?","Shall I repeat it?"],
+ ["Natürlich.","Of course."],
+ ["Entschuldigung. Besser so?","Sorry. Better like this?"],
+ ["Man sagt “Gabel”.","You say “Gabel”."],
+ ["Das bedeutet “fork”.","That means “fork”."],
+ ["Hinten rechts.","At the back on the right."],
+ ["Kein Problem.","No problem."],
+ ["Danke schön. — Bitte schön.","Thank you. — You're welcome."],
+ ["Passt das? — Das ist in Ordnung.","Does that work? — That's fine."],
+ ["Sonst noch etwas? — Nein, das war's.","Anything else? — No, that's it."],
+ ["Einen Moment, bitte.","One moment, please."],
+ ["Ja, bitte?","Yes?"],
+ ["Danke! — Kein Problem.","Thanks! — No problem."]],
+he:[["טוב, תודה","tov, toda — good, thanks"],
+ ["בסדר, ואת?","beseder, ve'at? — fine, and you?"],
+ ["הכל טוב","hakol tov — all good"],
+ ["קוראים לי דנה","kor'im li Dana — my name's Dana"],
+ ["נעים מאוד גם לי","na'im me'od gam li — likewise"],
+ ["עשרים שקל","esrim shekel — twenty shekels"],
+ ["רגע, מביא","rega, mevi — one second, bringing it"],
+ ["כן, בטח","ken, betach — yes, sure"],
+ ["להסביר שוב?","lehasbir shuv? — shall I explain again?"],
+ ["רוצה שאחזור על זה?","rotza she'echzor al ze? — want me to repeat it?"],
+ ["סליחה. ככה יותר טוב?","slicha. kacha yoter tov? — sorry, better?"],
+ ["אומרים “מזלג”","omrim mazleg — you say mazleg"],
+ ["זה אומר “fork”","ze omer fork — it means fork"],
+ ["מאחורה, מימין","me'achora, mi'yamin — at the back, on the right"],
+ ["כן, בבקשה?","ken, bevakasha? — yes?"],
+ ["תודה — בבקשה","toda — bevakasha. thanks — you're welcome"],
+ ["על לא דבר","al lo davar — not at all"],
+ ["תודה — אין בעד מה","toda — ein be'ad ma"],
+ ["רגע אחד, בבקשה","rega echad, bevakasha — one moment, please"],
+ ["תודה! — אין בעיה","toda! — ein be'aya"]]};
+
+/* ---- the fixed explanations, one per control ---- */
+function byLang(m){ return m[L.id]; }
+
+const UI_TIPS = {
+
+"slot-who": function(){ return {hue:"who", kicker:"Slot 1 of 4", title:"Who", sub:"the subject",
+  body: byLang({
+    es:["The person doing it. Spanish normally leaves this word out — the verb ending already carries it — so the card above shows it ghosted: grammatically present, rarely spoken aloud.",
+        "Changing it re-conjugates the verb instantly, which is the quickest way to see what an ending is actually for. Tap through all five and watch only the last syllable move."],
+    de:["The subject. German never drops it, so nothing here is ghosted — a bare verb would simply be wrong.",
+        "Six persons, and the verb ending changes with each. Two pairs look identical (<em>er</em> and <em>ihr</em> both take <code>-t</code>; <em>wir</em> and <em>sie</em> both take <code>-en</code>), which is precisely why the pronoun has to stay."],
+    he:["The subject. In the present tense the Hebrew verb marks gender and number but <em>not</em> person, so <em>ani</em>, <em>ata</em> and <em>hu</em> all share one verb form and the pronoun is the only thing separating them.",
+        "That is also why <em>ani</em> appears twice: once for a male speaker, once for a female one. The word is the same; the verb it produces is not."]}),
+  ex: byLang({
+    es:[["<b>Hablo</b> español.", "I speak Spanish — no pronoun anywhere"],
+        ["<b>Hablamos</b> español.", "We speak Spanish — only the ending moved"]],
+    de:[["<b>Ich</b> arbeite viel.", "I work a lot."],
+        ["<b>Wir</b> arbeiten viel.", "We work a lot — pronoun and ending both change"]],
+    he:[["אני אוכל / אני אוכלת", "ani ochel (m) / ani ochelet (f) — same pronoun, different verb"],
+        ["אני אוכל · אתה אוכל · הוא אוכל", "ani / ata / hu ochel — same verb, different pronoun"]]}),
+  rtl: L.id === "he",
+  live: tipPreview({}, "Your sentence right now"),
+  foot:"Tap a row to choose it and hear it. The list stays put — nothing jumps you forward." }; },
+
+"slot-when": function(){ return {hue:"when", kicker:"Slot 2 of 4", title:"When / How", sub:"the frame",
+  body: byLang({
+    es:["Tense and helper in one column. The first two options — <em>ahora</em> and <em>ayer</em> — conjugate your verb directly. Everything below them conjugates a <em>helper</em> instead and leaves your verb untouched in the infinitive.",
+        "That second route is the high-leverage one. Learn ten helpers and every verb in the language becomes usable without knowing a single extra ending."],
+    de:["Tense and modal in one column. Everything except <em>jetzt</em> opens the bracket: the helper conjugates at position two and your verb waits, unchanged, at the very end of the sentence.",
+        "Nine helpers, and each of them puts every other verb within reach — you conjugate the helper, never the verb behind it."],
+    he:["Tense and helper in one column. The three tenses each mark person a different way: the present not at all, the past with endings, the future with prefixes.",
+        "The helpers below are adjectives rather than verbs, which is why each has only four forms — and why they agree with your gender."]}),
+  ex: byLang({
+    es:[["<b>Como</b> algo.", "I eat something — a tense conjugates your verb"],
+        ["<b>Quiero</b> comer algo.", "I want to eat something — a helper leaves it alone"]],
+    de:[["Ich <b>esse</b> Pizza.", "I eat pizza — no bracket, verb conjugated"],
+        ["Ich <b>will</b> Pizza <b>essen</b>.", "I want to eat pizza — bracket open, verb untouched"]],
+    he:[["אני אוכל · אכלתי · אוכל", "ani ochel · achalti · ochal — present, past, future"],
+        ["אני רוצה לאכול", "ani rotze le'echol — a helper, and the infinitive stays"]]}),
+  rtl: L.id === "he",
+  live: tipPreview({}, "Your sentence right now"),
+  foot:"The label on each row is already conjugated for the person you picked in slot 1." }; },
+
+"slot-verb": function(){ return {hue:"verb", kicker:"Slot 3 of 4", title:"Action", sub:"the verb",
+  body: byLang({
+    es:["The verb itself, listed in its dictionary form. Whether it keeps that form depends entirely on slot 2: a tense conjugates it, a helper leaves it exactly as written.",
+        "Every verb here carries its own list of complements, so choosing one changes what slot 4 offers you."],
+    de:["The verb, in its infinitive. Behind any helper it stays precisely like this and simply moves to the end of the sentence; only <em>jetzt</em> makes you conjugate it.",
+        "Verbs written with a bar — <em>auf|stehen</em> — split in the present: the stem conjugates and the prefix flies to the end."],
+    he:["The verb in its infinitive, which in Hebrew always begins with ל. Behind a helper it stays in exactly this form.",
+        "Each verb shows its sound underneath, because unvocalised Hebrew does not write the vowels that tell these forms apart."]}),
+  ex: byLang({
+    es:[["comer → <b>como</b>", "after a tense: conjugated"],
+        ["quiero <b>comer</b>", "after a helper: exactly as listed"]],
+    de:[["essen → ich <b>esse</b>", "after jetzt: conjugated, position two"],
+        ["ich will … <b>essen</b>", "after a modal: untouched, and last"]],
+    he:[["לאכול → אוכל", "le'echol → ochel — infinitive to present"],
+        ["אני רוצה לאכול", "ani rotze le'echol — after a helper it stays whole"]]}),
+  rtl: L.id === "he",
+  foot:"The filter box matches both the foreign word and the English, so “eat” and “comer” find the same row." }; },
+
+"slot-what": function(){ return {hue:"what", kicker:"Slot 4 of 4", title:"What", sub:"the complement",
+  body: byLang({
+    es:["Whatever the verb takes: an object, a place, a time, a manner. The list changes with the verb, because these are things that verb genuinely goes with rather than a generic noun pile.",
+        "<em>— nothing —</em> is a real choice. Plenty of sentences are complete without a complement, and some verbs read better without one."],
+    de:["Whatever the verb takes — object, place, time, manner. It lands in the <em>Mittelfeld</em>, the space between the two halves of the bracket.",
+        "Each complement carries its own hand-written negative form, because whether German uses <em>nicht</em> or <em>kein-</em>, and where it goes, is exactly what learners get wrong."],
+    he:["Whatever the verb takes — object, place, time, manner. Each shows its sound underneath.",
+        "Watch for <em>et</em> appearing in front of a definite object: it is untranslatable, obligatory, and conspicuous by its absence."]}),
+  ex: byLang({
+    es:[["Como <b>una ensalada</b>.", "I eat a salad — an object"],
+        ["Como <b>en casa</b>.", "I eat at home — a place is a complement too"]],
+    de:[["Ich esse <b>eine Pizza</b>.", "I'm eating a pizza — an object"],
+        ["Ich esse <b>zu Hause</b>.", "I'm eating at home — a place"]],
+    he:[["אני אוכל משהו", "ani ochel mashehu — I eat something"],
+        ["אני אוכל בבית", "ani ochel ba'bayit — I eat at home"]]}),
+  rtl: L.id === "he",
+  live: tipPreview({}, "Your sentence right now"),
+  foot:"Slot 3 decides this list. Change the verb and these options change with it." }; },
+
+"slotseg": function(){ return {hue:"who", kicker:"Navigation", title:"The four slots",
+  body:["One list at a time on a phone. Each pill names its slot and shows what you currently have in it, so the row doubles as a running summary of the sentence.",
+        "Choosing a piece deliberately does <em>not</em> move you on — you are usually comparing options, and being thrown forward after every tap makes that impossible. The next pill glows for a moment instead."],
+  ex:[["Who → When → Action → What", "the order the sentence is assembled in"],
+      ["Tap a pill to switch slots", "hold an option to explain it without choosing it"]],
+  live: tipPreview({}, "Your sentence so far") }; },
+
+"mode": function(){ return {hue:"when", kicker:"Control", title:"Mode",
+  body:["Three shapes for the same pieces. Very little changes between them — a small marker, and in German the position of the verb.",
+        "That is the point worth absorbing: a question is not a different sentence. It is the same sentence wearing a different mark."],
+  ex: byLang({
+    es:[["Tienes tiempo.", "statement"],
+        ["<b>No</b> tienes tiempo.", "negative — one word added"],
+        ["<b>¿</b>Tienes tiempo<b>?</b>", "question — two marks added, no words moved"]],
+    de:[["Du hast Zeit.", "statement"],
+        ["Du hast <b>keine</b> Zeit.", "negative"],
+        ["<b>Hast</b> du Zeit?", "question — the verb moved to the front"]],
+    he:[["יש לך זמן", "yesh lecha zman — statement"],
+        ["אין לך זמן", "ein lecha zman — negative"],
+        ["יש לך זמן?", "yesh lecha zman? — question, identical words"]]}),
+  rtl: L.id === "he" }; },
+
+"mode-stmt": function(){ return {hue:"when", kicker:"Mode", title:"Statement",
+  body:"The plain assertion, and the shape the other two are built out of. Subject, verb, then whatever the verb takes.",
+  live: tipPreview({mode:"stmt"}, "In this mode") }; },
+
+"mode-neg": function(){ return {hue:"when", kicker:"Mode", title:"Negative",
+  body: byLang({
+    es:["One word, <code>no</code>, straight in front of the verb complex. No <em>do</em>/<em>does</em> helper exists in Spanish, so nothing else has to move.",
+        "Double negatives are not sloppy here — they are required. <em>No quiero nada</em> is the correct way to say you don't want anything."],
+    de:["German chooses between two negators. <em>kein-</em> replaces the article in front of a noun and declines exactly like <em>ein-</em>; everything else takes <em>nicht</em>.",
+        "<em>nicht</em> lands late — after objects and time expressions, just before whatever closes the bracket. Every negative in this app is authored by hand for that reason."],
+    he:["<em>lo</em> goes immediately in front of the verb and nothing else moves at all. No helper, no agreement, no second form to learn.",
+        "It is the same word you use for “no” on its own."]}),
+  ex: byLang({
+    es:[["<b>No</b> tengo tiempo.", "I don't have time."],
+        ["<b>No</b> quiero <b>nada</b>.", "I don't want anything — two negatives, one meaning"]],
+    de:[["Ich habe <b>keine</b> Zeit.", "I don't have time — negating a noun"],
+        ["Ich komme heute <b>nicht</b>.", "I'm not coming today — negating everything else"]],
+    he:[["אני לא מבין", "ani lo mevin — I don't understand"],
+        ["הוא לא בא מחר", "hu lo ba machar — he isn't coming tomorrow"]]}),
+  rtl: L.id === "he",
+  live: tipPreview({mode:"neg"}, "In this mode") }; },
+
+"mode-q": function(){ return {hue:"when", kicker:"Mode", title:"Question",
+  body: byLang({
+    es:["Word order can stay exactly as the statement's. The rising melody does the work, and the opening <code>¿</code> exists purely to tell a reader to start that melody in time.",
+        "Pick a question word from the row that appears, or leave it on <em>yes / no</em> and change nothing at all."],
+    de:["The verb moves to the front for a yes/no question, or takes second place behind a W-word. There is no <em>do</em>-helper to front instead, so the real verb has to move.",
+        "Pick a question word from the row that appears, or leave it on <em>ja / nein</em>."],
+    he:["Nothing changes but your intonation. A question word, if you use one, simply takes first place and the rest of the sentence stays exactly where it was.",
+        "This is the least work any of the three languages asks of you."]}),
+  live: tipPreview({mode:"q"}, "In this mode") }; },
+
+"qwords": function(){ return {hue:"when", kicker:"Control", title:"Question word",
+  body:["Which question to ask. It always takes first place — in Spanish and Hebrew nothing else moves; in German the conjugated verb slides in right behind it so that it can stay second.",
+        "Choosing one replaces the complement in slot 4, because the question word is asking about precisely that piece."],
+  ex: byLang({
+    es:[["¿<b>Qué</b> quieres comer?", "What do you want to eat?"],
+        ["¿<b>Cuándo</b> vas a llamar?", "When are you going to call?"]],
+    de:[["<b>Was</b> willst du essen?", "What do you want to eat?"],
+        ["<b>Wann</b> kommst du?", "When are you coming?"]],
+    he:[["מה אתה רוצה לאכול?", "ma ata rotze le'echol? — what do you want to eat?"],
+        ["מתי אתה בא?", "matai ata ba? — when are you coming?"]]}),
+  rtl: L.id === "he",
+  live: tipPreview({mode:"q"}, "In question mode") }; },
+
+"play":{hue:"who", kicker:"Audio", title:"Hear the sentence",
+  body:["Plays the whole thing. Single words can play a recorded native speaker, but a complete sentence always goes to a device voice.",
+        "That is deliberate. Intonation runs across a whole phrase, and a word recorded on its own is in citation form — full stress, falling pitch, finished. Splicing several of those together produces something no speaker has ever said."],
+  ex:[["one word", "a recorded native speaker, when a pack is installed"],
+      ["a whole sentence", "always a device voice, so the melody survives"]],
+  foot:"Tapping anywhere on the card does the same thing."},
+
+"card": function(){ return {hue:"who", kicker:"Output", title:"The sentence",
+  body:["Everything on this screen feeds this card. It is assembled by the same rules the Patterns section describes, not looked up from a list — which is why the count in the headline runs to tens of thousands.",
+        "Every combination is grammatically correct. Not every one is something a person would actually say."],
+  live: tipPreview({}, "On the card right now"),
+  foot:"Tap the card to hear it."}; },
+
+"gloss": function(){ return {hue:"who", kicker:"Output", title:"The English line",
+  body:["Generated from the same pieces rather than translated, so it tracks the grammar exactly — tense, negation and question shape all follow along.",
+        "When it reads a little stiffly, that is usually the point: it is showing you what the foreign sentence literally does."],
+  ex: byLang({
+    es:[["No quiero nada.", "I don't want anything — Spanish keeps two negatives, English one"],
+        ["Acabo de comer.", "I just ate — present tense in Spanish, past in English"]],
+    de:[["Ich habe gegessen.", "I ate — not “I have eaten”; the Perfekt is simply the past"],
+        ["Ich muss nicht gehen.", "I don't have to go — not “I mustn't”"]],
+    he:[["אני מורה", "ani more — “I'm a teacher”, with no word for “am”"],
+        ["יש לי זמן", "yesh li zman — “I have time”, literally “there is to me time”"]]}),
+  rtl: L.id === "he" }; },
+
+"translit":{hue:"who", kicker:"Output", title:"The sound line", rtl:true,
+  body:["Hebrew as it is really written: unvocalised, with no vowel points. This line supplies the vowels the spelling leaves out — it is doing the job nikud would do in a textbook.",
+        "One written form can be several different words, and only context tells you which."],
+  ex:[["אוכל", "ochel “eats” · ochal “I will eat” · ochel “food” — one spelling"],
+      ["אני אוכל / אני אוכל", "ani ochel (I eat) vs ani ochal (I will eat) — identical on the page"]]},
+
+"recipe":{hue:"what", kicker:"Output", title:"The recipe",
+  body:["The sentence broken into its parts, each tinted by the slot it came from. Read left to right it shows the pattern the language is applying, with the vocabulary stripped out.",
+        "Two sentences with the same coloured shape are the same sentence as far as the grammar is concerned — which is the whole argument for learning patterns instead of phrases."],
+  ex:[["who + aux + verb + rest", "(yo) quiero comer algo · ich will etwas essen"],
+      ["who + verb + rest", "(yo) como algo · ich esse etwas"]]},
+
+"note":{hue:"verb", kicker:"Output", title:"The note",
+  body:["A short explanation of the frame you picked, rewritten every time you change something.",
+        "It also warns you when the pieces disagree — a time word pointing somewhere the tense does not, or a pairing that has to be read idiomatically rather than literally.",
+        "Words with a dotted underline carry their own definitions. Click one."],
+  ex:[["Time clash.", "shown when a complement points at a different moment than the tense"],
+      ["Read this one loosely.", "shown when the pairing is idiomatic — <em>tengo hambre</em>, not “I have hunger”"]]},
+
+"shuffle":{hue:"verb", kicker:"Control", title:"Shuffle",
+  body:["Randomises all four slots at once. It retries until the time words and the tense agree, so you will not be handed “yesterday I will eat”.",
+        "It does not check whether the result is something anyone would plausibly say. Trust the shape; sanity-check the meaning."],
+  ex:[["Ayer comí una ensalada.", "a typical result — correct and ordinary"],
+      ["ayer + mañana", "never produced: the two contradict, and it rerolls"]]},
+
+"filter":{hue:"verb", kicker:"Control", title:"Filter",
+  body:["Narrows the verb list as you type, matching the infinitive and the English at once — so you can search in whichever language reaches your fingers first.",
+        "Clear it to bring the whole list back."],
+  ex:[["eat", "finds comer · essen · לאכול"],
+      ["com", "finds comer, comprar, conocer — it matches anywhere in the word"]]},
+
+"settings":{kicker:"Panel", title:"Settings",
+  body:"Three things live here, and none of them change the grammar — only how the app sounds and looks.",
+  rows:[["Sound", "everything on, or everything silent"],
+        ["Voice", "recorded native speakers, or your device's own"],
+        ["Theme", "light or dark"]]},
+
+"sound":{kicker:"Audio", title:"Sound",
+  body:["Silences everything. The play buttons stay exactly where they are and simply stop making noise, so nothing shifts around when you turn it off.",
+        "Useful on a train — and useful when you want to force yourself to read a form rather than recognise it by ear."],
+  rows:[["On", "words and sentences play as you tap them"],
+        ["Off", "the buttons remain, greyed, and stay quiet"]]},
+
+"voice": function(){ return {kicker:"Audio", title:"Voice",
+  body:["Two kinds of entry live in this menu. A <em>recorded pack</em> plays real clips of a native speaker for single words. A <em>device voice</em> is your operating system's synthesiser and can say anything.",
+        "Picking a recorded pack affects individual words only. Full sentences always use a device voice, because a sentence needs intonation running across the whole phrase and a splice of separately recorded words cannot supply it."],
+  rows:[["Recorded pack", "real clips · single words only"],
+        ["Device voice", "synthesised · can say anything"],
+        ["Sentences", "always a device voice, whichever you pick"]],
+  foot:"The list is ranked: recorded packs first, then the best-quality voices your device offers for " + L.nav + "." }; },
+
+"theme":{kicker:"Display", title:"Theme",
+  body:"Light and dark. The page follows your system setting until you press this, and follows your choice afterwards.",
+  rows:[["Before you press it", "whatever your operating system is set to"],
+        ["After", "your choice, until you switch it again"]]},
+
+"langs":{kicker:"Control", title:"Three languages",
+  body:["One machine, three grammars. The slots, the drill and the tables work identically in each; what sits behind them does not.",
+        "Switching keeps each language's builder exactly where you left it, so you can set up the same idea twice and flip between them."],
+  rows:[["Español", "subject dropped · ten helpers"],
+        ["Deutsch", "verb second · bracket at the end"],
+        ["עברית", "gender agreement · four present forms"]]},
+
+"lang-es":{kicker:"Language", title:"Español", sub:"Latin American standard",
+  body:["Five persons, no <em>vosotros</em>. The headline feature for an English speaker is that the subject pronoun is normally dropped — the ending already said who.",
+        "The second is the infinitive shortcut: conjugate one of ten helpers and every other verb rides along untouched."],
+  ex:[["(Yo) hablo español.", "I speak Spanish — the pronoun is optional"],
+      ["Quiero comer algo.", "I want to eat something — only the helper is conjugated"]]},
+
+"lang-de":{kicker:"Language", title:"Deutsch", sub:"standard Hochdeutsch",
+  body:["Six persons. The organising fact is the bracket: the conjugated verb is welded to position two and every non-finite part waits at the very end of the clause.",
+        "Both halves are marked in ochre in the output card, so you can watch the gap between them open and close as you change frames."],
+  ex:[["Ich <b>habe</b> gestern Pizza <b>gegessen</b>.", "I ate pizza yesterday — the bracket, wide open"],
+      ["Heute <b>gehe</b> ich ins Kino.", "Today I'm going to the movies — verb still second"]]},
+
+"lang-he":{kicker:"Language", title:"עברית", sub:"modern Israeli, unvocalised",
+  body:["Written right to left and without vowel points, exactly as it appears in the world, so every piece here carries its sound underneath.",
+        "Two facts reshape the whole machine: the verb agrees with the speaker's own gender, and the present tense collapses to four forms that ignore person entirely."],
+  ex:[["אני אוכל / אני אוכלת", "ani ochel (m) / ani ochelet (f) — both “I eat”"],
+      ["אני מורה", "ani more — “I teacher”. There is no word for “am”."]]},
+
+"nav-builder":{kicker:"Section", title:"Build",
+  body:"The generator. Pick one piece per slot and read the result, conjugated correctly every time. Everything else on this site explains something this screen is already doing.",
+  ex:[["(Yo) quiero comer algo.", "one pick per slot, assembled for you"],
+      ["who + when + verb + what", "the four decisions behind every sentence here"]]},
+"nav-patterns":{kicker:"Section", title:"Patterns",
+  body:"Twelve rules that between them cover most of everyday speech, each with a formula and two worked examples. These are the rules the builder is applying.",
+  ex:[["helper conjugado + INFINITIVO", "the infinitive shortcut — one of the twelve"],
+      ["no + verbo", "negate with one word — another"]]},
+"nav-tables":{kicker:"Section", title:"Forms",
+  body:"The conjugation tables. Ochre marks a form that breaks the regular pattern, so the amount of colour in a row tells you how much of it must be memorised. Tap any cell to hear it.",
+  ex:[["tener → <b>tengo</b>, tienes, tiene", "ochre on yo: irregular there and nowhere else"],
+      ["comer → como, comes, come", "no colour: it falls straight out of the pattern"]]},
+"nav-drill":{kicker:"Section", title:"Drill",
+  body:"The same engine run backwards. Four exercises, each training a different thing: producing, conjugating, hearing, recognising.",
+  ex:[["“I want to eat something.”", "you produce the sentence, then check it"],
+      ["Yo ___ español.", "or you pick the missing form out of four"]]},
+"nav-chunks":{kicker:"Section", title:"Phrases",
+  body:"Twenty phrases that resist the machine — the grammar inside them is either irregular or beside the point. Learn them whole and deploy them intact.",
+  ex:[["¿Qué tal?", "How's it going? — nothing useful to extract"],
+      ["Me llamo…", "My name is… — literally “I call myself”"]]},
+
+"drill":{hue:"when", kicker:"Practice", title:"Four exercises",
+  body:["All four are generated by the engine you just used, run in reverse, in whichever language the tab is set to.",
+        "They train genuinely different skills, and the gap between them is worth noticing: recognising a form and producing one are not the same ability, and only one of them shows up in conversation."],
+  rows:[["Say it", "produce a sentence from the English"],
+        ["The form", "pick the right conjugation, in context"],
+        ["Listen", "identify what you heard"],
+        ["Which one", "spot the one correct sentence of four"]]},
+
+"dm-say":{hue:"when", kicker:"Exercise", title:"Say it",
+  body:["You get the English. Say the sentence out loud, then reveal to check, then grade yourself honestly.",
+        "This is the only exercise here that trains production — which is the thing that actually seizes up when someone is waiting for you to answer."],
+  ex:[["“We're going to eat at eight.”", "the prompt you get"],
+      ["Vamos a comer a las ocho.", "what you should have said"]],
+  foot:"Say it aloud. Thinking it does not count, and you will know the difference."},
+"dm-form":{hue:"when", kicker:"Exercise", title:"The form",
+  body:["One word is blanked out of an otherwise correct sentence and you pick the right form from four.",
+        "Conjugation practice with the context left in, which is how forms are actually recalled — nobody retrieves a verb ending from an empty table."],
+  ex:[["Yo ___ español.", "hablo · hablas · habla · hablan"],
+      ["Nosotros ___ a las ocho.", "the sentence stays; one word goes missing"]]},
+"dm-listen":{hue:"when", kicker:"Exercise", title:"Listen",
+  body:["You hear the sentence and choose what you heard, with the text hidden until you answer.",
+        "It closes the gap between recognising a word on the page and catching it at speed, which is usually where a beginner's comprehension actually breaks."],
+  ex:[["🔊 “Quiero comer algo.”", "played once, with the text hidden"],
+      ["four options", "one of them is what you heard; the rest are near misses"]],
+  foot:"Needs sound. Play again repeats it as often as you like."},
+"dm-choose":{hue:"when", kicker:"Exercise", title:"Which one",
+  body:["You get the English and pick between four sentences that differ by exactly one grammatical decision.",
+        "The wrong options are not random — they are the mistakes learners actually make: the wrong person, the wrong tense, a pronoun where it does not belong."],
+  ex:[["“I want to eat.”", "the prompt"],
+      ["Quiero comer · Quiero como · Yo quiero comer", "one right, two plausible and wrong"]]},
+
+"drill-reveal":{hue:"when", kicker:"Drill", title:"Reveal",
+  body:"Shows the answer and grades nothing. The two buttons after it are where you say how you did — the streak is only worth something if you are honest with it.",
+  ex:[["Reveal → Got it / Missed it", "see it first, judge it second"],
+      ["Hear it → Reveal", "the harder order, and the better one"]]},
+"drill-hear":{hue:"when", kicker:"Drill", title:"Hear it",
+  body:"Plays the target sentence, whether or not you have revealed it. Useful before you answer as much as after.",
+  ex:[["before revealing", "checks whether you can catch it by ear"],
+      ["after revealing", "checks your pronunciation against it"]]},
+"drill-got":{hue:"when", kicker:"Drill", title:"Got it",
+  body:"Counts the card as correct, extends the streak, and deals the next one.",
+  ex:[["Streak 4 → 5", "and the best-of-session rises with it"]]},
+"drill-missed":{hue:"when", kicker:"Drill", title:"Missed it",
+  body:"Resets the streak to zero and deals the next card. Missing is information — the streak is only useful because it can break.",
+  ex:[["Streak 9 → 0", "the best-of-session keeps the 9"]]},
+"drill-score":{hue:"when", kicker:"Drill", title:"Streak",
+  body:"Consecutive correct answers, with the best you have reached this session beside it. It resets when you reload — a warm-up meter, not a record.",
+  ex:[["Streak 3 · best 11", "the current run, and the best one so far"]]},
+
+"patterns":{kicker:"Section", title:"Twelve patterns",
+  body:"Each card gives a formula, a short explanation of why the rule exists, and two worked examples. Learn a pattern once and every verb in the language inherits it.",
+  ex:[["Drop the subject", "(yo) + verbo"],
+      ["The infinitive shortcut", "helper conjugado + INFINITIVO"]]},
+"formula":{kicker:"Notation", title:"Reading a formula",
+  body:["The shape of the sentence with the vocabulary taken out. CAPITALS mark a slot you fill with your own words; lower case is a fixed word that stays exactly as written.",
+        "<code>+</code> joins the pieces in order. Anything in brackets is optional."],
+  ex:[["helper conjugado + INFINITIVO", "conjugate the helper, leave your verb alone"],
+      ["(yo) + verbo", "the pronoun is optional; the verb is not"]]},
+
+"tables":{kicker:"Section", title:"The tables",
+  body:["Ochre marks any form that does not fall out of the regular pattern — so the amount of ochre in a row is a fair measure of how much of it you actually have to memorise.",
+        "Every cell is a button. Tap one to hear it."],
+  ex:[["<b>tengo</b>", "ochre: irregular, so it has to be learnt as a word"],
+      ["comes", "plain: stem plus ending, nothing to memorise"]]},
+"combo": function(){ return {kicker:"The headline", title:"Where the number comes from",
+  body:["Counted from the data rather than claimed: persons × frames × every verb with each of its complements × three modes, plus the question-word variants on top.",
+        "It measures the reach of the machine, not how many of the sentences are worth saying. A grammar with this few moving parts producing this many outputs is the whole argument for learning patterns rather than phrases."],
+  rows:[["persons", String(L.persons.length)],
+        ["frames", String(L.frames.length)],
+        ["verbs", String(L.verbs.length)],
+        ["modes", "3"],
+        ["question words", String(L.qwords.length - 1)]],
+  foot:"Currently " + comboCount(L).toLocaleString("en-US") + " for " + L.nav + "." }; },
+"chunks":{kicker:"Section", title:"Fixed phrases",
+  body:["These resist the builder on purpose. The grammar inside them is either irregular or beside the point, so taking them apart teaches you nothing and slows you down.",
+        "Memorise them as single units. Every one of them has its own explanation — click the ⓘ, or hold the card down."],
+  ex:[["Me llamo…", "literally “I call myself” — a reflexive you cannot drop"],
+      ["Ya está.", "“that's it / done” — nothing in it generalises"]]},
+
+/* ---- the conjugation tables, one note each ---- */
+"tbl-es-aux":{kicker:"Table", title:"The ten helpers",
+  body:"Ten rows that carry more weight than every other table combined. Conjugate one of these and any verb you know can follow it in the infinitive, untouched. Learn this table before any other.",
+  ex:[["<b>Quiero</b> comer.", "I want to eat — only <em>querer</em> was conjugated"],
+      ["<b>Tengo que</b> salir.", "I have to leave — don't drop the <em>que</em>"]]},
+"tbl-es-pres":{kicker:"Table", title:"Present, irregular verbs",
+  body:"Only the verbs that break the pattern are listed. Note how often the irregularity is confined to <em>yo</em>, which makes this a far smaller job than the table's height suggests.",
+  ex:[["<b>tengo</b>, tienes, tiene…", "irregular in yo, then a predictable e → ie"],
+      ["<b>hago</b>, haces, hace…", "same shape: one odd form, four ordinary ones"]]},
+"tbl-es-pret":{kicker:"Table", title:"Preterite",
+  body:"The past for finished actions, and the past to learn first. The imperfect can wait — a story gets told in the preterite.",
+  ex:[["Ayer <b>comí</b> en casa.", "Yesterday I ate at home — finished, bounded"],
+      ["<b>Fui</b> al trabajo.", "I went to work — ser and ir share this form entirely"]]},
+"tbl-es-reg":{kicker:"Table", title:"Regular endings",
+  body:"The default pattern. Strip <code>-ar</code>, <code>-er</code> or <code>-ir</code> off the infinitive and attach the row. Every verb not listed elsewhere behaves exactly like this.",
+  ex:[["hablar → habl- + <b>o</b>", "hablo — I speak"],
+      ["vivir → viv- + <b>imos</b>", "vivimos — we live"]]},
+"tbl-he-pres":{kicker:"Table", title:"Present", rtl:true,
+  body:"Four columns, and that is the entire tense. It marks gender and number but not person, so one form serves <em>I</em>, <em>you</em> and <em>he</em> alike.",
+  ex:[["אוכל · אוכלת · אוכלים · אוכלות", "ochel · ochelet · ochlim · ochlot — the whole tense"],
+      ["אני אוכל · אתה אוכל · הוא אוכל", "one form, three different people"]]},
+"tbl-he-aux":{kicker:"Table", title:"The five helpers", rtl:true,
+  body:"Each is an adjective rather than a verb, which is why each has only four forms. Learn these twenty words and every infinitive in the language becomes usable.",
+  ex:[["אני רוצה לאכול", "ani rotze le'echol — I want to eat"],
+      ["אני צריך ללכת", "ani tzarich lalechet — I need to go"]]},
+"tbl-he-past":{kicker:"Table", title:"Past", rtl:true,
+  body:"Unlike the present, the past does care who you are, and says so with a suffix: <em>-ti</em> for I, <em>-ta/-t</em> for you, nothing at all for he.",
+  ex:[["אכלתי · אכלת · אכל", "achalti · achalta · achal — I ate, you ate, he ate"],
+      ["למדנו עברית", "lamadnu ivrit — we studied Hebrew"]]},
+"tbl-he-fut":{kicker:"Table", title:"Future", rtl:true,
+  body:"The mirror image of the past — person moves to the front. Four letters carry it: א for I, ת for you and she, י for he, נ for we.",
+  ex:[["אלך · תלך · ילך · נלך", "elech · telech · yelech · nelech"],
+      ["מתי הוא יבוא?", "matai hu yavo? — when will he come?"]]},
+"tbl-de-aux":{kicker:"Table", title:"The nine helpers",
+  body:"The modals and auxiliaries — the words that open the bracket. Note the shape of a modal: the singular is odd and the plural is perfectly regular.",
+  ex:[["ich <b>kann</b>, du <b>kannst</b>, er <b>kann</b>", "no ending in the first and third singular"],
+      ["wir können, ihr könnt, sie können", "the plural behaves normally again"]]},
+"tbl-de-perf":{kicker:"Table", title:"Perfekt",
+  body:"Which auxiliary each verb takes, and what its participle looks like. Ochre marks the verbs that take <em>sein</em> — motion and change of state. Learn each verb with its auxiliary already attached and this stops being a decision.",
+  ex:[["Ich <b>habe</b> Pizza gegessen.", "I ate pizza — haben, like most verbs"],
+      ["Ich <b>bin</b> nach Hause gegangen.", "I went home — sein, because it is motion"]]},
+"tbl-de-pres":{kicker:"Table", title:"Präsens",
+  body:"The stem-changing verbs, where <em>du</em> and <em>er/sie</em> shift the vowel — usually to an umlaut. Everywhere else these verbs are entirely regular.",
+  ex:[["fahren → du <b>fährst</b>, er <b>fährt</b>", "a → ä, in exactly two persons"],
+      ["wir fahren, ihr fahrt, sie fahren", "the vowel comes straight back"]]},
+"tbl-de-reg":{kicker:"Table", title:"Regular endings",
+  body:"The default pattern, plus two adjustments: a linking <code>-e-</code> after a stem ending in t or d, and a dropped <code>s</code> in the <em>du</em> form after a sibilant.",
+  ex:[["arbeit- → du arbeit<b>e</b>st", "the linking -e- keeps it pronounceable"],
+      ["reis- → du rei<b>st</b>", "the s is dropped: <em>du reisst</em> is unsayable"]]}
+};
+
+/* ============================================================
+   EXPLAINERS — the built-on-demand ones
+   A chip's explanation is half authored and half computed: the prose
+   is written, the paradigm and the worked example come from the same
+   engine that builds the sentence, so neither can drift out of date.
+   ============================================================ */
+const DYN_TIPS = {
+
+person:function(a){
+  const i = +a, p = L.persons[i], t = (TIP_PERSON[L.id] || [])[i] || {b:[], x:[]};
+  return {
+    hue:"who", kicker:"Who · the subject",
+    title:esc(p.es), sub:(L.id === "he" ? HE_TPERSON[i] + " · " : "") + (p.sub || p.en),
+    rtl:!!L.rtl, body:t.b, ex:t.x,
+    live:tipPreview({person:i})
+  };
+},
+
+frame:function(a){
+  const i = +a, f = L.frames[i];
+  const label = L.frameLabel(f, state.person);
+  const body = [f.note];
+  if(f.aux){
+    body.push("The helper is what conjugates. Your verb stays in the infinitive no matter which one of these you pick — that is the entire trick, and it is why the list below is worth more than any single verb.");
+  }
+  return {
+    hue:"when", kicker:"When / How · the frame",
+    title:esc(label), sub:(f.t ? f.t + " · " : "") + f.en, rtl:!!L.rtl,
+    body:body,
+    rows:frameRows(f),
+    foot:"Recipe: " + esc(f.recipe) + (f.aux ? " · the paradigm above is the helper, in every person." :
+         " · the paradigm above is " + esc(L.verbs[state.verb].inf) + " in this tense."),
+    live:tipPreview({frame:i})
+  };
+},
+
+verb:function(a){
+  const i = +a, v = L.verbs[i];
+  const body = [];
+  if(L.id === "es"){
+    const irr = v.pres ? irregularIdx(v, "pres") : [];
+    body.push("Dictionary form. Behind a helper it stays exactly like this; in a tense it drops <code>" +
+      v.inf.slice(-2) + "</code> and takes an ending on <code>" + esc(v.inf.slice(0, -2)) + "-</code>.");
+    body.push(irr.length
+      ? "Irregular in the present — the marked forms below do not come from the regular pattern and have to be learnt as words."
+      : "Fully regular in the present, so it costs you nothing beyond the meaning.");
+    if(v.pp || v.ger){
+      body.push("Irregular elsewhere too: " +
+        [v.pp ? "participle <em>" + esc(v.pp) + "</em>" : "", v.ger ? "gerund <em>" + esc(v.ger) + "</em>" : ""]
+        .filter(Boolean).join(", ") + ".");
+    }
+  } else if(L.id === "de"){
+    body.push(v.sep
+      ? "A separable verb. In the present the stem conjugates at position two and <em>" + esc(v.sep) +
+        "</em> flies to the very end; behind a modal it stays whole, because the end slot is already taken."
+      : "Dictionary form. Behind any helper it stays exactly like this and moves to the end of the clause.");
+    body.push("Perfekt with <em>" + esc(v.aux || "haben") + "</em>" + (v.pp ? ", participle <em>" + esc(v.pp) + "</em>" : "") +
+      (v.aux === "sein" ? " — motion or a change of state, which is what <em>sein</em> marks." : "."));
+    if(deIrregularIdx(v).length){
+      body.push("Stem-changing: <em>du</em> and <em>er/sie</em> shift the vowel. Everywhere else it is regular.");
+    }
+  } else {
+    body.push("The infinitive — Hebrew infinitives all begin with ל. Behind a helper the verb stays in exactly this form.");
+    body.push("The present below is the whole tense: four forms, marking gender and number but not person. The sound is written under each, because the spelling does not carry the vowels.");
+  }
+  return {
+    hue:"verb", kicker:"Action · the verb",
+    title:esc(v.inf), sub:(v.tInf ? v.tInf + " · " : "") + "to " + v.en[0], rtl:!!L.rtl,
+    body:body,
+    rows:presRows(v),
+    foot:v.comps.length
+      ? v.comps.length + " complement" + (v.comps.length > 1 ? "s" : "") + " in slot 4: " +
+        esc(v.comps.map(function(c){ return c[0]; }).join(" · "))
+      : "No complements — this verb stands on its own.",
+    live:tipPreview({verb:i, comp:0})
+  };
+},
+
+comp:function(a){
+  if(a === "none"){
+    return {hue:"what", kicker:"What · the complement", title:"— nothing —",
+      body:["A real option, not a placeholder. Many verbs are complete on their own, and an intransitive one is happier without anything after it.",
+            "Choosing it also isolates the verb, which is the cleanest way to hear an ending on its own."],
+      live:tipPreview({comp:-1})};
+  }
+  const i = +a, v = L.verbs[state.verb], c = v.comps[i];
+  if(!c) return null;
+  const f = L.frames[state.frame];
+  const body = [];
+  const tag = L.id === "he" ? c[3] : c[L.id === "de" ? 3 : 2];
+  body.push("Goes after the verb" + (L.id === "de" ? ", in the Mittelfeld between the two halves of the bracket" : "") +
+            ". It comes from this verb's own list, so it is something " + esc(v.inf) + " genuinely goes with rather than a generic noun.");
+  if(tag === "idiom"){
+    body.push("<b>Read this one loosely.</b> <em>" + esc(v.inf) + " " + esc(c[0]) + "</em> is literally “" + esc(c[1]) +
+      "”, but it means <em>be " + esc(c[1]) + "</em>. Spanish <em>has</em> the noun where English <em>is</em> the adjective — <em>tengo hambre</em>, not <em>estoy hambriento</em>.");
+  }
+  if(tag === "future" || tag === "now"){
+    body.push("Carries a time of its own, so it fits some frames and fights others. The card will say so when it clashes.");
+  }
+  if(L.id === "de" && c[2]){
+    body.push("Negated it becomes <em>" + esc(c[2]) + "</em> — worth reading twice, because whether German uses <em>nicht</em> or <em>kein-</em>, and where it lands, is exactly the thing that trips people up.");
+  }
+  return {
+    hue:"what", kicker:"What · the complement",
+    title:esc(c[0]), sub:(L.id === "he" ? c[2] + " · " : "") + c[1], rtl:!!L.rtl,
+    body:body,
+    foot:L.clash(f.id, c) ? "⚠ Clashes with the frame you have chosen — grammatical, but the two point at different moments." : null,
+    live:tipPreview({comp:i})
+  };
+},
+
+qword:function(a){
+  const i = +a, q = L.qwords[i];
+  const t = (TIP_QWORD[L.id] || [])[i] || {b:[], x:[]};
+  return {
+    hue:"when", kicker:"Question word",
+    title:esc(q.id ? q.es.replace(/[¿…?]/g, "") : L.yesNo),
+    sub:(q.t ? q.t + " · " : "") + (q.en || "no question word"), rtl:!!L.rtl,
+    body:t.b, ex:t.x,
+    live:tipPreview({mode:"q", qword:i})
+  };
+},
+
+chunk:function(a){
+  // keyed by language too: all three grids exist in the DOM at once
+  const bits = a.split(":"), pack = PACKS[bits[0]], i = +bits[1];
+  if(!pack) return null;
+  const c = pack.chunks[i], note = (CHUNK_NOTES[bits[0]] || [])[i];
+  if(!c) return null;
+  return {
+    hue:"what", kicker:"Fixed phrase", title:esc(c[0]),
+    sub:(pack.id === "he" ? c[2] + " · " : "") + c[1], rtl:!!pack.rtl,
+    body:note || "Learn it whole — the grammar inside is either irregular or beside the point.",
+    ex:[(CHUNK_REPLIES[bits[0]] || [])[i] || [c[0], c[1]]],
+    foot:"The example is what usually comes back at you — the half of a fixed phrase nobody teaches. Tap the card to hear the phrase."
+  };
+},
+
+gloss:function(a){
+  const g = GLOSSARY[a];
+  if(!g) return null;
+  return {
+    kicker:"Term", title:g.term, body:g.def,
+    ex:(g.ex && (g.ex[0] || g.ex[1])) ? [[g.ex[0] || "", g.ex[1] || ""]] : null
+  };
+}
+};
+
+function resolveTip(key){
+  if(!key) return null;
+  const i = key.indexOf(":");
+  if(i < 0){
+    const t = UI_TIPS[key];
+    return typeof t === "function" ? t() : (t || null);
+  }
+  const build = DYN_TIPS[key.slice(0, i)];
+  if(!build) return null;
+  try { return build(key.slice(i + 1)); } catch(err){ return null; }
+}
 
 // static copy is annotated once; the live note is re-annotated after every render
 // split "Title — explanation" into a heading and a muted gloss, before the
@@ -3938,7 +5251,20 @@ document.querySelectorAll("#tables summary").forEach(function(el){
   }
   el.textContent = "";
   el.appendChild(wrap);
+  // the explainer goes in after the split, which would otherwise have eaten it
+  if(el.dataset.tip){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "info";
+    b.dataset.tip = el.dataset.tip;
+    b.setAttribute("aria-expanded", "false");
+    b.setAttribute("aria-label", "About this table");
+    wrap.querySelector("b").appendChild(b);
+  }
 });
+
+// every formula is written in the same notation, so one explanation covers them all
+document.querySelectorAll(".formula").forEach(function(el){ el.dataset.tip = "formula"; });
 
 document.querySelectorAll(".deck, .lede, .pat h3, .pat p, summary, footer p")
   .forEach(function(el){ annotate(el); });
