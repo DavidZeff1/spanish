@@ -1,6 +1,6 @@
 /* Offline shell + runtime cache for the audio clips.
    Bump CACHE whenever index.html changes so clients pick it up. */
-const CACHE = "armar-v1";
+const CACHE = "armar-v2";
 const SHELL = [
   "./",
   "./index.html",

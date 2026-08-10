@@ -518,6 +518,69 @@ body[data-active="he"] .chunk .es{direction:rtl; display:block; text-align:right
 .ex .es b{font-weight:400; color:var(--ochre); border-bottom:1.5px solid var(--ochre);}
 .ex .tr{display:block; font-family:var(--f-mono); font-size:var(--step-xs); color:var(--ink-faint);}
 
+/* ---------- term cards ---------- */
+/* the inline glossary opened out: the same card as a pattern, plus the term's
+   own name in the language and the line of neighbouring terms it hooks into */
+.termgroup{
+  margin:1.9rem 0 .65rem; font-family:var(--f-mono); font-size:var(--step-xs);
+  letter-spacing:.14em; text-transform:uppercase; color:var(--cobalt);
+}
+.lede + .termgroup, .chain + .termgroup{margin-top:1.2rem;}
+/* the hairlines are drawn by each card rather than by a rule-coloured backdrop:
+   a group can hold any number of cards, and a half-empty last row still ends in
+   surface rather than a stray grey block */
+.terms{display:grid; gap:1px; background:var(--surface); border:1px solid var(--rule); border-radius:3px; overflow:hidden;
+       grid-template-columns:repeat(auto-fill,minmax(310px,1fr));}
+.term{background:var(--surface); box-shadow:0 0 0 1px var(--rule); padding:1.15rem 1.15rem 1.25rem; display:flex; flex-direction:column; gap:.55rem;}
+.term h3{margin:0; font-family:var(--f-display); font-weight:400; font-size:var(--step-1); line-height:1.25; letter-spacing:-.01em;}
+.term h3 .native{
+  display:block; margin-top:.2rem; font-family:var(--f-mono); font-size:var(--step-xs);
+  letter-spacing:.03em; color:var(--ink-faint);
+}
+.term p{margin:0; color:var(--ink-soft); font-size:var(--step-sm); line-height:1.6;}
+/* pushed to the bottom so the cross-reference line rules off every card at the
+   same place, whatever the definition above it does */
+.term p.termlink{
+  margin-top:auto; padding-top:.6rem; border-top:1px solid var(--rule-soft);
+  font-family:var(--f-mono); font-size:var(--step-xs); line-height:1.6; color:var(--ink-faint);
+}
+.term p.termlink b{font-weight:600; color:var(--jade); letter-spacing:.06em; text-transform:uppercase; margin-right:.35em;}
+
+/* the chain: the same terms in the order they actually apply to a word */
+.chain{
+  counter-reset:step; list-style:none; margin:0 0 .5rem; padding:0;
+  display:grid; gap:1px; background:var(--rule); border:1px solid var(--rule);
+  border-radius:3px; overflow:hidden; grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+}
+.chain li{counter-increment:step; background:var(--surface); padding:.85rem .9rem 1rem; display:flex; flex-direction:column; gap:.25rem;}
+.chain .k{font-family:var(--f-mono); font-size:var(--step-xs); letter-spacing:.08em; color:var(--cobalt);}
+.chain .k::before{content:counter(step) " \00b7 "; color:var(--ink-faint);}
+.chain .v{font-family:var(--f-display); font-size:var(--step-1); line-height:1.25; color:var(--ink);}
+.chain .d{font-size:var(--step-xs); line-height:1.5; color:var(--ink-faint);}
+
+/* one row per language, so the three mechanisms for a single job read down the
+   card instead of having to be hunted across three tabs */
+.cmp-lede{margin:0 0 1rem; max-width:70ch; color:var(--ink-soft); font-size:var(--step-sm); line-height:1.6;}
+.cmp dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:.45rem .8rem; align-items:baseline;}
+.cmp dt{
+  font-family:var(--f-mono); font-size:var(--step-xs); letter-spacing:.06em;
+  text-transform:uppercase; color:var(--ink-faint); white-space:nowrap;
+}
+.cmp dt[data-l="es"]{color:var(--cobalt);}
+.cmp dt[data-l="de"]{color:var(--jade);}
+.cmp dt[data-l="he"]{color:var(--plum);}
+.cmp dd{margin:0; font-size:var(--step-sm); line-height:1.55; color:var(--ink-soft);}
+.cmp dd b{font-family:var(--f-display); font-weight:400; color:var(--ink);}
+.cmp .hb{font-family:var(--f-display); direction:rtl; unicode-bidi:isolate; display:inline-block;}
+@media (max-width:520px){
+  .cmp dl{grid-template-columns:1fr; gap:.1rem;}
+  .cmp dd{margin-bottom:.55rem;}
+  .cmp dd:last-of-type{margin-bottom:0;}
+}
+/* Hebrew runs inside otherwise-Latin lines need isolating like everywhere else */
+body[data-active="he"] .chain .v,
+body[data-active="he"] .term h3 .native{unicode-bidi:isolate;}
+
 /* ---------- tables ---------- */
 details{border:1px solid var(--rule); border-radius:3px; background:var(--surface); margin-bottom:.6rem;}
 summary{
@@ -683,6 +746,7 @@ body.sheet-open .settings{display:flex; animation:sheetIn .2s ease both;}
   body[data-screen="builder"]  #builder,
   body[data-screen="patterns"] #patterns,
   body[data-screen="tables"]   #tables,
+  body[data-screen="terms"]    #terms,
   body[data-screen="drill"]    #drill,
   body[data-screen="chunks"]   #chunks{display:block;}
   footer{display:none;}
@@ -955,6 +1019,7 @@ button, .chip, a{touch-action:manipulation;}
       <a href="#builder"  data-tip="nav-builder">Builder</a>
       <a href="#patterns" data-tip="nav-patterns">12 patterns</a>
       <a href="#tables"   data-tip="nav-tables">Conjugations</a>
+      <a href="#terms"    data-tip="nav-terms">Terms</a>
       <a href="#drill"    data-tip="nav-drill">Drill</a>
       <a href="#chunks"   data-tip="nav-chunks">Fixed phrases</a>
     </nav>
@@ -1088,7 +1153,7 @@ button, .chip, a{touch-action:manipulation;}
       <article class="pat">
         <h3>The infinitive shortcut</h3>
         <div class="formula">helper conjugado + INFINITIVO</div>
-        <p>The highest-leverage move in the language. Conjugate one of eight helpers, then park any verb behind it untouched. Eight forms unlock every verb you know.</p>
+        <p>Conjugate one of eight helpers, then park any verb behind it untouched in the infinitive. Eight forms give you every verb you know, with no extra endings to learn.</p>
         <ul class="ex">
           <li><span class="es"><b>Quiero</b> comer. <b>Puedo</b> ir. <b>Tengo que</b> salir.</span><span class="tr">I want to eat. I can go. I have to leave.</span></li>
           <li><span class="es"><b>Necesito</b> dormir. <b>Debo</b> trabajar.</span><span class="tr">I need to sleep. I should work.</span></li>
@@ -1428,7 +1493,7 @@ button, .chip, a{touch-action:manipulation;}
   <div class="wrap">
     <p class="eyebrow">Reference</p>
     <h2>The forms worth memorizing<button class="info" type="button" data-tip="tables" aria-expanded="false" aria-label="About the tables"></button></h2>
-    <p class="lede" data-lang="es">Ochre marks a form that breaks the regular pattern. Start with the helpers — those ten rows carry more weight than every other table combined.</p>
+    <p class="lede" data-lang="es">Ochre marks a form that breaks the regular pattern. Start with the helpers: each one conjugates in your place and leaves the verb behind it in the infinitive.</p>
     <p class="lede" data-lang="he">Every cell shows the Hebrew above its sound. The present table is deliberately short — four columns is the whole tense.</p>
     <p class="lede" data-lang="de">Ochre marks a form that breaks the regular pattern. Start with the helpers: nine rows that put every other verb at the end of the sentence, untouched.</p>
 
@@ -1487,6 +1552,843 @@ button, .chip, a{touch-action:manipulation;}
         <summary data-tip="tbl-de-reg">Regular endings — the default pattern, plus a linking -e- after t/d and the sibilant rule</summary>
         <div class="tablewrap"><table id="deTblReg"></table></div>
       </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TERMS ============ -->
+<section id="terms">
+  <div class="wrap">
+    <p class="eyebrow">The words for the words</p>
+    <h2>Grammar terms, and how they hook together<button class="info" type="button" data-tip="nav-terms" aria-expanded="false" aria-label="About this screen"></button></h2>
+    <p class="lede" data-lang="es">Every term the rest of the app uses, defined once, in the order a sentence is actually assembled. Each card names the term in Spanish too, and ends with the other terms it touches.</p>
+    <p class="lede" data-lang="de">Every term the rest of the app uses, defined once, in the order a sentence is actually assembled. Each card names the term in German too, and ends with the other terms it touches.</p>
+    <p class="lede" data-lang="he">Every term the rest of the app uses, defined once, in the order a word is actually built. Each card names the term in Hebrew too, and ends with the other terms it touches.</p>
+
+    <!-- ---------- the chain: how the terms feed each other ---------- -->
+    <p class="termgroup">From dictionary to sentence</p>
+
+    <ol class="chain" data-lang="es">
+      <li><span class="k">infinitivo</span><span class="v">hablar</span><span class="d">the form you look up. Its last two letters decide every ending it will ever take.</span></li>
+      <li><span class="k">raíz</span><span class="v">habl-</span><span class="d">strip the <em>-ar</em> and the part that never changes is left behind.</span></li>
+      <li><span class="k">terminación</span><span class="v">-amos</span><span class="d">chosen by two things at once: which person, and which tense.</span></li>
+      <li><span class="k">verbo conjugado</span><span class="v">hablamos</span><span class="d">one word now carrying who and when, so the pronoun becomes optional.</span></li>
+      <li><span class="k">oración</span><span class="v">Hablamos español.</span><span class="d">add what the verb acts on and the sentence is finished — no subject required.</span></li>
+    </ol>
+
+    <ol class="chain" data-lang="de">
+      <li><span class="k">Infinitiv</span><span class="v">essen</span><span class="d">the form you look up, always ending in <em>-en</em>. It is also the form that waits at the end of a clause.</span></li>
+      <li><span class="k">Stamm</span><span class="v">ess-</span><span class="d">strip the <em>-en</em>. Endings attach here, and a handful of verbs bend this vowel for <em>du</em> and <em>er</em>.</span></li>
+      <li><span class="k">Endung</span><span class="v">-e</span><span class="d">six persons share four endings, so the ending alone cannot tell you who.</span></li>
+      <li><span class="k">finites Verb</span><span class="v">esse</span><span class="d">marked for person and tense — and therefore welded to position two in a statement.</span></li>
+      <li><span class="k">Satz</span><span class="v">Ich esse heute Pizza.</span><span class="d">put anything else first and the subject drops in behind the verb to keep it second.</span></li>
+    </ol>
+
+    <ol class="chain" data-lang="he">
+      <li><span class="k">שורש · shoresh</span><span class="v">א־כ־ל</span><span class="d">three consonants carrying the idea of eating, and nothing else.</span></li>
+      <li><span class="k">בניין · binyan</span><span class="v">פָּעַל · pa'al</span><span class="d">a template of vowels and affixes. The root is poured into it; the template supplies the grammar.</span></li>
+      <li><span class="k">מין ומספר · min umispar</span><span class="v">אוכל · אוכלת</span><span class="d">the present tense marks gender and number — <em>ochel</em> for a man, <em>ochelet</em> for a woman.</span></li>
+      <li><span class="k">גוף · guf</span><span class="v">אני</span><span class="d">person is missing from that form, so in the present the pronoun has to say it.</span></li>
+      <li><span class="k">משפט · mishpat</span><span class="v">אני אוכל פיצה</span><span class="d">ani ochel pitsa. No word for <em>am</em> is needed or available.</span></li>
+    </ol>
+
+    <!-- ================= SPANISH ================= -->
+    <div data-lang="es">
+
+      <p class="termgroup">Taking a verb apart</p>
+      <div class="terms">
+
+        <article class="term">
+          <h3>Infinitive<span class="native">el infinitivo</span></h3>
+          <p>The dictionary form, marked for neither who nor when. Every Spanish verb ends <em>-ar</em>, <em>-er</em> or <em>-ir</em>, and that ending decides which set of endings it takes for the rest of its life. It is also the form a verb keeps when a helper is doing the conjugating for it.</p>
+          <ul class="ex">
+            <li><span class="es">habl<b>ar</b> · com<b>er</b> · viv<b>ir</b></span><span class="tr">to speak · to eat · to live — the three families</span></li>
+            <li><span class="es">Quiero <b>comer</b>.</span><span class="tr">I want to eat — untouched behind the helper</span></li>
+          </ul>
+          <p class="termlink"><b>Feeds</b> stem · conjugation · helper verb</p>
+        </article>
+
+        <article class="term">
+          <h3>Stem<span class="native">la raíz</span></h3>
+          <p>What is left after you strip <em>-ar</em>, <em>-er</em> or <em>-ir</em>. Endings attach here, so it is the piece that holds still while everything else moves. When it does not hold still, the verb is called stem-changing — the vowel breaks in every person except <em>nosotros</em>.</p>
+          <ul class="ex">
+            <li><span class="es">com<b>er</b> → com- → com<b>o</b>, com<b>es</b></span><span class="tr">the stem survives every form</span></li>
+            <li><span class="es">p<b>o</b>der → p<b>ue</b>do, p<b>ue</b>des, podemos</span><span class="tr">stem-changing: nosotros is the one that keeps the o</span></li>
+          </ul>
+          <p class="termlink"><b>Feeds</b> ending · conjugation</p>
+        </article>
+
+        <article class="term">
+          <h3>Ending<span class="native">la terminación</span></h3>
+          <p>The final syllable, naming the person and the tense in a single move. English needs extra words for the same information — <em>I will speak</em>, <em>I used to speak</em> — where Spanish changes two letters.</p>
+          <ul class="ex">
+            <li><span class="es">habl<b>o</b> · habl<b>as</b> · habl<b>amos</b></span><span class="tr">I speak · you speak · we speak</span></li>
+            <li><span class="es">habl<b>é</b> · habl<b>aba</b> · habl<b>aré</b></span><span class="tr">I spoke · I used to speak · I will speak</span></li>
+          </ul>
+          <p class="termlink"><b>Feeds</b> person · tense · agreement</p>
+        </article>
+
+        <article class="term">
+          <h3>Conjugation<span class="native">la conjugación</span></h3>
+          <p>Two meanings, both in daily use. The action: fitting a verb to a person and a tense. The category: the family a verb belongs to — first conjugation is <em>-ar</em>, second <em>-er</em>, third <em>-ir</em>. Learning one ending set gets you every regular verb in that family.</p>
+          <ul class="ex">
+            <li><span class="es">habl-ar (1ª) · com-er (2ª) · viv-ir (3ª)</span><span class="tr">three families, three ending sets</span></li>
+            <li><span class="es">com<b>emos</b> · viv<b>imos</b></span><span class="tr">2nd and 3rd differ in barely a vowel</span></li>
+          </ul>
+          <p class="termlink"><b>Built from</b> stem + ending &nbsp;·&nbsp; <b>Needs</b> person · tense</p>
+        </article>
+
+      </div>
+
+      <p class="termgroup">Who, and when</p>
+      <div class="terms">
+
+        <article class="term">
+          <h3>Person and number<span class="native">persona y número</span></h3>
+          <p>Person is which party is speaking — first (I, we), second (you), third (he, they). Number is how many. The verb ending states both at once, which is exactly why the pronoun can be left out. This app uses five of the six, because Latin America says <em>ustedes</em> where Spain says <em>vosotros</em>.</p>
+          <ul class="ex">
+            <li><span class="es">yo · tú · él · nosotros · ellos</span><span class="tr">1sg · 2sg · 3sg · 1pl · 3pl</span></li>
+            <li><span class="es">habl<b>o</b> → habl<b>amos</b></span><span class="tr">only the number changed, and the word did too</span></li>
+          </ul>
+          <p class="termlink"><b>Marked by</b> the ending &nbsp;·&nbsp; <b>Lets you drop</b> the subject</p>
+        </article>
+
+        <article class="term">
+          <h3>Subject<span class="native">el sujeto</span></h3>
+          <p>The one performing the verb. Spanish drops it whenever the ending already makes it obvious, so a complete grammatical sentence can be a single word. Keep the pronoun only where you are drawing a contrast — that is what it now signals.</p>
+          <ul class="ex">
+            <li><span class="es"><b>Llueve.</b></span><span class="tr">It's raining — no subject exists at all</span></li>
+            <li><span class="es"><b>Yo</b> pago, tú no.</span><span class="tr">I'm paying, not you — the pronoun is doing contrast work</span></li>
+          </ul>
+          <p class="termlink"><b>Agrees with</b> the verb &nbsp;·&nbsp; <b>Recoverable from</b> the ending</p>
+        </article>
+
+        <article class="term">
+          <h3>Tense<span class="native">el tiempo</span></h3>
+          <p>Where the action sits in time. Four cover almost all speech: <em>presente</em> for now, <em>pretérito</em> for a finished past event, <em>imperfecto</em> for a past that was ongoing or habitual, and <em>ir a</em> + infinitive for the future, which speakers reach for far more than the <em>-é</em> endings.</p>
+          <ul class="ex">
+            <li><span class="es">Com<b>o</b> · Com<b>í</b> · Com<b>ía</b> · <b>Voy a</b> comer</span><span class="tr">I eat · I ate · I used to eat · I'm going to eat</span></li>
+            <li><span class="es">Ayer <b>comí</b> paella.</span><span class="tr">yesterday I ate paella — closed, dated, preterite</span></li>
+          </ul>
+          <p class="termlink"><b>Carried by</b> the ending, or by a helper &nbsp;·&nbsp; <b>Interacts with</b> aspect</p>
+        </article>
+
+        <article class="term">
+          <h3>Aspect<span class="native">el aspecto</span></h3>
+          <p>Not <em>when</em> something happened but how it sat in time — closed and finished, or open and running. This is the whole preterite-versus-imperfect decision, and it is a real choice: the same past moment takes either form, and the meaning shifts with it.</p>
+          <ul class="ex">
+            <li><span class="es"><b>Comía</b> cuando llamaste.</span><span class="tr">I was eating when you called — background, unfinished</span></li>
+            <li><span class="es"><b>Comí</b> a las ocho.</span><span class="tr">I ate at eight — one closed event</span></li>
+          </ul>
+          <p class="termlink"><b>Splits</b> the past &nbsp;·&nbsp; <b>Chosen alongside</b> tense</p>
+        </article>
+
+        <article class="term">
+          <h3>Mood<span class="native">el modo</span></h3>
+          <p>The speaker's stance toward what they are saying. <em>Indicativo</em> reports things as fact, <em>imperativo</em> orders, and <em>subjuntivo</em> handles wishes, doubt, emotion and things that have not happened. Only the indicative is in the builder; the subjunctive is the next thing to learn after it.</p>
+          <ul class="ex">
+            <li><span class="es">Comes a las ocho. · ¡<b>Come</b>!</span><span class="tr">indicative statement · imperative order</span></li>
+            <li><span class="es">Quiero que <b>comas</b>.</span><span class="tr">I want you to eat — subjunctive after a wish</span></li>
+          </ul>
+          <p class="termlink"><b>Sits above</b> tense · conjugation</p>
+        </article>
+
+        <article class="term">
+          <h3>Agreement<span class="native">la concordancia</span></h3>
+          <p>Making words match. The verb agrees with its subject in person and number; articles and adjectives agree with their noun in gender and number. One feminine plural noun can therefore force endings on three or four words around it.</p>
+          <ul class="ex">
+            <li><span class="es"><b>Las</b> chic<b>as</b> son alt<b>as</b>.</span><span class="tr">the girls are tall — article, noun and adjective all carry -as</span></li>
+            <li><span class="es">Nosotros habl<b>amos</b>.</span><span class="tr">the verb matching person and number</span></li>
+          </ul>
+          <p class="termlink"><b>Links</b> subject ↔ verb, noun ↔ article ↔ adjective</p>
+        </article>
+
+      </div>
+
+      <p class="termgroup">Two verbs at once</p>
+      <div class="terms">
+
+        <article class="term">
+          <h3>Helper verb<span class="native">el verbo auxiliar</span></h3>
+          <div class="formula">auxiliar conjugado + INFINITIVO</div>
+          <p>A verb that absorbs the grammar so the next one does not have to. It takes the person and the tense; your verb stays in the infinitive, exactly as the dictionary prints it. Ten of these put every verb you know within reach without a single extra ending.</p>
+          <ul class="ex">
+            <li><span class="es"><b>Tengo que</b> salir.</span><span class="tr">I have to leave</span></li>
+            <li><span class="es"><b>Podemos</b> empezar mañana.</span><span class="tr">we can start tomorrow — only <em>poder</em> conjugated</span></li>
+          </ul>
+          <p class="termlink"><b>Governs</b> an infinitive &nbsp;·&nbsp; <b>Carries</b> person · tense</p>
+        </article>
+
+        <article class="term">
+          <h3>Verbal periphrasis<span class="native">la perífrasis verbal</span></h3>
+          <p>The name for that whole two-part construction: a conjugated verb, sometimes a linking word, then a verb left non-finite. The link is not optional and not guessable, so learn each one as a unit — <em>ir <b>a</b></em>, <em>tener <b>que</b></em>, <em>acabar <b>de</b></em>, <em>estar</em> with no link at all.</p>
+          <ul class="ex">
+            <li><span class="es"><b>Acabo de</b> llegar.</span><span class="tr">I've just arrived</span></li>
+            <li><span class="es"><b>Vuelvo a</b> intentarlo.</span><span class="tr">I'm trying again — lit. "I return to try it"</span></li>
+          </ul>
+          <p class="termlink"><b>Made of</b> helper + link + infinitive or gerund</p>
+        </article>
+
+        <article class="term">
+          <h3>Past participle<span class="native">el participio</span></h3>
+          <div class="formula">raíz + ado / ido</div>
+          <p>The form that pairs with <em>haber</em> to build the perfect, and doubles as an adjective. In its verb job it is frozen; in its adjective job it agrees with the noun like any other adjective, which is the fastest way to tell which job it is doing.</p>
+          <ul class="ex">
+            <li><span class="es">He <b>comido</b>.</span><span class="tr">I have eaten — frozen after haber</span></li>
+            <li><span class="es">La puerta está <b>cerrada</b>.</span><span class="tr">the door is closed — agreeing, so it is an adjective here</span></li>
+          </ul>
+          <p class="termlink"><b>Needs</b> haber &nbsp;·&nbsp; <b>Or takes</b> agreement</p>
+        </article>
+
+        <article class="term">
+          <h3>Gerund<span class="native">el gerundio</span></h3>
+          <div class="formula">estar conjugado + GERUNDIO</div>
+          <p>The <em>-ing</em> form used with <em>estar</em> for something in progress at this moment. It never works as a noun — that job belongs to the infinitive, and reaching for the gerund there is the commonest English-speaker slip in the language.</p>
+          <ul class="ex">
+            <li><span class="es">Estoy <b>comiendo</b>.</span><span class="tr">I'm eating right now</span></li>
+            <li><span class="es"><b>Fumar</b> es malo.</span><span class="tr">smoking is bad — infinitive, never <em>fumando</em></span></li>
+          </ul>
+          <p class="termlink"><b>Rides on</b> estar &nbsp;·&nbsp; <b>Not to be confused with</b> the infinitive</p>
+        </article>
+
+      </div>
+
+      <p class="termgroup">Nouns, and what surrounds them</p>
+      <div class="terms">
+
+        <article class="term">
+          <h3>Gender<span class="native">el género</span></h3>
+          <p>Every noun is masculine or feminine. There is no neutral option and only a loose connection to meaning, so gender is a property of the word rather than the thing. The <em>-o</em> / <em>-a</em> rule of thumb works often enough to be useful and often enough to trip you.</p>
+          <ul class="ex">
+            <li><span class="es"><b>el</b> problema · <b>la</b> mano</span><span class="tr">both break the rule of thumb</span></li>
+            <li><span class="es"><b>el</b> agua fr<b>í</b>a</span><span class="tr">feminine, but takes <em>el</em> because it starts with a stressed a</span></li>
+          </ul>
+          <p class="termlink"><b>Forces</b> article · adjective agreement</p>
+        </article>
+
+        <article class="term">
+          <h3>Article<span class="native">el artículo</span></h3>
+          <p>Four definite forms and four indefinite, all agreeing with the noun. The pattern worth noticing is where Spanish uses <em>el/la</em> and English uses nothing: general statements, languages, days, and body parts, where English would say <em>my</em>.</p>
+          <ul class="ex">
+            <li><span class="es"><b>El</b> café es caro.</span><span class="tr">coffee is expensive — generic, still takes the article</span></li>
+            <li><span class="es">Me duele <b>la</b> cabeza.</span><span class="tr">my head hurts — <em>the</em> head, not <em>my</em></span></li>
+          </ul>
+          <p class="termlink"><b>Agrees in</b> gender · number</p>
+        </article>
+
+        <article class="term">
+          <h3>Direct object<span class="native">el objeto directo</span></h3>
+          <p>The thing the verb acts on. Two Spanish habits attach to it: a specific person takes the personal <em>a</em> in front, and once the thing is known it shrinks to <em>lo / la / los / las</em> and jumps in front of the conjugated verb.</p>
+          <ul class="ex">
+            <li><span class="es">Veo <b>a</b> María. → <b>La</b> veo.</span><span class="tr">I see María → I see her</span></li>
+            <li><span class="es">Quiero <b>el</b> libro. → <b>Lo</b> quiero.</span><span class="tr">no personal <em>a</em>: a book is not a person</span></li>
+          </ul>
+          <p class="termlink"><b>Takes</b> personal a &nbsp;·&nbsp; <b>Shrinks to</b> a pronoun</p>
+        </article>
+
+        <article class="term">
+          <h3>Indirect object<span class="native">el objeto indirecto</span></h3>
+          <p>The one receiving or affected — to whom, for whom. It is marked with <em>a</em> and taken up by <em>me / te / le / nos / les</em>, and the pronoun appears even when the full phrase is standing right there. That doubling is required, not emphasis.</p>
+          <ul class="ex">
+            <li><span class="es"><b>Le</b> doy el libro <b>a Ana</b>.</span><span class="tr">I give the book to Ana — both the pronoun and the name</span></li>
+            <li><span class="es"><b>A mí me</b> gusta el café.</span><span class="tr">I like coffee — <em>gustar</em> runs entirely on this pattern</span></li>
+          </ul>
+          <p class="termlink"><b>Doubles with</b> a pronoun &nbsp;·&nbsp; <b>Powers</b> gustar</p>
+        </article>
+
+        <article class="term">
+          <h3>Reflexive verb<span class="native">el verbo reflexivo</span></h3>
+          <p>A verb carrying a pronoun that points back at its own subject. Sometimes the meaning really is reflexive; just as often the pronoun is simply part of the verb's identity and translating it wrecks the sentence. Dictionary entries flag these with a final <em>-se</em>.</p>
+          <ul class="ex">
+            <li><span class="es"><b>Me</b> llamo Ana.</span><span class="tr">my name is Ana — literally "I call myself"</span></li>
+            <li><span class="es"><b>Se</b> fue temprano.</span><span class="tr">he left early — nothing reflexive about the meaning</span></li>
+          </ul>
+          <p class="termlink"><b>Matches</b> the subject &nbsp;·&nbsp; <b>Listed as</b> -se in the dictionary</p>
+        </article>
+
+        <article class="term">
+          <h3>Word order<span class="native">el orden de palabras</span></h3>
+          <p>Subject–verb–object is the default, but the subject moves freely or disappears, since the ending is holding that information anyway. The one rigid rule concerns object pronouns: before a conjugated verb, or glued to the end of an infinitive or gerund, and nowhere else.</p>
+          <ul class="ex">
+            <li><span class="es"><b>Te</b> quiero ver. = Quiero ver<b>te</b>.</span><span class="tr">I want to see you — both correct, one meaning</span></li>
+            <li><span class="es">Llegó <b>Ana</b>.</span><span class="tr">Ana arrived — subject after the verb, entirely normal</span></li>
+          </ul>
+          <p class="termlink"><b>Constrains</b> pronouns &nbsp;·&nbsp; <b>Loosened by</b> agreement</p>
+        </article>
+
+      </div>
+    </div>
+
+
+    <!-- ================= GERMAN ================= -->
+    <div data-lang="de">
+
+      <p class="termgroup">Taking a verb apart</p>
+      <div class="terms">
+
+        <article class="term">
+          <h3>Infinitive<span class="native">der Infinitiv</span></h3>
+          <p>The dictionary form, ending in <em>-en</em> for almost every verb. German gives it a second job the other languages do not: it is the form that waits at the very end of the clause whenever a modal or a future auxiliary has taken the front half of the sentence.</p>
+          <ul class="ex">
+            <li><span class="es">mach<b>en</b> · ess<b>en</b> · fahr<b>en</b></span><span class="tr">to do · to eat · to drive</span></li>
+            <li><span class="es">Ich will heute Pizza <b>essen</b>.</span><span class="tr">I want to eat pizza today — parked at the end, unchanged</span></li>
+          </ul>
+          <p class="termlink"><b>Feeds</b> stem · sentence bracket · modal verb</p>
+        </article>
+
+        <article class="term">
+          <h3>Stem<span class="native">der Stamm</span></h3>
+          <p>What is left after the <em>-en</em> comes off. Endings attach here, and two small spelling rules live here too: a linking <em>-e-</em> appears when the stem ends in <em>t</em> or <em>d</em>, and the <em>-s-</em> of the <em>du</em> ending is swallowed when the stem already ends in a hissing sound.</p>
+          <ul class="ex">
+            <li><span class="es">arbeit- → du arbeit<b>e</b>st</span><span class="tr">linking -e- keeps it pronounceable</span></li>
+            <li><span class="es">reis- → du reis<b>t</b></span><span class="tr">not <em>reisst</em>: the sibilant eats the s</span></li>
+          </ul>
+          <p class="termlink"><b>Feeds</b> ending &nbsp;·&nbsp; <b>Bent by</b> the umlaut change</p>
+        </article>
+
+        <article class="term">
+          <h3>Ending<span class="native">die Endung</span></h3>
+          <div class="formula">Stamm + e / st / t / en / t / en</div>
+          <p>Six persons, but only four distinct endings, and the collisions matter: <em>er</em> and <em>ihr</em> both take <em>-t</em>, <em>wir</em> and <em>sie</em> both take <em>-en</em>. That ambiguity is the reason German can never drop its pronoun the way Spanish does.</p>
+          <ul class="ex">
+            <li><span class="es">er mach<b>t</b> · ihr mach<b>t</b></span><span class="tr">identical verb, two different subjects</span></li>
+            <li><span class="es">wir mach<b>en</b> · sie mach<b>en</b></span><span class="tr">the same collision again in the plural</span></li>
+          </ul>
+          <p class="termlink"><b>Forces</b> the pronoun to stay &nbsp;·&nbsp; <b>Marks</b> person · tense</p>
+        </article>
+
+        <article class="term">
+          <h3>Umlaut and stem change<span class="native">der Umlaut</span></h3>
+          <p>A set of strong verbs shift their stem vowel — usually to an umlaut — in exactly two persons, <em>du</em> and <em>er/sie/es</em>. Everywhere else the plain vowel comes back. The two dots are not decoration: <em>musst</em> and <em>müsst</em> are different words.</p>
+          <ul class="ex">
+            <li><span class="es">f<b>a</b>hren → du f<b>ä</b>hrst, er f<b>ä</b>hrt, wir f<b>a</b>hren</span><span class="tr">two persons change, the rest revert</span></li>
+            <li><span class="es">du m<b>u</b>sst · ihr m<b>ü</b>sst</span><span class="tr">you must · you all must</span></li>
+          </ul>
+          <p class="termlink"><b>Applies to</b> the stem &nbsp;·&nbsp; <b>Limited to</b> du · er/sie/es</p>
+        </article>
+
+      </div>
+
+      <p class="termgroup">Finite, non-finite, and the rule that follows</p>
+      <div class="terms">
+
+        <article class="term">
+          <h3>Finite verb<span class="native">das finite Verb</span></h3>
+          <p>A verb marked for person and tense — <em>habe</em>, <em>will</em>, <em>esse</em>. There is exactly one per clause, and German word order is built almost entirely around where it goes: second in a statement, first in a yes/no question, last in a subordinate clause.</p>
+          <ul class="ex">
+            <li><span class="es">Ich <b>will</b> heute arbeiten.</span><span class="tr">will is finite; arbeiten is not</span></li>
+            <li><span class="es">Heute <b>will</b> ich arbeiten.</span><span class="tr">front something else and it still lands second</span></li>
+          </ul>
+          <p class="termlink"><b>Opens</b> the bracket &nbsp;·&nbsp; <b>Positioned by</b> verb-second</p>
+        </article>
+
+        <article class="term">
+          <h3>Non-finite verb<span class="native">infinite Verbform</span></h3>
+          <p>Any verb form <em>not</em> marked for person or tense: the infinitive and the past participle. These carry the meaning while the finite verb carries the grammar, and they all queue up at the end of the clause. The whole rule fits in six words: finite part second, non-finite part last.</p>
+          <ul class="ex">
+            <li><span class="es">Ich <b>muss</b> früh <b>aufstehen</b>.</span><span class="tr">finite muss · non-finite aufstehen</span></li>
+            <li><span class="es">Ich <b>habe</b> Pizza <b>gegessen</b>.</span><span class="tr">finite habe · non-finite gegessen</span></li>
+          </ul>
+          <p class="termlink"><b>Closes</b> the bracket &nbsp;·&nbsp; <b>Includes</b> infinitive · participle</p>
+        </article>
+
+        <article class="term">
+          <h3>Verb-second<span class="native">die Verbzweitstellung (V2)</span></h3>
+          <div class="formula">ELEMENT + finites Verb + REST</div>
+          <p>In a statement the finite verb is the second element, whatever the first one is. Front a time word or an object and the subject does not disappear — it slides in immediately behind the verb to protect the rule. Only one element may occupy that first slot.</p>
+          <ul class="ex">
+            <li><span class="es"><b>Heute gehe ich</b> ins Kino.</span><span class="tr">today go I to the cinema — subject displaced, verb still second</span></li>
+            <li><span class="es"><b>Pizza esse ich</b> gern.</span><span class="tr">pizza I like eating — the object took first place</span></li>
+          </ul>
+          <p class="termlink"><b>Places</b> the finite verb &nbsp;·&nbsp; <b>Defines</b> the Vorfeld</p>
+        </article>
+
+        <article class="term">
+          <h3>Sentence bracket<span class="native">die Satzklammer</span></h3>
+          <div class="formula">finites Verb + MITTELFELD + infinite Form</div>
+          <p>The consequence of those two rules meeting: the verb splits in two and the halves stand at opposite ends of the clause with everything else packed between them. Modals, the perfect and separable prefix verbs are all this same structure with a different word in the closing half.</p>
+          <ul class="ex">
+            <li><span class="es">Ich <b>habe</b> gestern Pizza <b>gegessen</b>.</span><span class="tr">I ate pizza yesterday</span></li>
+            <li><span class="es">Ich <b>will</b> dich morgen <b>anrufen</b>.</span><span class="tr">I want to call you tomorrow</span></li>
+          </ul>
+          <p class="termlink"><b>Held open by</b> finite + non-finite &nbsp;·&nbsp; <b>Encloses</b> the Mittelfeld</p>
+        </article>
+
+        <article class="term">
+          <h3>Vorfeld and Mittelfeld<span class="native">Vorfeld · Mittelfeld</span></h3>
+          <p>The <em>Vorfeld</em> is the single slot before the finite verb; the <em>Mittelfeld</em> is everything between the two halves of the bracket. Inside the Mittelfeld the default running order is time, cause, manner, place — remembered as <em>TeKaMoLo</em> — with the negation late.</p>
+          <ul class="ex">
+            <li><span class="es">Ich fahre <b>morgen mit dem Zug nach Berlin</b>.</span><span class="tr">when · how · where, in that order</span></li>
+            <li><span class="es">Ich habe <b>ihm das Buch</b> gegeben.</span><span class="tr">dative before accusative when both are nouns or pronouns alike</span></li>
+          </ul>
+          <p class="termlink"><b>Bounded by</b> the bracket &nbsp;·&nbsp; <b>Ordered by</b> TeKaMoLo</p>
+        </article>
+
+        <article class="term">
+          <h3>Subordinate clause<span class="native">der Nebensatz</span></h3>
+          <p>After <em>weil</em>, <em>dass</em>, <em>wenn</em>, <em>ob</em> and the other subordinating conjunctions, the finite verb abandons position two and goes to the very end — behind even the infinitive it was governing. The bracket collapses into a single pile of verbs.</p>
+          <ul class="ex">
+            <li><span class="es">…, weil ich müde <b>bin</b>.</span><span class="tr">because I am tired — verb last</span></li>
+            <li><span class="es">…, weil ich arbeiten <b>muss</b>.</span><span class="tr">because I have to work — the finite muss goes behind arbeiten</span></li>
+          </ul>
+          <p class="termlink"><b>Overrides</b> verb-second &nbsp;·&nbsp; <b>Triggered by</b> weil · dass · wenn · ob</p>
+        </article>
+
+      </div>
+
+      <p class="termgroup">Tense, and the verbs that build it</p>
+      <div class="terms">
+
+        <article class="term">
+          <h3>Tense<span class="native">das Tempus</span></h3>
+          <p>German gets by on fewer tenses than it looks. The Präsens covers the present <em>and</em> the future whenever a time word makes the future obvious. The Perfekt is the spoken past. The Präteritum is written German, surviving in speech only for <em>sein</em>, <em>haben</em> and the modals.</p>
+          <ul class="ex">
+            <li><span class="es"><b>Morgen fahre</b> ich nach Berlin.</span><span class="tr">present form, future meaning — no <em>werden</em> needed</span></li>
+            <li><span class="es">Ich <b>war</b> müde. · Ich <b>habe</b> gearbeitet.</span><span class="tr">Präteritum for sein · Perfekt for everything else</span></li>
+          </ul>
+          <p class="termlink"><b>Realised by</b> endings, or by an auxiliary + participle</p>
+        </article>
+
+        <article class="term">
+          <h3>Auxiliary<span class="native">das Hilfsverb</span></h3>
+          <div class="formula">haben / sein konjugiert + PARTIZIP</div>
+          <p>The verb that conjugates on behalf of another. German makes you pick between <em>haben</em> and <em>sein</em>, and the split is learnable: verbs of motion and of change-of-state take <em>sein</em>, everything else takes <em>haben</em>. The choice belongs to the verb, so memorise it with the verb.</p>
+          <ul class="ex">
+            <li><span class="es">Ich <b>habe</b> gegessen.</span><span class="tr">I ate — no motion, so haben</span></li>
+            <li><span class="es">Ich <b>bin</b> gegangen.</span><span class="tr">I went — motion, so sein</span></li>
+          </ul>
+          <p class="termlink"><b>Requires</b> the participle &nbsp;·&nbsp; <b>Chosen by</b> the verb's meaning</p>
+        </article>
+
+        <article class="term">
+          <h3>Past participle<span class="native">das Partizip II</span></h3>
+          <div class="formula">ge + Stamm + t / en</div>
+          <p>The second half of every Perfekt. Weak verbs take <em>ge-…-t</em>, strong verbs <em>ge-…-en</em> and often a new stem vowel. Two families skip the <em>ge-</em> entirely: verbs ending in <em>-ieren</em>, and verbs with an inseparable prefix like <em>ver-</em> or <em>be-</em>.</p>
+          <ul class="ex">
+            <li><span class="es"><b>ge</b>mach<b>t</b> · <b>ge</b>gess<b>en</b></span><span class="tr">weak · strong</span></li>
+            <li><span class="es">studiert · verstanden</span><span class="tr">no ge-: -ieren verb, and an inseparable prefix</span></li>
+          </ul>
+          <p class="termlink"><b>Pairs with</b> haben · sein &nbsp;·&nbsp; <b>Sits at</b> the end of the clause</p>
+        </article>
+
+        <article class="term">
+          <h3>Modal verb<span class="native">das Modalverb</span></h3>
+          <p>Six verbs of possibility, obligation and desire: <em>können, müssen, wollen, sollen, dürfen, mögen</em>. Each conjugates and sends the real verb to the end untouched. Their singular forms are irregular and often umlaut-free — <em>ich kann</em>, not <em>ich könne</em> — and the <em>ich</em> and <em>er</em> forms are identical.</p>
+          <ul class="ex">
+            <li><span class="es">Ich <b>kann</b> nicht kommen.</span><span class="tr">I can't come</span></li>
+            <li><span class="es">ich <b>muss</b> · er <b>muss</b></span><span class="tr">no ending on either — a modal quirk</span></li>
+          </ul>
+          <p class="termlink"><b>Governs</b> an infinitive &nbsp;·&nbsp; <b>Opens</b> the bracket</p>
+        </article>
+
+        <article class="term">
+          <h3>Separable prefix verb<span class="native">das trennbare Verb</span></h3>
+          <p>A verb whose prefix detaches and flies to the end of the clause, taking the meaning with it. Behind a modal it stays glued on, because the end slot is already occupied. Listen for the prefix: <em>ich rufe an</em> and <em>ich rufe</em> are unrelated statements.</p>
+          <ul class="ex">
+            <li><span class="es">Ich <b>stehe</b> um sieben <b>auf</b>.</span><span class="tr">I get up at seven — aufstehen, split</span></li>
+            <li><span class="es">Ich muss um sieben <b>aufstehen</b>.</span><span class="tr">behind a modal it stays whole</span></li>
+          </ul>
+          <p class="termlink"><b>Closes</b> the bracket &nbsp;·&nbsp; <b>Re-fuses behind</b> a modal</p>
+        </article>
+
+        <article class="term">
+          <h3>Negation<span class="native">nicht oder kein</span></h3>
+          <p>Two words for one job, split by what is being negated. <em>Kein</em> replaces the article on a noun that has <em>ein</em> or no article at all; <em>nicht</em> negates everything else and sits late in the Mittelfeld, just before whatever it targets.</p>
+          <ul class="ex">
+            <li><span class="es">Ich habe <b>kein</b> Geld.</span><span class="tr">I have no money — negating a bare noun</span></li>
+            <li><span class="es">Ich komme <b>nicht</b> mit.</span><span class="tr">I'm not coming — negating the verb, before the prefix</span></li>
+          </ul>
+          <p class="termlink"><b>Placed inside</b> the Mittelfeld &nbsp;·&nbsp; <b>kein declines like</b> ein</p>
+        </article>
+
+      </div>
+
+      <p class="termgroup">Nouns, and the four jobs they do</p>
+      <div class="terms">
+
+        <article class="term">
+          <h3>Gender<span class="native">das Genus</span></h3>
+          <p>Three classes — <em>der</em>, <em>die</em>, <em>das</em> — with only partial links to meaning. Some endings are reliable giveaways: <em>-ung</em>, <em>-heit</em>, <em>-keit</em> and <em>-schaft</em> are always feminine, <em>-chen</em> always neuter, which is why <em>das Mädchen</em> is grammatically neuter.</p>
+          <ul class="ex">
+            <li><span class="es"><b>der</b> Tisch · <b>die</b> Tür · <b>das</b> Fenster</span><span class="tr">table · door · window — nothing predicts it</span></li>
+            <li><span class="es"><b>das</b> Mädchen · <b>die</b> Wohnung</span><span class="tr">-chen neuter · -ung feminine, always</span></li>
+          </ul>
+          <p class="termlink"><b>Selects</b> the article &nbsp;·&nbsp; <b>Interacts with</b> case</p>
+        </article>
+
+        <article class="term">
+          <h3>Case<span class="native">der Kasus</span></h3>
+          <p>The job a noun is doing, shown on the article rather than the noun. Nominative for the subject, accusative for the direct object, dative for the indirect object and after certain prepositions, genitive for possession and mostly confined to writing.</p>
+          <ul class="ex">
+            <li><span class="es"><b>Der</b> Mann sieht <b>den</b> Hund.</span><span class="tr">the man sees the dog — who does what to whom, by article alone</span></li>
+            <li><span class="es">Ich gebe <b>dem</b> Mann <b>das</b> Buch.</span><span class="tr">dative recipient · accusative thing</span></li>
+          </ul>
+          <p class="termlink"><b>Marked on</b> the article &nbsp;·&nbsp; <b>Assigned by</b> the verb or a preposition</p>
+        </article>
+
+        <article class="term">
+          <h3>Accusative<span class="native">der Akkusativ</span></h3>
+          <p>The direct-object case, and by far the cheapest one to learn: only the masculine singular actually changes shape. <em>Die</em>, <em>das</em> and the plural <em>die</em> look exactly as they did in the nominative, so the whole case costs you one article form and one pronoun set.</p>
+          <ul class="ex">
+            <li><span class="es"><b>der</b> Kaffee → Ich trinke <b>den</b> Kaffee.</span><span class="tr">the only visible change in the singular</span></li>
+            <li><span class="es"><b>das</b> Buch → Ich lese <b>das</b> Buch.</span><span class="tr">neuter: no change at all</span></li>
+          </ul>
+          <p class="termlink"><b>Instance of</b> case &nbsp;·&nbsp; <b>Visible on</b> masculine only</p>
+        </article>
+
+        <article class="term">
+          <h3>Declension<span class="native">die Deklination</span></h3>
+          <p>Changing an article, a pronoun or an adjective to match case, gender and number. The economy of it is that one pattern covers a whole family: <em>ein</em>, <em>kein</em>, <em>mein</em>, <em>dein</em> and <em>sein</em> all decline identically, so learning <em>ein</em> gets you the rest for free.</p>
+          <ul class="ex">
+            <li><span class="es">ein → <b>einen</b> → <b>einem</b></span><span class="tr">nominative · accusative · dative, masculine</span></li>
+            <li><span class="es">kein<b>en</b> · mein<b>en</b> · dein<b>en</b></span><span class="tr">same endings, different word</span></li>
+          </ul>
+          <p class="termlink"><b>Driven by</b> case · gender · number</p>
+        </article>
+
+        <article class="term">
+          <h3>Plural<span class="native">der Plural</span></h3>
+          <p>Five possible endings — <em>-e</em>, <em>-er</em>, <em>-n/-en</em>, <em>-s</em>, or nothing at all — often with an umlaut on top, and no rule that reliably picks between them. The one certainty is the article: every plural noun takes <em>die</em>, whatever its gender was in the singular.</p>
+          <ul class="ex">
+            <li><span class="es">der Tisch → <b>die</b> Tische</span><span class="tr">masculine, -e</span></li>
+            <li><span class="es">das Buch → <b>die</b> B<b>ü</b>cher</span><span class="tr">neuter, -er plus umlaut</span></li>
+          </ul>
+          <p class="termlink"><b>Overrides</b> gender in the article &nbsp;·&nbsp; <b>Learn with</b> the noun</p>
+        </article>
+
+      </div>
+    </div>
+
+
+    <!-- ================= HEBREW ================= -->
+    <div data-lang="he">
+
+      <p class="termgroup">How a Hebrew word is built</p>
+      <div class="terms">
+
+        <article class="term">
+          <h3>Root<span class="native">שורש · shoresh</span></h3>
+          <p>Three consonants carrying a bare idea, with no vowels and no grammar attached. Every word built on כ־ת־ב is about writing, whatever else it does. Because the rest of the word is machinery, spotting the root inside an unfamiliar word usually tells you what it is about before you have ever met it.</p>
+          <ul class="ex">
+            <li><span class="es">כותב · כתב · מכתב · כתובת</span><span class="tr">kotev (writes) · katav (wrote) · michtav (a letter) · ktovet (an address)</span></li>
+            <li><span class="es">ספר · סופר · ספרייה</span><span class="tr">sefer (book) · sofer (writer) · sifriya (library) — root ס־פ־ר</span></li>
+          </ul>
+          <p class="termlink"><b>Poured into</b> a binyan or a mishkal</p>
+        </article>
+
+        <article class="term">
+          <h3>Verb pattern<span class="native">בניין · binyan</span></h3>
+          <p>The template a root is poured into to become a verb. There are seven, and the choice is not decorative: it decides voice and often meaning. <em>Pa'al</em> is the plain one, <em>pi'el</em> tends to intensify, <em>hif'il</em> makes something causative, <em>hitpa'el</em> turns the action back on the subject, <em>nif'al</em> makes it passive.</p>
+          <ul class="ex">
+            <li><span class="es">לבש · הלביש · התלבש</span><span class="tr">lavash (wore) · hilbish (dressed someone) · hitlabesh (got dressed) — one root, three binyanim</span></li>
+            <li><span class="es">כתב · הכתיב · נכתב</span><span class="tr">katav (wrote) · hichtiv (dictated) · nichtav (was written)</span></li>
+          </ul>
+          <p class="termlink"><b>Shapes</b> the root &nbsp;·&nbsp; <b>Fixes</b> the conjugation for all three tenses</p>
+        </article>
+
+        <article class="term">
+          <h3>Noun pattern<span class="native">משקל · mishkal</span></h3>
+          <p>The same idea applied to nouns: a fixed frame of vowels and affixes that a root drops into. Several frames are productive enough to guess with — <em>ma-/mi-</em> often marks a place or an instrument, and the <em>-an</em> ending marks a person who does the thing professionally.</p>
+          <ul class="ex">
+            <li><span class="es">מטבח · מפתח · מספריים</span><span class="tr">mitbach (kitchen) · mafteach (key) · misparayim (scissors) — places and tools</span></li>
+            <li><span class="es">שחקן · חשמלאי</span><span class="tr">sachkan (actor, from play) · chashmelai (electrician, from electricity)</span></li>
+          </ul>
+          <p class="termlink"><b>Parallel to</b> the binyan &nbsp;·&nbsp; <b>Applies to</b> nouns</p>
+        </article>
+
+        <article class="term">
+          <h3>Infinitive<span class="native">שם הפועל · shem hapo'al</span></h3>
+          <div class="formula">ל + שורש</div>
+          <p>The dictionary form, marked by a <em>le-</em> prefix — the exact counterpart of English <em>to</em>. As in Spanish and German, it is what a verb reverts to once a helper has taken over the conjugating, so it is the form you use most often after <em>rotze</em>, <em>yachol</em> or <em>tzarich</em>.</p>
+          <ul class="ex">
+            <li><span class="es">לאכול · ללכת · לדבר</span><span class="tr">le'echol (to eat) · lalechet (to go) · ledaber (to speak)</span></li>
+            <li><span class="es">אני רוצה <b>לאכול</b>.</span><span class="tr">ani rotze le'echol — I want to eat</span></li>
+          </ul>
+          <p class="termlink"><b>Governed by</b> a helper &nbsp;·&nbsp; <b>Built on</b> the root</p>
+        </article>
+
+        <article class="term">
+          <h3>Weak roots<span class="native">גזרות · gzarot</span></h3>
+          <p>Roots containing א, ה, ו, י or נ lose or reshape a letter under pressure, which is why some verbs look wildly irregular when they are in fact following a second, quieter rule. Grouping them by which letter is causing the trouble turns a list of exceptions into about seven families.</p>
+          <ul class="ex">
+            <li><span class="es">נ־ת־ן → נתן · אתן</span><span class="tr">natan (gave) → eten (I will give) — the נ vanishes</span></li>
+            <li><span class="es">י־ש־ב → ישב · לשבת</span><span class="tr">yashav (sat) → lashevet (to sit) — the י disappears from the infinitive</span></li>
+          </ul>
+          <p class="termlink"><b>Distorts</b> the root inside a binyan</p>
+        </article>
+
+      </div>
+
+      <p class="termgroup">Who, when, and which gender</p>
+      <div class="terms">
+
+        <article class="term">
+          <h3>Person<span class="native">גוף · guf</span></h3>
+          <p>First (<em>ani</em>, <em>anachnu</em>), second (<em>ata</em>, <em>at</em>, <em>atem</em>) and third (<em>hu</em>, <em>hi</em>, <em>hem</em>). Hebrew marks person in the past and the future but not in the present, so the pronoun is compulsory in one tense and optional in the other two.</p>
+          <ul class="ex">
+            <li><span class="es">אני אוכל · אתה אוכל · הוא אוכל</span><span class="tr">ani/ata/hu ochel — three persons, one verb form</span></li>
+            <li><span class="es">אכל<b>תי</b> · אכל<b>ת</b> · אכל</span><span class="tr">achalti · achalta · achal — in the past the verb says it alone</span></li>
+          </ul>
+          <p class="termlink"><b>Absent from</b> the present &nbsp;·&nbsp; <b>Marked by</b> suffixes, then prefixes</p>
+        </article>
+
+        <article class="term">
+          <h3>Gender<span class="native">מין · min</span></h3>
+          <p>Two classes, masculine and feminine, and no neutral escape hatch. Gender does not stop at nouns: verbs, adjectives and numbers all carry it, so the speaker's own gender changes the verb they use about themselves. A woman and a man saying <em>I eat</em> say two different words.</p>
+          <ul class="ex">
+            <li><span class="es">אני אוכל / אני אוכל<b>ת</b></span><span class="tr">ani ochel (m) / ani ochelet (f) — both "I eat"</span></li>
+            <li><span class="es">הוא גדול / היא גדול<b>ה</b></span><span class="tr">hu gadol / hi gdola — the adjective agrees too</span></li>
+          </ul>
+          <p class="termlink"><b>Carried by</b> verbs · adjectives · numbers</p>
+        </article>
+
+        <article class="term">
+          <h3>Number<span class="native">מספר · mispar</span></h3>
+          <p>Singular and plural, with <em>-im</em> as the masculine ending and <em>-ot</em> as the feminine one. Both have well-known defectors, so the ending is a strong hint about gender rather than proof — and the adjective, which must agree, is where the truth shows.</p>
+          <ul class="ex">
+            <li><span class="es">ספר → ספר<b>ים</b> · מילה → מיל<b>ים</b></span><span class="tr">sefer → sfarim (books) · mila → milim — a feminine noun taking the masculine ending</span></li>
+            <li><span class="es">שולחנות גדול<b>ים</b></span><span class="tr">shulchanot gdolim — "tables" looks feminine, the adjective proves it is masculine</span></li>
+          </ul>
+          <p class="termlink"><b>Combines with</b> gender &nbsp;·&nbsp; <b>Tested by</b> agreement</p>
+        </article>
+
+        <article class="term">
+          <h3>Tense<span class="native">זמן · zman</span></h3>
+          <p>Three, and each one marks person differently — that is the whole system. The past uses suffixes, the future uses prefixes, and the present uses neither because it is not really a tense at all but a participle doing the job.</p>
+          <ul class="ex">
+            <li><span class="es">אכלתי · אוכל · אוכַל</span><span class="tr">achalti (I ate) · ochel (I eat) · ochal (I will eat)</span></li>
+            <li><span class="es">הלכנו · הולכים · נלך</span><span class="tr">halachnu · holchim · nelech — we went · we go · we will go</span></li>
+          </ul>
+          <p class="termlink"><b>Realised by</b> suffixes · nothing · prefixes</p>
+        </article>
+
+        <article class="term">
+          <h3>The present<span class="native">בינוני · beinoni</span></h3>
+          <p>Literally "the intermediate" — a participle serving as the present tense. Four forms per verb, marking gender and number only, which is why the pronoun is compulsory here and optional in the other two tenses. The same form is also a noun and an adjective, so <em>kotev</em> is <em>writes</em>, <em>writing</em> and <em>a writer</em>.</p>
+          <ul class="ex">
+            <li><span class="es">אוכל · אוכלת · אוכלים · אוכלות</span><span class="tr">ochel · ochelet · ochlim · ochlot — the entire tense</span></li>
+            <li><span class="es">הוא <b>מורה</b> · הוא <b>מלמד</b></span><span class="tr">hu more (he's a teacher) · hu melamed (he teaches) — same machinery</span></li>
+          </ul>
+          <p class="termlink"><b>Ignores</b> person &nbsp;·&nbsp; <b>Requires</b> the pronoun</p>
+        </article>
+
+        <article class="term">
+          <h3>The past<span class="native">עבר · avar</span></h3>
+          <div class="formula">שורש + סיומת</div>
+          <p>Person arrives as a suffix on the end of the word. Three carry most conversations: <em>-ti</em> for I, <em>-ta</em> or <em>-t</em> for you, and nothing at all for he. Because the suffix names the person, the pronoun becomes droppable in the first and second person exactly as in Spanish.</p>
+          <ul class="ex">
+            <li><span class="es">אכל<b>תי</b> · אכל<b>ת</b> · אכל · אכל<b>נו</b></span><span class="tr">achalti · achalta · achal · achalnu</span></li>
+            <li><span class="es">למדנו עברית.</span><span class="tr">lamadnu ivrit — we studied Hebrew, no pronoun needed</span></li>
+          </ul>
+          <p class="termlink"><b>Marks</b> person, gender and number &nbsp;·&nbsp; <b>Frees</b> the pronoun</p>
+        </article>
+
+        <article class="term">
+          <h3>The future<span class="native">עתיד · atid</span></h3>
+          <div class="formula">א · ת · י · נ + שורש</div>
+          <p>The mirror image of the past: person moves to the front of the word. Four letters carry it — <em>alef</em> for I, <em>tav</em> for you and she, <em>yod</em> for he, <em>nun</em> for we — with suffixes added on top for the feminine and the plural.</p>
+          <ul class="ex">
+            <li><span class="es"><b>א</b>לך · <b>ת</b>לך · <b>י</b>לך · <b>נ</b>לך</span><span class="tr">elech · telech · yelech · nelech — I/you/he/we will go</span></li>
+            <li><span class="es">מתי הוא <b>י</b>בוא?</span><span class="tr">matai hu yavo? — when will he come?</span></li>
+          </ul>
+          <p class="termlink"><b>Mirrors</b> the past &nbsp;·&nbsp; <b>Doubles as</b> the polite request form</p>
+        </article>
+
+        <article class="term">
+          <h3>Agreement<span class="native">התאמה · hat'ama</span></h3>
+          <p>Hebrew agreement runs one step further than Spanish. The verb matches its subject in gender and number, and in person outside the present; the adjective matches its noun in gender, number <em>and</em> definiteness — so a definite noun makes its adjective take the <em>ha-</em> prefix as well.</p>
+          <ul class="ex">
+            <li><span class="es"><b>ה</b>ספר <b>ה</b>גדול</span><span class="tr">hasefer hagadol — "the book the big", both marked</span></li>
+            <li><span class="es">ספר גדול</span><span class="tr">sefer gadol — a big book, neither marked</span></li>
+          </ul>
+          <p class="termlink"><b>Covers</b> gender · number · definiteness</p>
+        </article>
+
+      </div>
+
+      <p class="termgroup">The small words doing the heavy work</p>
+      <div class="terms">
+
+        <article class="term">
+          <h3>The definite article<span class="native">ה־ · ha-</span></h3>
+          <p>One prefix, glued directly to the front of the word, and that is the entire article system. There is no word for <em>a</em>: an indefinite noun is simply the bare noun. Prepositions absorb the prefix rather than sitting beside it — <em>be- + ha-</em> comes out as <em>ba-</em>.</p>
+          <ul class="ex">
+            <li><span class="es">ספר · <b>ה</b>ספר</span><span class="tr">sefer (a book) · hasefer (the book)</span></li>
+            <li><span class="es">ב + הבית → <b>ב</b>בית</span><span class="tr">be- + habayit → babayit (in the house)</span></li>
+          </ul>
+          <p class="termlink"><b>Triggers</b> agreement on adjectives &nbsp;·&nbsp; <b>Triggers</b> et</p>
+        </article>
+
+        <article class="term">
+          <h3>The object marker<span class="native">את · et</span></h3>
+          <p>An untranslatable particle standing before a <em>definite</em> direct object, and absent before an indefinite one. It is the same instinct as the Spanish personal <em>a</em>, triggered by definiteness rather than by humanity — and just as conspicuous when a learner omits it.</p>
+          <ul class="ex">
+            <li><span class="es">ראיתי <b>את</b> הסרט.</span><span class="tr">ra'iti et haseret — I saw the movie</span></li>
+            <li><span class="es">ראיתי סרט.</span><span class="tr">ra'iti seret — I saw a movie, no et</span></li>
+          </ul>
+          <p class="termlink"><b>Requires</b> a definite object &nbsp;·&nbsp; <b>Parallel to</b> the Spanish personal a</p>
+        </article>
+
+        <article class="term">
+          <h3>Construct state<span class="native">סמיכות · smichut</span></h3>
+          <p>Two nouns welded into a compound, where English would use <em>of</em> or a possessive. The first noun often changes shape, and the definite prefix goes on the <em>second</em> word even though it makes the whole phrase definite — which is the part that catches learners out.</p>
+          <ul class="ex">
+            <li><span class="es">בית ספר · בית <b>ה</b>ספר</span><span class="tr">bet sefer (a school) · bet hasefer (the school)</span></li>
+            <li><span class="es">עוגת שוקולד</span><span class="tr">ugat shokolad — chocolate cake; uga becomes ugat</span></li>
+          </ul>
+          <p class="termlink"><b>Reshapes</b> the first noun &nbsp;·&nbsp; <b>Moves</b> the definite article</p>
+        </article>
+
+        <article class="term">
+          <h3>Inflected preposition<span class="native">מילת יחס · milat yachas</span></h3>
+          <p>Hebrew does not say <em>to me</em> in two words. The pronoun fuses into the preposition, and each preposition has its own small paradigm to learn as a set. They come up constantly, because several everyday constructions are built from them rather than from verbs.</p>
+          <ul class="ex">
+            <li><span class="es">לי · לך · לו · לה</span><span class="tr">li · lecha · lo · la — to me / you / him / her</span></li>
+            <li><span class="es">איתי · עליי · ממני</span><span class="tr">iti (with me) · alai (on me) · mimeni (from me)</span></li>
+          </ul>
+          <p class="termlink"><b>Absorbs</b> the pronoun &nbsp;·&nbsp; <b>Powers</b> yesh li</p>
+        </article>
+
+        <article class="term">
+          <h3>Yesh and ein<span class="native">יש · אין</span></h3>
+          <p>There is no verb <em>to have</em>. Possession is expressed as existence directed at someone: <em>yesh li</em>, literally "there is to me". Neither word conjugates, so the whole of having and not having is two invariable words plus an inflected preposition.</p>
+          <ul class="ex">
+            <li><span class="es"><b>יש לי</b> זמן.</span><span class="tr">yesh li zman — I have time</span></li>
+            <li><span class="es"><b>אין לי</b> זמן.</span><span class="tr">ein li zman — I don't have time</span></li>
+          </ul>
+          <p class="termlink"><b>Replaces</b> the verb to have &nbsp;·&nbsp; <b>Needs</b> an inflected preposition</p>
+        </article>
+
+        <article class="term">
+          <h3>The missing copula<span class="native">אוגד · oged</span></h3>
+          <p>The present tense of <em>to be</em> does not exist. Two things placed side by side are a finished sentence. The verb reappears in the past and the future, so <em>I am a teacher</em> is two words while <em>I was a teacher</em> is three.</p>
+          <ul class="ex">
+            <li><span class="es">אני מורה.</span><span class="tr">ani more — I'm a teacher, literally "I teacher"</span></li>
+            <li><span class="es"><b>הייתי</b> מורה. · <b>אהיה</b> מורה.</span><span class="tr">hayiti more · ehye more — I was / I will be a teacher</span></li>
+          </ul>
+          <p class="termlink"><b>Absent in</b> the present &nbsp;·&nbsp; <b>Returns in</b> past · future</p>
+        </article>
+
+        <article class="term">
+          <h3>Vowel points<span class="native">ניקוד · nikud</span></h3>
+          <p>The dots and dashes that spell out the vowels. Real-world Hebrew leaves them off, printing them only in children's books, poetry and dictionaries, so one written form routinely stands for several words and context does the disambiguating. That is why every piece in this app shows its sound underneath.</p>
+          <ul class="ex">
+            <li><span class="es">אוכל</span><span class="tr">ochel (eats) · ochal (I will eat) · ochel (food) — one spelling</span></li>
+            <li><span class="es">אוֹכֵל · אוֹכַל</span><span class="tr">the same two words with nikud, now distinct</span></li>
+          </ul>
+          <p class="termlink"><b>Usually absent</b> &nbsp;·&nbsp; <b>Replaced here by</b> the sound line</p>
+        </article>
+
+      </div>
+    </div>
+
+
+    <!-- ============ ONE IDEA, THREE LANGUAGES ============ -->
+    <p class="termgroup">The same job, three different mechanisms</p>
+    <p class="cmp-lede">The terms above are not three separate vocabularies. Every language here has to solve the same short list of problems — who is speaking, when it happened, which noun the verb is acting on — and the terms are just the names of the parts each one uses. These cards line up the solutions so a term you have learnt in one language tells you what to look for in the next.</p>
+
+    <div class="terms">
+
+      <article class="term cmp">
+        <h3>The dictionary form</h3>
+        <dl>
+          <dt data-l="es">Spanish</dt><dd><b>hablar</b> — the infinitive, ending <em>-ar</em>, <em>-er</em> or <em>-ir</em>. That ending picks the verb's ending set for life.</dd>
+          <dt data-l="de">German</dt><dd><b>machen</b> — the Infinitiv, almost always <em>-en</em>. It doubles as the form that waits at the end of a clause.</dd>
+          <dt data-l="he">Hebrew</dt><dd><b><span class="hb">לדבר</span></b> ledaber — <em>shem hapo'al</em>, built with a <em>le-</em> prefix rather than an ending.</dd>
+        </dl>
+        <p class="termlink"><b>Shared</b> all three park this form behind a helper</p>
+      </article>
+
+      <article class="term cmp">
+        <h3>Who is speaking</h3>
+        <dl>
+          <dt data-l="es">Spanish</dt><dd>The ending alone: <b>hablo</b> can only be <em>I</em>. The pronoun is dropped unless you want contrast.</dd>
+          <dt data-l="de">German</dt><dd>The ending is ambiguous — <em>er</em> and <em>ihr</em> collide, <em>wir</em> and <em>sie</em> collide — so the pronoun is compulsory.</dd>
+          <dt data-l="he">Hebrew</dt><dd>Split by tense. The present marks gender but not person, so the pronoun stays; past and future mark person, so it can go.</dd>
+        </dl>
+        <p class="termlink"><b>Rule of thumb</b> the more the ending says, the freer the pronoun</p>
+      </article>
+
+      <article class="term cmp">
+        <h3>Two verbs in one clause</h3>
+        <dl>
+          <dt data-l="es">Spanish</dt><dd><b>Quiero comer</b> — the second verb sits directly behind the helper, in the infinitive.</dd>
+          <dt data-l="de">German</dt><dd><b>Ich will essen</b> — the helper takes position two and the infinitive is thrown to the end of the clause.</dd>
+          <dt data-l="he">Hebrew</dt><dd><b><span class="hb">אני רוצה לאכול</span></b> ani rotze le'echol — directly behind the helper, as in Spanish.</dd>
+        </dl>
+        <p class="termlink"><b>Shared</b> only one verb ever conjugates &nbsp;·&nbsp; <b>Differs</b> where the other one stands</p>
+      </article>
+
+      <article class="term cmp">
+        <h3>Talking about the past</h3>
+        <dl>
+          <dt data-l="es">Spanish</dt><dd>Two tenses, chosen by aspect: <b>comí</b> for a closed event, <b>comía</b> for one still running.</dd>
+          <dt data-l="de">German</dt><dd>One spoken past, built from two words: <b>habe gegessen</b>. The one-word Präteritum is mostly written German.</dd>
+          <dt data-l="he">Hebrew</dt><dd>One past, one word, person spelled out by a suffix: <b><span class="hb">אכלתי</span></b> achalti.</dd>
+        </dl>
+        <p class="termlink"><b>Cost</b> Spanish makes you choose · German makes you pick an auxiliary · Hebrew makes you learn a suffix set</p>
+      </article>
+
+      <article class="term cmp">
+        <h3>Saying “to be”</h3>
+        <dl>
+          <dt data-l="es">Spanish</dt><dd>Two verbs. <b>ser</b> for identity and origin, <b>estar</b> for state and location.</dd>
+          <dt data-l="de">German</dt><dd>One verb, <b>sein</b>, irregular but singular in every sense.</dd>
+          <dt data-l="he">Hebrew</dt><dd>None in the present. <b><span class="hb">אני מורה</span></b> ani more — "I teacher" — is a complete sentence.</dd>
+        </dl>
+        <p class="termlink"><b>Watch for</b> the same English word covering three different systems</p>
+      </article>
+
+      <article class="term cmp">
+        <h3>Making something definite</h3>
+        <dl>
+          <dt data-l="es">Spanish</dt><dd>Four separate words agreeing with the noun: <b>el · la · los · las</b>.</dd>
+          <dt data-l="de">German</dt><dd>Six forms spread across three genders and four cases: <b>der · die · das · den · dem · des</b>.</dd>
+          <dt data-l="he">Hebrew</dt><dd>One prefix, <b><span class="hb">ה־</span></b>, glued on — and repeated on the adjective, which must agree in definiteness too.</dd>
+        </dl>
+        <p class="termlink"><b>Shared</b> none of them has a real word for <em>a</em> that behaves like English's</p>
+      </article>
+
+      <article class="term cmp">
+        <h3>Marking the direct object</h3>
+        <dl>
+          <dt data-l="es">Spanish</dt><dd>Nothing — unless the object is a specific person, which takes the personal <b>a</b>.</dd>
+          <dt data-l="de">German</dt><dd>The accusative case, visible only on masculine singular: <b>der</b> → <b>den</b>.</dd>
+          <dt data-l="he">Hebrew</dt><dd>The particle <b><span class="hb">את</span></b> et, and only when the object is definite.</dd>
+        </dl>
+        <p class="termlink"><b>Shared</b> all three flag <em>some</em> objects and not others &nbsp;·&nbsp; <b>Differs</b> what triggers the flag</p>
+      </article>
+
+      <article class="term cmp">
+        <h3>Saying no</h3>
+        <dl>
+          <dt data-l="es">Spanish</dt><dd>One word before the verb: <b>no tengo</b>. Piling on further negatives is correct, not sloppy.</dd>
+          <dt data-l="de">German</dt><dd>Two words for one job. <b>kein</b> negates a noun, <b>nicht</b> negates everything else and sits late.</dd>
+          <dt data-l="he">Hebrew</dt><dd>One word before the verb: <b><span class="hb">לא</span></b> lo. Existence is negated with <b><span class="hb">אין</span></b> ein instead.</dd>
+        </dl>
+        <p class="termlink"><b>Easy two, hard one</b> only German makes you choose a word and a position</p>
+      </article>
+
+      <article class="term cmp">
+        <h3>Asking a question</h3>
+        <dl>
+          <dt data-l="es">Spanish</dt><dd>Word order unchanged. Intonation carries it, and the written <b>¿ ?</b> warns the reader in advance.</dd>
+          <dt data-l="de">German</dt><dd>The finite verb moves to first position: <b>Hast du Zeit?</b> There is no <em>do</em>-helper to move instead.</dd>
+          <dt data-l="he">Hebrew</dt><dd>Word order unchanged, intonation only. A question word simply takes first place.</dd>
+        </dl>
+        <p class="termlink"><b>Shared</b> nothing is inserted — English's <em>do</em> has no counterpart anywhere here</p>
+      </article>
+
+      <article class="term cmp">
+        <h3>Gender, and how far it spreads</h3>
+        <dl>
+          <dt data-l="es">Spanish</dt><dd>Two classes, spreading to articles, adjectives and participles used as adjectives.</dd>
+          <dt data-l="de">German</dt><dd>Three classes, but the noun itself rarely changes — the article carries the work, along with the case.</dd>
+          <dt data-l="he">Hebrew</dt><dd>Two classes, spreading furthest of the three: onto verbs in every tense, and onto numbers.</dd>
+        </dl>
+        <p class="termlink"><b>Practical test</b> ask which words have to change when the noun does</p>
+      </article>
+
     </div>
   </div>
 </section>
@@ -1553,6 +2455,9 @@ button, .chip, a{touch-action:manipulation;}
   <button type="button" data-screen="tables" data-tip="nav-tables">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v3H3zM3 9h5v11H3zM10 9h11v3H10zM10 14h11v3H10zM10 19h11v1.5H10z"/></svg>
     <span>Forms</span></button>
+  <button type="button" data-screen="terms" data-tip="nav-terms">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v18H5.5A1.5 1.5 0 0 1 4 19.5zm9-1.5h5.5A1.5 1.5 0 0 1 20 4.5v15a1.5 1.5 0 0 1-1.5 1.5H13z"/></svg>
+    <span>Terms</span></button>
   <button type="button" data-screen="drill" data-tip="nav-drill">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="2.8"/></svg>
     <span>Drill</span></button>
@@ -4669,7 +5574,7 @@ const UI_TIPS = {
 "slot-who": function(){ return {hue:"who", kicker:"Slot 1 of 4", title:"Who", sub:"the subject",
   body: byLang({
     es:["The person doing it. Spanish normally leaves this word out — the verb ending already carries it — so the card above shows it ghosted: grammatically present, rarely spoken aloud.",
-        "Changing it re-conjugates the verb instantly, which is the quickest way to see what an ending is actually for. Tap through all five and watch only the last syllable move."],
+        "Changing it re-conjugates the verb instantly. Tap through all five and watch only the last syllable move — everything before it is the stem, which never varies."],
     de:["The subject. German never drops it, so nothing here is ghosted — a bare verb would simply be wrong.",
         "Six persons, and the verb ending changes with each. Two pairs look identical (<em>er</em> and <em>ihr</em> both take <code>-t</code>; <em>wir</em> and <em>sie</em> both take <code>-en</code>), which is precisely why the pronoun has to stay."],
     he:["The subject. In the present tense the Hebrew verb marks gender and number but <em>not</em> person, so <em>ani</em>, <em>ata</em> and <em>hu</em> all share one verb form and the pronoun is the only thing separating them.",
@@ -4688,7 +5593,7 @@ const UI_TIPS = {
 "slot-when": function(){ return {hue:"when", kicker:"Slot 2 of 4", title:"When / How", sub:"the frame",
   body: byLang({
     es:["Tense and helper in one column. The first two options — <em>ahora</em> and <em>ayer</em> — conjugate your verb directly. Everything below them conjugates a <em>helper</em> instead and leaves your verb untouched in the infinitive.",
-        "That second route is the high-leverage one. Learn ten helpers and every verb in the language becomes usable without knowing a single extra ending."],
+        "Learn ten helpers and every verb in the language becomes usable without knowing a single extra ending."],
     de:["Tense and modal in one column. Everything except <em>jetzt</em> opens the bracket: the helper conjugates at position two and your verb waits, unchanged, at the very end of the sentence.",
         "Nine helpers, and each of them puts every other verb within reach — you conjugate the helper, never the verb behind it."],
     he:["Tense and helper in one column. The three tenses each mark person a different way: the present not at all, the past with endings, the future with prefixes.",
@@ -4750,7 +5655,7 @@ const UI_TIPS = {
 
 "mode": function(){ return {hue:"when", kicker:"Control", title:"Mode",
   body:["Three shapes for the same pieces. Very little changes between them — a small marker, and in German the position of the verb.",
-        "That is the point worth absorbing: a question is not a different sentence. It is the same sentence wearing a different mark."],
+        "A question is not a different sentence here. It is the same sentence wearing a different mark."],
   ex: byLang({
     es:[["Tienes tiempo.", "statement"],
         ["<b>No</b> tienes tiempo.", "negative — one word added"],
@@ -4845,7 +5750,7 @@ const UI_TIPS = {
 
 "recipe":{hue:"what", kicker:"Output", title:"The recipe",
   body:["The sentence broken into its parts, each tinted by the slot it came from. Read left to right it shows the pattern the language is applying, with the vocabulary stripped out.",
-        "Two sentences with the same coloured shape are the same sentence as far as the grammar is concerned — which is the whole argument for learning patterns instead of phrases."],
+        "Two sentences with the same coloured shape are the same sentence as far as the grammar is concerned: swap the vocabulary and every form stays where it is."],
   ex:[["who + aux + verb + rest", "(yo) quiero comer algo · ich will etwas essen"],
       ["who + verb + rest", "(yo) como algo · ich esse etwas"]]},
 
@@ -4930,6 +5835,11 @@ const UI_TIPS = {
   body:"The conjugation tables. Ochre marks a form that breaks the regular pattern, so the amount of colour in a row tells you how much of it must be memorised. Tap any cell to hear it.",
   ex:[["tener → <b>tengo</b>, tienes, tiene", "ochre on yo: irregular there and nowhere else"],
       ["comer → como, comes, come", "no colour: it falls straight out of the pattern"]]},
+"nav-terms":{kicker:"Section", title:"Terms",
+  body:["The grammar vocabulary the rest of the app uses, defined once each and arranged in the order a word is actually built: dictionary form, stem, ending, finished word, sentence.",
+        "Every card gives the term in the language as well as in English, two worked examples, and the neighbouring terms it hooks into. The last group lines the three languages up side by side on the same job."],
+  ex:[["raíz + terminación → hablamos", "three terms, one word"],
+      ["Infinitiv · Satzklammer · Kasus", "the German set, in the language a German course would use"]]},
 "nav-drill":{kicker:"Section", title:"Drill",
   body:"The same engine run backwards. Four exercises, each training a different thing: producing, conjugating, hearing, recognising.",
   ex:[["“I want to eat something.”", "you produce the sentence, then check it"],
@@ -4941,18 +5851,18 @@ const UI_TIPS = {
 
 "drill":{hue:"when", kicker:"Practice", title:"Four exercises",
   body:["All four are generated by the engine you just used, run in reverse, in whichever language the tab is set to.",
-        "They train genuinely different skills, and the gap between them is worth noticing: recognising a form and producing one are not the same ability, and only one of them shows up in conversation."],
+        "Recognising a form and producing one are separate abilities: you can pick the right ending out of four and still stall when you have to supply it yourself."],
   rows:[["Say it", "produce a sentence from the English"],
         ["The form", "pick the right conjugation, in context"],
         ["Listen", "identify what you heard"],
         ["Which one", "spot the one correct sentence of four"]]},
 
 "dm-say":{hue:"when", kicker:"Exercise", title:"Say it",
-  body:["You get the English. Say the sentence out loud, then reveal to check, then grade yourself honestly.",
-        "This is the only exercise here that trains production — which is the thing that actually seizes up when someone is waiting for you to answer."],
+  body:["You get the English. Say the sentence out loud, then reveal to check, then mark yourself.",
+        "This is the only exercise here that asks you to produce the whole sentence — subject, tense, verb form and object all chosen by you, with nothing on screen to recognise."],
   ex:[["“We're going to eat at eight.”", "the prompt you get"],
       ["Vamos a comer a las ocho.", "what you should have said"]],
-  foot:"Say it aloud. Thinking it does not count, and you will know the difference."},
+  foot:"Say it aloud before revealing — pronunciation and word order only come out under load."},
 "dm-form":{hue:"when", kicker:"Exercise", title:"The form",
   body:["One word is blanked out of an otherwise correct sentence and you pick the right form from four.",
         "Conjugation practice with the context left in, which is how forms are actually recalled — nobody retrieves a verb ending from an empty table."],
@@ -5092,7 +6002,7 @@ frame:function(a){
   const label = L.frameLabel(f, state.person);
   const body = [f.note];
   if(f.aux){
-    body.push("The helper is what conjugates. Your verb stays in the infinitive no matter which one of these you pick — that is the entire trick, and it is why the list below is worth more than any single verb.");
+    body.push("The helper is what conjugates. Your verb stays in the infinitive no matter which one of these you pick, so the ending you have to know belongs to the helper and never to the verb.");
   }
   return {
     hue:"when", kicker:"When / How · the frame",
@@ -5151,7 +6061,7 @@ comp:function(a){
   if(a === "none"){
     return {hue:"what", kicker:"What · the complement", title:"— nothing —",
       body:["A real option, not a placeholder. Many verbs are complete on their own, and an intransitive one is happier without anything after it.",
-            "Choosing it also isolates the verb, which is the cleanest way to hear an ending on its own."],
+            "Choosing it also leaves the verb last in the sentence, so you hear its ending with nothing following it."],
       live:tipPreview({comp:-1})};
   }
   const i = +a, v = L.verbs[state.verb], c = v.comps[i];
